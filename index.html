@@ -81,6 +81,36 @@ nav button.on{color:var(--plat)}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:22px 0 8px}
 footer a{color:var(--mut);font-weight:600}
 .empty{color:var(--mut);text-align:center;padding:28px 0;font-size:14px}
+
+.trophy.clickable{cursor:pointer}.trophy.clickable:active{background:var(--card2)}
+.trophy .chev{color:var(--mut);font-size:18px;flex:none;margin-left:2px}
+.focus{cursor:pointer}
+#sheet{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;overflow-x:clip;overscroll-behavior:contain;display:none}
+#sheet.on{display:block;animation:sheetin .22s ease}
+@keyframes sheetin{from{opacity:0;transform:translateY(18px)}to{opacity:1}}
+.sheet-wrap{max-width:760px;margin:0 auto;padding:0 16px calc(36px + env(safe-area-inset-bottom))}
+.sheet-top{position:sticky;top:0;background:rgba(10,16,34,.94);backdrop-filter:blur(12px);padding:calc(10px + env(safe-area-inset-top)) 0 10px;display:flex;align-items:center;gap:10px;z-index:2}
+.sheet-top .back{padding:6px 0}
+.sheet-top .x{margin-left:auto;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;width:36px;height:36px;font-size:16px;cursor:pointer}
+.sheet-hero{text-align:center;padding:14px 0 4px}
+.sheet-hero img{width:128px;height:128px;border-radius:24px;object-fit:cover;background:var(--card2);border:1px solid var(--line)}
+.sheet-hero.locked img{filter:grayscale(.5) brightness(.85)}
+.sheet-hero h2{font-size:24px;font-weight:800;margin:14px 0 4px;line-height:1.2}
+.sheet-hero .dt{color:var(--mut);font-size:14px;line-height:1.45;max-width:520px;margin:0 auto}
+.sheet-prog{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin:16px 0}
+.sheet-prog .row{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut)}
+.sheet-prog .row b{color:var(--plat);font-size:15px}
+.gsec{margin:22px 0}
+.gsec h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--plat);margin-bottom:9px}
+.gsec p{font-size:15px;line-height:1.6;color:var(--txt);margin:0 0 10px}
+.gsec ol,.gsec ul{padding-left:22px}
+.gsec li{font-size:15px;line-height:1.6;margin:0 0 9px}
+.gsec li::marker{color:var(--plat);font-weight:700}
+.gsec .warn{background:#2a1a08;border:1px solid #6b4310;color:#ffd9a8;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin:10px 0}
+.mapbtn{display:block;text-align:center;background:var(--card);border:1px solid var(--line);color:var(--plat);border-radius:14px;padding:14px;font-weight:700;font-size:15px;margin:12px 0}
+.src{font-size:12px;color:var(--mut);line-height:1.7;word-break:break-all}
+.src a{color:var(--mut);text-decoration:underline}
+body.locked{overflow:hidden}
 .back{background:none;border:0;color:var(--plat);font-size:15px;font-weight:700;padding:10px 0;cursor:pointer}
 </style>
 </head>
@@ -95,6 +125,7 @@ footer a{color:var(--mut);font-weight:600}
 <main id="app"><div class="empty">Carregando seus troféus…</div></main>
 <footer><a href="https://iego.onrender.com">Desenvolvido por Iego</a></footer>
 </div>
+<div id="sheet" role="dialog" aria-modal="true"></div>
 <nav id="nav">
 <button data-v="home" class="on"><span class="ic">🏠</span>Início</button>
 <button data-v="games"><span class="ic">🎮</span>Jogos</button>
@@ -105,7 +136,7 @@ footer a{color:var(--mut);font-weight:600}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const TYPES={platinum:["Platina","var(--plat)"],gold:["Ouro","var(--gold)"],silver:["Prata","var(--silver)"],bronze:["Bronze","var(--bronze)"]};
-let D=null,view="home",gtaFilter="miss",query="",sort="recent";
+let D=null,GUIDES={},view="home",gtaFilter="miss",query="",sort="recent";
 const sum=a=>Object.values(a||{}).reduce((x,y)=>x+y,0);
 function strip(e){return `<div class="strip">${Object.keys(TYPES).map(t=>`<div class="t"><div class="n"><span class="dot" style="background:${TYPES[t][1]}"></span>${e[t]||0}</div><div class="l">${TYPES[t][0]}${t==="platinum"?"s":"s"}</div></div>`).join("")}</div>`}
 function profileCard(){const p=D.profile,s=D.summary;return `<div class="card profile"><img class="av" src="${esc(p.avatar)}" alt="">
@@ -115,7 +146,7 @@ function profileCard(){const p=D.profile,s=D.summary;return `<div class="card pr
 function focusTrophy(){return D.gta.trophies.find(t=>t.name.includes("Manobras"))||D.gta.trophies.find(t=>!t.earned&&t.progress)}
 function home(){const g=D.gta,f=focusTrophy();return profileCard()+strip(D.summary.earnedTrophies)+`
 <h2 class="sec">Meta em foco</h2>
-<div class="card focus"><img src="${esc(f.icon)}" alt=""><div style="flex:1;min-width:0">
+<div class="card focus" onclick="openTrophy(${f.id})"><img src="${esc(f.icon)}" alt=""><div style="flex:1;min-width:0">
 <div class="nm">${esc(f.name)}</div><div class="dt">${esc(f.detail)}</div>
 <div class="bar"><i style="width:${Math.round(100*f.progress/f.progressTarget)}%"></i></div>
 <div class="dt" style="margin-top:5px"><b style="color:var(--plat)">${f.progress}/${f.progressTarget}</b> · faltam ${f.progressTarget-f.progress}</div></div></div>
@@ -133,13 +164,13 @@ return `<div class="tools"><input id="q" type="search" placeholder="Buscar nos $
 <img loading="lazy" src="${esc(g.icon)}" alt=""><div class="gi"><div class="gn">${esc(g.name)}</div>
 <div class="gp"><span>${g.progress}%</span>${(g.earned?.platinum||0)>0?'<span class="seal">🏆 Platina</span>':`<span>${sum(g.earned)}/${sum(g.defined)}</span>`}</div>
 <div class="bar"><i style="width:${g.progress}%"></i></div></div></div>`).join("")||'<div class="empty">Nenhum jogo com esse nome.</div>'}</div>`}
-function trophyRow(t){const[lb,col]=TYPES[t.type]||TYPES.bronze;return `<div class="trophy ${t.earned?"":"locked"}">
+function trophyRow(t){const[lb,col]=TYPES[t.type]||TYPES.bronze;return `<div class="trophy clickable ${t.earned?"":"locked"}" onclick="openTrophy(${t.id})">
 <img loading="lazy" src="${esc(t.icon)}" alt=""><div style="flex:1;min-width:0">
 <div class="type" style="color:${col}">${lb}</div><div class="tn">${esc(t.name)}</div>
 <div class="td">${esc(t.detail)}</div>
 ${t.progress!=null&&!t.earned?`<div class="tp">${t.progress}/${t.progressTarget}</div><div class="bar"><i style="width:${Math.min(100,Math.round(100*t.progress/t.progressTarget))}%"></i></div>`:""}
 ${t.earned&&t.earnedAt?`<div class="tp" style="color:var(--mut)">${new Date(t.earnedAt).toLocaleDateString("pt-BR")}</div>`:""}
-</div><span class="tag ${t.earned?"got":"miss"}">${t.earned?"Conquistado":"Falta"}</span></div>`}
+</div><span class="tag ${t.earned?"got":"miss"}">${t.earned?"Conquistado":"Falta"}</span><span class="chev">›</span></div>`}
 function gta(){const g=D.gta;let list=g.trophies;
 if(gtaFilter==="miss")list=list.filter(t=>!t.earned);
 if(gtaFilter==="got")list=list.filter(t=>t.earned);
@@ -188,6 +219,38 @@ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.da
 const q=$("#q");if(q){q.oninput=e=>{query=e.target.value;const pos=q.selectionStart;render();const nq=$("#q");nq.focus();nq.setSelectionRange(pos,pos)}}
 const s=$("#sort");if(s)s.onchange=e=>{sort=e.target.value;render()}}
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+
+function guideFor(t){return GUIDES[String(t.id)]||null}
+function paras(txt){return (txt||[]).map(x=>`<p>${esc(x)}</p>`).join("")}
+function openTrophy(id){const t=D.gta.trophies.find(x=>x.id===id);if(!t)return;
+const g=guideFor(t);const[lb,col]=TYPES[t.type]||TYPES.bronze;
+const pct=t.progress!=null&&t.progressTarget?Math.min(100,Math.round(100*t.progress/t.progressTarget)):null;
+let body="";
+if(g&&g.short){body=`<div class="gsec"><h3>Como era</h3>${paras(g.short)}</div>`}
+else if(g){body=`
+${g.what?`<div class="gsec"><h3>O que é</h3>${paras(g.what)}</div>`:""}
+${g.where?`<div class="gsec"><h3>Onde começa</h3>${paras(g.where)}</div>`:""}
+${g.steps?`<div class="gsec"><h3>Passo a passo</h3><ol>${g.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`:""}
+${g.tips?`<div class="gsec"><h3>Dicas e erros comuns</h3><ul>${g.tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+${g.warn?`<div class="gsec"><div class="warn">⚠️ ${esc(g.warn)}</div></div>`:""}
+${g.map?`<a class="mapbtn" href="${esc(g.map)}" target="_blank" rel="noopener">🗺️ Abrir o mapa</a>`:""}
+${g.sources&&g.sources.length?`<div class="gsec"><h3>Fontes</h3><div class="src">${g.sources.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join("<br>")}</div></div>`:""}`}
+else{body=`<div class="gsec"><p>${esc(t.detail)}</p></div>`}
+$("#sheet").innerHTML=`<div class="sheet-wrap">
+<div class="sheet-top"><button class="back" onclick="closeTrophy()">← Voltar</button>
+<button class="x" onclick="closeTrophy()" aria-label="Fechar">✕</button></div>
+<div class="sheet-hero ${t.earned?"":"locked"}"><img src="${esc(t.icon)}" alt="">
+<div class="type" style="color:${col};margin-top:12px">${lb} · Grand Theft Auto VI</div>
+<h2>${esc(t.name)}</h2><div class="dt">${esc(t.detail)}</div></div>
+<div class="sheet-prog"><div class="row"><span>${t.earned?"Conquistado ✓":"Seu progresso"}</span>
+<b>${t.earned&&t.earnedAt?new Date(t.earnedAt).toLocaleDateString("pt-BR"):pct!=null?t.progress+"/"+t.progressTarget:"Ainda não"}</b></div>
+${pct!=null&&!t.earned?`<div class="bar"><i style="width:${pct}%"></i></div>
+<div class="row" style="margin-top:7px"><span>${pct}%</span><span>faltam ${t.progressTarget-t.progress}</span></div>`:""}
+</div>${body}
+<footer><a href="https://iego.onrender.com">Desenvolvido por Iego</a></footer></div>`;
+$("#sheet").classList.add("on");$("#sheet").scrollTop=0;document.body.classList.add("locked")}
+function closeTrophy(){$("#sheet").classList.remove("on");document.body.classList.remove("locked")}
+addEventListener("keydown",e=>{if(e.key==="Escape")closeTrophy()});
 async function load(manual){try{const r=await fetch("snapshot.json?t="+Date.now(),{cache:"no-store"});D=await r.json();
 $("#updated").textContent="Atualizado em "+new Date(D.updatedAt).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
 render();if(manual)toast("Troféus atualizados ✓")}catch(e){if(!D)$("#app").innerHTML='<div class="empty">Não deu para carregar seus troféus.</div>';else if(manual)toast("Não deu para atualizar agora")}}
@@ -203,6 +266,7 @@ el.textContent=dy>80?"↻ Solte para atualizar":"↓ Puxe para atualizar"}},{pas
 addEventListener("touchend",e=>{const el=$("#pull");
 if(pulling&&startY!=null&&(e.changedTouches[0].clientY-startY)>80){el.textContent="Atualizando…";load(true)}
 setTimeout(()=>{el.style.height="0"},350);startY=null;pulling=false});
+fetch("guides.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(g=>{GUIDES=g}).catch(()=>{});
 load(false);
 </script>
 </body>
