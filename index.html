@@ -146,7 +146,9 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const TYPES={platinum:["Platina","var(--plat)"],gold:["Ouro","var(--gold)"],silver:["Prata","var(--silver)"],bronze:["Bronze","var(--bronze)"]};
-let D=null,GUIDES={},view="home",gtaFilter="miss",query="",sort="recent";
+let D=null,GUIDES={gta:{},games:{}},TROPHIES={},view="home",filter="all",query="",sort="recent",showLimit=60,gamesLimit=60;
+const GTA_COMM="NPWR21085_00";
+const RARE={0:"Ultra raro",1:"Muito raro",2:"Raro",3:"Comum"};
 const sum=a=>Object.values(a||{}).reduce((x,y)=>x+y,0);
 function strip(e){return `<div class="strip">${Object.keys(TYPES).map(t=>`<div class="t"><div class="n"><span class="dot" style="background:${TYPES[t][1]}"></span>${e[t]||0}</div><div class="l">${TYPES[t][0]}${t==="platinum"?"s":"s"}</div></div>`).join("")}</div>`}
 function profileCard(){const p=D.profile,s=D.summary;return `<div class="card profile"><img class="av" src="${esc(p.avatar)}" alt="">
@@ -156,13 +158,13 @@ function profileCard(){const p=D.profile,s=D.summary;return `<div class="card pr
 function focusTrophy(){return D.gta.trophies.find(t=>t.name.includes("Manobras"))||D.gta.trophies.find(t=>!t.earned&&t.progress)}
 function home(){const g=D.gta,f=focusTrophy();return profileCard()+strip(D.summary.earnedTrophies)+`
 <h2 class="sec">Meta em foco</h2>
-<div class="card focus" onclick="openTrophy(${f.id})"><img src="${esc(f.icon)}" alt=""><div style="flex:1;min-width:0">
+<div class="card focus" onclick="openTrophy(GTA_COMM,${f.id})"><img src="${esc(f.icon)}" alt=""><div style="flex:1;min-width:0">
 <div class="nm">${esc(f.name)}</div><div class="dt">${esc(f.detail)}</div>
 <div class="bar"><i style="width:${Math.round(100*f.progress/f.progressTarget)}%"></i></div>
 <div class="dt" style="margin-top:5px"><b style="color:var(--plat)">${f.progress}/${f.progressTarget}</b> · faltam ${f.progressTarget-f.progress}</div></div></div>
 <div class="gta-hero"><img class="bg" src="${esc(D.games.find(x=>x.name===g.name)?.icon||"")}" alt="">
 <div class="ov"><div class="nm">${esc(g.name)}</div><div><span class="pc">${g.progress}%</span> · ${sum(g.earned)}/${sum(g.defined)} troféus · faltam ${g.trophies.filter(t=>!t.earned).length} pra platina</div></div></div>
-<button class="bigbtn" onclick="go('gta','miss')">O que falta pra platina do GTA VI</button>`}
+<button class="bigbtn" onclick="openGame(GTA_COMM,'miss')">O que falta pra platina do GTA VI</button>`}
 function games(){let list=D.games.filter(g=>g.name.toLowerCase().includes(query.toLowerCase()));
 if(sort==="progress")list=[...list].sort((a,b)=>b.progress-a.progress);
 if(sort==="name")list=[...list].sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
@@ -170,32 +172,29 @@ return `<div class="tools"><input id="q" type="search" placeholder="Buscar nos $
 <select id="sort"><option value="recent" ${sort==="recent"?"selected":""}>Recentes</option>
 <option value="progress" ${sort==="progress"?"selected":""}>Progresso</option>
 <option value="name" ${sort==="name"?"selected":""}>Nome</option></select></div>
-<div class="grid">${list.map(g=>`<div class="game" onclick="openGame('${esc(g.npCommunicationId)}')">
+<div class="grid">${list.slice(0,gamesLimit).map(g=>`<div class="game" onclick="openGame('${esc(g.npCommunicationId)}')">
 <img loading="lazy" src="${esc(g.icon)}" alt=""><div class="gi"><div class="gn">${esc(g.name)}</div>
 <div class="gp"><span>${g.progress}%</span>${(g.earned?.platinum||0)>0?'<span class="seal">🏆 Platina</span>':`<span>${sum(g.earned)}/${sum(g.defined)}</span>`}</div>
-<div class="bar"><i style="width:${g.progress}%"></i></div></div></div>`).join("")||'<div class="empty">Nenhum jogo com esse nome.</div>'}</div>`}
-function trophyRow(t){const[lb,col]=TYPES[t.type]||TYPES.bronze;return `<div class="trophy clickable ${t.earned?"":"locked"}" onclick="openTrophy(${t.id})">
+<div class="bar"><i style="width:${g.progress}%"></i></div></div></div>`).join("")||'<div class="empty">Nenhum jogo com esse nome.</div>'}</div>${list.length>gamesLimit?`<button class="bigbtn" onclick="gamesLimit+=60;render()">Mostrar mais jogos (${list.length-gamesLimit} restantes)</button>`:""}`}
+function trophyRow(t,comm){const[lb,col]=TYPES[t.type]||TYPES.bronze;return `<div class="trophy clickable ${t.earned?"":"locked"}" onclick="openTrophy('${comm}',${t.id})">
 <img loading="lazy" src="${esc(t.icon)}" alt=""><div style="flex:1;min-width:0">
 <div class="type" style="color:${col}">${lb}</div><div class="tn">${esc(t.name)}</div>
 <div class="td">${esc(t.detail)}</div>
+${t.rareRate!=null?`<div class="tp" style="color:var(--mut)">${RARE[t.rare]||"Raridade"} · ${String(t.rareRate).replace(".",",")}% dos jogadores</div>`:""}
 ${t.progress!=null&&!t.earned?`<div class="tp">${t.progress}/${t.progressTarget}</div><div class="bar"><i style="width:${Math.min(100,Math.round(100*t.progress/t.progressTarget))}%"></i></div>`:""}
 ${t.earned&&t.earnedAt?`<div class="tp" style="color:var(--mut)">${new Date(t.earnedAt).toLocaleDateString("pt-BR")}</div>`:""}
 </div><span class="tag ${t.earned?"got":"miss"}">${t.earned?"Conquistado":"Falta"}</span><span class="chev">›</span></div>`}
-function gta(){const g=D.gta;let list=g.trophies;
-if(gtaFilter==="miss")list=list.filter(t=>!t.earned);
-if(gtaFilter==="got")list=list.filter(t=>t.earned);
-return `<button class="back" onclick="go('games')">← Jogos</button>
-<div class="gta-hero"><img class="bg" src="${esc(D.games.find(x=>x.name===g.name)?.icon||"")}" alt="">
-<div class="ov"><div class="nm">${esc(g.name)}</div><div><span class="pc">${g.progress}%</span> · ${sum(g.earned)}/${sum(g.defined)} troféus</div></div></div>
-<div class="counts">${Object.keys(TYPES).map(t=>`<div class="c"><div class="n" style="color:${TYPES[t][1]}">${g.earned[t]||0}/${g.defined[t]||0}</div><div class="l">${TYPES[t][0]}</div></div>`).join("")}</div>
-<div class="chips">${[["all","Todos"],["miss","Faltam"],["got","Conquistados"]].map(([k,l])=>`<button class="chip ${gtaFilter===k?"on":""}" onclick="gtaFilter='${k}';render()">${l}</button>`).join("")}</div>
-${list.map(trophyRow).join("")}`}
+function detailList(g){const all=TROPHIES[g.npCommunicationId]||(g.npCommunicationId===GTA_COMM?D.gta.trophies:null);
+if(!all)return null;
+if(filter==="miss")return all.filter(t=>!t.earned);
+if(filter==="got")return all.filter(t=>t.earned);
+return all}
 function metas(){const miss=D.gta.trophies.filter(t=>!t.earned&&t.progress!=null)
 .sort((a,b)=>(b.progress/b.progressTarget)-(a.progress/a.progressTarget));
 const others=D.gta.trophies.filter(t=>!t.earned&&t.progress==null&&t.type!=="platinum");
 return `<h2 class="sec">Rumo à platina do GTA VI</h2>
-${miss.map(trophyRow).join("")}
-<h2 class="sec">Sem contador, só fazer</h2>${others.map(trophyRow).join("")}`}
+${miss.map(t=>trophyRow(t,GTA_COMM)).join("")}
+<h2 class="sec">Sem contador, só fazer</h2>${others.map(t=>trophyRow(t,GTA_COMM)).join("")}`}
 function perfil(){const plats=D.games.filter(g=>(g.earned?.platinum||0)>0);
 const recent=D.games.slice(0,6);
 return profileCard()+strip(D.summary.earnedTrophies)+`
@@ -205,7 +204,7 @@ return profileCard()+strip(D.summary.earnedTrophies)+`
 <div class="c"><div class="n">${D.platinums}</div><div class="l">Platinas</div></div>
 <div class="c"><div class="n">${D.summary.trophyLevel}</div><div class="l">Nível</div></div></div></div>
 <h2 class="sec">Suas platinas</h2>
-${plats.map(g=>`<div class="trophy"><img src="${esc(g.icon)}" alt=""><div style="flex:1;min-width:0">
+${plats.map(g=>`<div class="trophy clickable" onclick="openGame('${esc(g.npCommunicationId)}')"><img src="${esc(g.icon)}" alt=""><div style="flex:1;min-width:0">
 <div class="type" style="color:var(--plat)">Platina</div><div class="tn">${esc(g.name)}</div>
 <div class="td">${g.progress}% · ${sum(g.earned)}/${sum(g.defined)} troféus</div></div></div>`).join("")}
 <h2 class="sec">Jogos recentes</h2>
@@ -214,31 +213,40 @@ ${recent.map(g=>`<div class="trophy" onclick="openGame('${esc(g.npCommunicationI
 <div class="td">${g.progress}% · ${sum(g.earned)}/${sum(g.defined)} troféus</div>
 <div class="bar"><i style="width:${g.progress}%"></i></div></div></div>`).join("")}`}
 function gameDetail(id){const g=D.games.find(x=>x.npCommunicationId===id);if(!g)return games();
-if(g.name===D.gta.name)return gta();
+const list=detailList(g);
 return `<button class="back" onclick="go('games')">← Jogos</button>
 <div class="gta-hero"><img class="bg" src="${esc(g.icon)}" alt="">
-<div class="ov"><div class="nm">${esc(g.name)}</div><div><span class="pc">${g.progress}%</span> · ${esc(g.platform||"")} · ${sum(g.earned)}/${sum(g.defined)} troféus</div></div></div>
+<div class="ov"><div class="nm">${esc(g.name)}</div><div><span class="pc">${g.progress}%</span> · ${esc(g.platform||"")} · ${sum(g.earned)}/${sum(g.defined)} troféus${sum(g.defined)-sum(g.earned)>0?` · faltam ${sum(g.defined)-sum(g.earned)}`:" · completo 🏆"}</div></div></div>
 <div class="counts">${Object.keys(TYPES).map(t=>`<div class="c"><div class="n" style="color:${TYPES[t][1]}">${g.earned?.[t]||0}/${g.defined?.[t]||0}</div><div class="l">${TYPES[t][0]}</div></div>`).join("")}</div>
-<div class="empty">Lista de troféus detalhada por enquanto só no GTA VI.</div>`}
+<div class="chips">${[["all","Todos"],["miss","Faltam"],["got","Conquistados"]].map(([k,l])=>`<button class="chip ${filter===k?"on":""}" onclick="filter='${k}';showLimit=60;render()">${l}</button>`).join("")}</div>
+${list===null?'<div class="empty">Carregando os troféus deste jogo…</div>':
+list.length?list.slice(0,showLimit).map(t=>trophyRow(t,g.npCommunicationId)).join("")+
+(list.length>showLimit?`<button class="bigbtn" onclick="showLimit+=60;render()">Mostrar mais troféus (${list.length-showLimit} restantes)</button>`:"")
+:'<div class="empty">Nada aqui neste filtro.</div>'}`}
 let detailId=null;
-function openGame(id){detailId=id;view="detail";render();scrollTo(0,0)}
-function go(v,f){view=v;if(f)gtaFilter=f;render();scrollTo(0,0)}
-function render(){const views={home,games,metas,perfil,gta,detail:()=>gameDetail(detailId)};
+async function openGame(id,preset){detailId=id;view="detail";filter=preset||"all";showLimit=60;render();scrollTo(0,0);
+if(!TROPHIES[id]){try{const r=await fetch("trophies/"+id+".json?t="+Date.now(),{cache:"no-store"});
+if(r.ok){const d=await r.json();TROPHIES[id]=d.trophies||[]}}catch(e){}
+if(view==="detail"&&detailId===id)render()}}
+function go(v){view=v;render();scrollTo(0,0)}
+function render(){const views={home,games,metas,perfil,detail:()=>gameDetail(detailId)};
 $("#app").innerHTML=views[view]();
-document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===view||(view==="gta"&&b.dataset.v==="games")));
-const q=$("#q");if(q){q.oninput=e=>{query=e.target.value;const pos=q.selectionStart;render();const nq=$("#q");nq.focus();nq.setSelectionRange(pos,pos)}}
-const s=$("#sort");if(s)s.onchange=e=>{sort=e.target.value;render()}}
+document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===view||(view==="detail"&&b.dataset.v==="games")));
+const q=$("#q");if(q){q.oninput=e=>{query=e.target.value;gamesLimit=60;const pos=q.selectionStart;render();const nq=$("#q");nq.focus();nq.setSelectionRange(pos,pos)}}
+const s=$("#sort");if(s)s.onchange=e=>{sort=e.target.value;gamesLimit=60;render()}}
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
 
-function guideFor(t){return GUIDES[String(t.id)]||null}
+function guideFor(comm,t){return comm===GTA_COMM?(GUIDES.gta||{})[String(t.id)]||null:((GUIDES.games||{})[comm]||{})[String(t.id)]||null}
 function paras(txt){return (txt||[]).map(x=>`<p>${esc(x)}</p>`).join("")}
 function gallery(g){if(!g||!g.imagens||!g.imagens.length)return "";
 return `<div class="gal">${g.imagens.map(im=>`<figure><img loading="lazy" src="${esc(im.url)}" alt="${esc(im.legenda||"")}" onclick="openLightbox(this.src)" onerror="this.closest('figure').remove()">
 <figcaption>${esc(im.legenda||"")}${im.fonte?` · <a href="${esc(im.fonte)}" target="_blank" rel="noopener">fonte</a>`:""}</figcaption></figure>`).join("")}</div>`}
 function openLightbox(src){const lb=$("#lightbox");lb.querySelector("img").src=src;lb.classList.add("on")}
 function closeLightbox(){$("#lightbox").classList.remove("on")}
-function openTrophy(id){const t=D.gta.trophies.find(x=>x.id===id);if(!t)return;
-const g=guideFor(t);const[lb,col]=TYPES[t.type]||TYPES.bronze;
+function openTrophy(comm,id){const game=D.games.find(x=>x.npCommunicationId===comm);
+const all=TROPHIES[comm]||(comm===GTA_COMM?D.gta.trophies:[]);
+const t=all.find(x=>x.id===id);if(!t)return;
+const g=guideFor(comm,t);const[lb,col]=TYPES[t.type]||TYPES.bronze;
 const pct=t.progress!=null&&t.progressTarget?Math.min(100,Math.round(100*t.progress/t.progressTarget)):null;
 let body="";
 if(g&&g.short){body=`<div class="gsec"><h3>Como era</h3>${paras(g.short)}</div>`}
@@ -250,23 +258,25 @@ ${g.tips?`<div class="gsec"><h3>Dicas e erros comuns</h3><ul>${g.tips.map(x=>`<l
 ${g.warn?`<div class="gsec"><div class="warn">⚠️ ${esc(g.warn)}</div></div>`:""}
 ${g.map?`<a class="mapbtn" href="${esc(g.map)}" target="_blank" rel="noopener">🗺️ Abrir o mapa</a>`:""}
 ${g.sources&&g.sources.length?`<div class="gsec"><h3>Fontes</h3><div class="src">${g.sources.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join("<br>")}</div></div>`:""}`}
-else{body=`<div class="gsec"><p>${esc(t.detail)}</p></div>`}
+else{body=`<div class="gsec"><h3>Detalhe oficial</h3><p>${esc(t.detail)}</p>${t.earned?"":'<p style="color:var(--mut)">Guia detalhado deste troféu ainda não entrou na PLATINA. Por enquanto vale a descrição oficial acima'+(t.rareRate!=null?" e a raridade: "+String(t.rareRate).replace(".",",")+"% dos jogadores têm.":".")+'</p>'}</div>`}
 $("#sheet").innerHTML=`<div class="sheet-wrap">
 <div class="sheet-top"><button class="back" onclick="closeTrophy()">← Voltar</button>
 <button class="x" onclick="closeTrophy()" aria-label="Fechar">✕</button></div>
 <div class="sheet-hero ${t.earned?"":"locked"}"><img src="${esc(t.icon)}" alt="">
-<div class="type" style="color:${col};margin-top:12px">${lb} · Grand Theft Auto VI</div>
+<div class="type" style="color:${col};margin-top:12px">${lb} · ${esc(game?game.name:"")}</div>
 <h2>${esc(t.name)}</h2><div class="dt">${esc(t.detail)}</div></div>
 <div class="sheet-prog"><div class="row"><span>${t.earned?"Conquistado ✓":"Seu progresso"}</span>
 <b>${t.earned&&t.earnedAt?new Date(t.earnedAt).toLocaleDateString("pt-BR"):pct!=null?t.progress+"/"+t.progressTarget:"Ainda não"}</b></div>
 ${pct!=null&&!t.earned?`<div class="bar"><i style="width:${pct}%"></i></div>
 <div class="row" style="margin-top:7px"><span>${pct}%</span><span>faltam ${t.progressTarget-t.progress}</span></div>`:""}
+${t.rareRate!=null?`<div class="row" style="margin-top:7px"><span>Raridade</span><span>${RARE[t.rare]||""} · ${String(t.rareRate).replace(".",",")}% dos jogadores</span></div>`:""}
 </div>${gallery(g)}${body}
 <footer><a href="https://iego.onrender.com">Desenvolvido por Iego</a></footer></div>`;
 $("#sheet").classList.add("on");$("#sheet").scrollTop=0;document.body.classList.add("locked")}
 function closeTrophy(){$("#sheet").classList.remove("on");document.body.classList.remove("locked")}
 addEventListener("keydown",e=>{if(e.key==="Escape"){closeLightbox();closeTrophy()}});
 async function load(manual){try{const r=await fetch("snapshot.json?t="+Date.now(),{cache:"no-store"});D=await r.json();
+if(manual){TROPHIES={};fetchGuides()}
 $("#updated").textContent="Atualizado em "+new Date(D.updatedAt).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
 render();if(manual)toast("Troféus atualizados ✓")}catch(e){if(!D)$("#app").innerHTML='<div class="empty">Não deu para carregar seus troféus.</div>';else if(manual)toast("Não deu para atualizar agora")}}
 function toast(msg){let t=document.createElement("div");t.textContent=msg;
@@ -281,7 +291,9 @@ el.textContent=dy>80?"↻ Solte para atualizar":"↓ Puxe para atualizar"}},{pas
 addEventListener("touchend",e=>{const el=$("#pull");
 if(pulling&&startY!=null&&(e.changedTouches[0].clientY-startY)>80){el.textContent="Atualizando…";load(true)}
 setTimeout(()=>{el.style.height="0"},350);startY=null;pulling=false});
-fetch("guides.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(g=>{GUIDES=g}).catch(()=>{});
+function fetchGuides(){fetch("guides.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(g=>{
+GUIDES=g&&g.gta?g:{gta:g||{},games:{}};if(view==="detail")render()}).catch(()=>{})}
+fetchGuides();
 load(false);
 </script>
 </body>
