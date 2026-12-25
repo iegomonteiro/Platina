@@ -110,6 +110,15 @@ footer a{color:var(--mut);font-weight:600}
 .mapbtn{display:block;text-align:center;background:var(--card);border:1px solid var(--line);color:var(--plat);border-radius:14px;padding:14px;font-weight:700;font-size:15px;margin:12px 0}
 .src{font-size:12px;color:var(--mut);line-height:1.7;word-break:break-all}
 .src a{color:var(--mut);text-decoration:underline}
+.gal{margin:16px 0}
+.gal figure{margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.gal img{width:100%;display:block;cursor:zoom-in;background:var(--card2)}
+.gal figcaption{padding:10px 13px;font-size:12.5px;color:var(--mut);line-height:1.45}
+.gal figcaption a{color:var(--plat);text-decoration:underline}
+#lightbox{position:fixed;inset:0;z-index:40;background:rgba(4,7,16,.96);display:none;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom))}
+#lightbox.on{display:flex}
+#lightbox img{max-width:100%;max-height:100%;border-radius:12px;object-fit:contain}
+#lightbox .x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;width:38px;height:38px;font-size:16px;cursor:pointer}
 body.locked{overflow:hidden}
 .back{background:none;border:0;color:var(--plat);font-size:15px;font-weight:700;padding:10px 0;cursor:pointer}
 </style>
@@ -126,6 +135,7 @@ body.locked{overflow:hidden}
 <footer><a href="https://iego.onrender.com">Desenvolvido por Iego</a></footer>
 </div>
 <div id="sheet" role="dialog" aria-modal="true"></div>
+<div id="lightbox" onclick="closeLightbox()"><button class="x" aria-label="Fechar">✕</button><img alt=""></div>
 <nav id="nav">
 <button data-v="home" class="on"><span class="ic">🏠</span>Início</button>
 <button data-v="games"><span class="ic">🎮</span>Jogos</button>
@@ -222,6 +232,11 @@ document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.v
 
 function guideFor(t){return GUIDES[String(t.id)]||null}
 function paras(txt){return (txt||[]).map(x=>`<p>${esc(x)}</p>`).join("")}
+function gallery(g){if(!g||!g.imagens||!g.imagens.length)return "";
+return `<div class="gal">${g.imagens.map(im=>`<figure><img loading="lazy" src="${esc(im.url)}" alt="${esc(im.legenda||"")}" onclick="openLightbox(this.src)" onerror="this.closest('figure').remove()">
+<figcaption>${esc(im.legenda||"")}${im.fonte?` · <a href="${esc(im.fonte)}" target="_blank" rel="noopener">fonte</a>`:""}</figcaption></figure>`).join("")}</div>`}
+function openLightbox(src){const lb=$("#lightbox");lb.querySelector("img").src=src;lb.classList.add("on")}
+function closeLightbox(){$("#lightbox").classList.remove("on")}
 function openTrophy(id){const t=D.gta.trophies.find(x=>x.id===id);if(!t)return;
 const g=guideFor(t);const[lb,col]=TYPES[t.type]||TYPES.bronze;
 const pct=t.progress!=null&&t.progressTarget?Math.min(100,Math.round(100*t.progress/t.progressTarget)):null;
@@ -246,11 +261,11 @@ $("#sheet").innerHTML=`<div class="sheet-wrap">
 <b>${t.earned&&t.earnedAt?new Date(t.earnedAt).toLocaleDateString("pt-BR"):pct!=null?t.progress+"/"+t.progressTarget:"Ainda não"}</b></div>
 ${pct!=null&&!t.earned?`<div class="bar"><i style="width:${pct}%"></i></div>
 <div class="row" style="margin-top:7px"><span>${pct}%</span><span>faltam ${t.progressTarget-t.progress}</span></div>`:""}
-</div>${body}
+</div>${gallery(g)}${body}
 <footer><a href="https://iego.onrender.com">Desenvolvido por Iego</a></footer></div>`;
 $("#sheet").classList.add("on");$("#sheet").scrollTop=0;document.body.classList.add("locked")}
 function closeTrophy(){$("#sheet").classList.remove("on");document.body.classList.remove("locked")}
-addEventListener("keydown",e=>{if(e.key==="Escape")closeTrophy()});
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeLightbox();closeTrophy()}});
 async function load(manual){try{const r=await fetch("snapshot.json?t="+Date.now(),{cache:"no-store"});D=await r.json();
 $("#updated").textContent="Atualizado em "+new Date(D.updatedAt).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
 render();if(manual)toast("Troféus atualizados ✓")}catch(e){if(!D)$("#app").innerHTML='<div class="empty">Não deu para carregar seus troféus.</div>';else if(manual)toast("Não deu para atualizar agora")}}
