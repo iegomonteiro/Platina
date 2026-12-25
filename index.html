@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PLATINA</title>
+<meta name="description" content="Tracker de troféus do PlayStation">
+<meta name="theme-color" content="#0a1022">
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PLATINA">
+<link rel="manifest" href="/manifest.webmanifest">
+<style>
+:root{--bg:#0a1022;--card:#121b33;--card2:#182444;--line:#22315c;--txt:#eef3ff;--mut:#93a4c9;--acc:#2e6bff;--plat:#9fd8ff;--gold:#f5c542;--silver:#c7d2e0;--bronze:#d08a4e}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:clip;overscroll-behavior-x:none}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding:calc(14px + env(safe-area-inset-top)) 0 6px;display:flex;align-items:center;gap:10px}
+header img{width:34px;height:34px;border-radius:9px}
+header h1{font-size:20px;letter-spacing:.22em;font-weight:800}
+header .sub{margin-left:auto;font-size:11px;color:var(--mut);text-align:right}
+.view{display:none}.view.on{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.profile{display:flex;gap:14px;align-items:center}
+.profile img.av{width:64px;height:64px;border-radius:50%;border:2px solid var(--plat);object-fit:cover;background:var(--card2)}
+.profile .id{font-size:19px;font-weight:700}
+.profile .lvl{color:var(--mut);font-size:13px;margin-top:2px}
+.bar{height:8px;background:#0d1730;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--plat));border-radius:99px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.strip .t{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.strip .n{font-size:20px;font-weight:800}
+.strip .l{font-size:11px;color:var(--mut);margin-top:2px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}
+h2.sec{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:20px 2px 8px}
+.focus{display:flex;gap:12px;align-items:center}
+.focus img{width:52px;height:52px;border-radius:12px;object-fit:cover}
+.focus .nm{font-weight:700;font-size:15px}
+.focus .dt{color:var(--mut);font-size:12.5px;margin-top:2px}
+.bigbtn{display:block;width:100%;background:linear-gradient(90deg,var(--acc),#4d8bff);color:#fff;border:0;border-radius:14px;padding:15px;font-size:15px;font-weight:700;margin:12px 0;cursor:pointer}
+.gta-hero{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);margin:12px 0;background:var(--card)}
+.gta-hero img.bg{width:100%;height:170px;object-fit:cover;display:block;filter:brightness(.75)}
+.gta-hero .ov{position:absolute;inset:auto 0 0 0;padding:14px 16px;background:linear-gradient(transparent,rgba(6,10,24,.92))}
+.gta-hero .nm{font-size:20px;font-weight:800}
+.gta-hero .pc{color:var(--plat);font-weight:700}
+.tools{display:flex;gap:8px;margin:12px 0}
+.tools input{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:11px 13px;font-size:16px}
+.tools select{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:11px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer}
+.game img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--card2)}
+.game .gi{padding:9px 10px 11px}
+.game .gn{font-size:12.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:32px}
+.game .gp{font-size:11.5px;color:var(--mut);margin-top:5px;display:flex;justify-content:space-between}
+.seal{color:var(--plat);font-weight:800}
+.chips{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.trophy{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin:8px 0}
+.trophy img{width:48px;height:48px;border-radius:10px;object-fit:cover;background:var(--card2);flex:none}
+.trophy.locked img{filter:grayscale(.85) brightness(.75)}
+.trophy .tn{font-weight:700;font-size:14.5px}
+.trophy .td{color:var(--mut);font-size:12.5px;margin-top:1px;line-height:1.35}
+.trophy .tp{font-size:12px;color:var(--plat);font-weight:700;margin-top:4px}
+.trophy .tag{margin-left:auto;flex:none;font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:4px 8px;border-radius:99px;text-transform:uppercase}
+.tag.miss{background:#2a1a08;color:#ffb35c;border:1px solid #6b4310}
+.tag.got{background:#0d2a1a;color:#5ce39a;border:1px solid #14532d}
+.type{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.counts .c{background:#0d1730;border-radius:12px;padding:10px 4px}
+.counts .n{font-weight:800;font-size:16px}.counts .l{font-size:10.5px;color:var(--mut)}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(10,16,34,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:10}
+nav button{flex:1;background:none;border:0;color:var(--mut);font-size:11px;font-weight:700;padding:6px 0;cursor:pointer;border-radius:12px}
+nav button .ic{display:block;font-size:20px;margin-bottom:2px}
+nav button.on{color:var(--plat)}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:22px 0 8px}
+footer a{color:var(--mut);font-weight:600}
+.empty{color:var(--mut);text-align:center;padding:28px 0;font-size:14px}
+.back{background:none;border:0;color:var(--plat);font-size:15px;font-weight:700;padding:10px 0;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="/icon-192.png" alt="PLATINA">
+<h1>PLATINA</h1>
+<div class="sub" id="updated"></div>
+</header>
+<main id="app"><div class="empty">Carregando seus troféus…</div></main>
+<footer><a href="https://iego.onrender.com">Desenvolvido por Iego</a></footer>
+</div>
+<nav id="nav">
+<button data-v="home" class="on"><span class="ic">🏠</span>Início</button>
+<button data-v="games"><span class="ic">🎮</span>Jogos</button>
+<button data-v="metas"><span class="ic">🎯</span>Metas</button>
+<button data-v="perfil"><span class="ic">👤</span>Perfil</button>
+</nav>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TYPES={platinum:["Platina","var(--plat)"],gold:["Ouro","var(--gold)"],silver:["Prata","var(--silver)"],bronze:["Bronze","var(--bronze)"]};
+let D=null,view="home",gtaFilter="miss",query="",sort="recent";
+const sum=a=>Object.values(a||{}).reduce((x,y)=>x+y,0);
+function strip(e){return `<div class="strip">${Object.keys(TYPES).map(t=>`<div class="t"><div class="n"><span class="dot" style="background:${TYPES[t][1]}"></span>${e[t]||0}</div><div class="l">${TYPES[t][0]}${t==="platinum"?"s":"s"}</div></div>`).join("")}</div>`}
+function profileCard(){const p=D.profile,s=D.summary;return `<div class="card profile"><img class="av" src="${esc(p.avatar)}" alt="">
+<div style="flex:1;min-width:0"><div class="id">${esc(p.onlineId)}</div>
+<div class="lvl">Nível ${s.trophyLevel} · ${s.progress}% pro próximo nível</div>
+<div class="bar"><i style="width:${s.progress}%"></i></div></div></div>`}
+function focusTrophy(){return D.gta.trophies.find(t=>t.name.includes("Manobras"))||D.gta.trophies.find(t=>!t.earned&&t.progress)}
+function home(){const g=D.gta,f=focusTrophy();return profileCard()+strip(D.summary.earnedTrophies)+`
+<h2 class="sec">Meta em foco</h2>
+<div class="card focus"><img src="${esc(f.icon)}" alt=""><div style="flex:1;min-width:0">
+<div class="nm">${esc(f.name)}</div><div class="dt">${esc(f.detail)}</div>
+<div class="bar"><i style="width:${Math.round(100*f.progress/f.progressTarget)}%"></i></div>
+<div class="dt" style="margin-top:5px"><b style="color:var(--plat)">${f.progress}/${f.progressTarget}</b> · faltam ${f.progressTarget-f.progress}</div></div></div>
+<div class="gta-hero"><img class="bg" src="${esc(D.games.find(x=>x.name===g.name)?.icon||"")}" alt="">
+<div class="ov"><div class="nm">${esc(g.name)}</div><div><span class="pc">${g.progress}%</span> · ${sum(g.earned)}/${sum(g.defined)} troféus · faltam ${g.trophies.filter(t=>!t.earned).length} pra platina</div></div></div>
+<button class="bigbtn" onclick="go('gta','miss')">O que falta pra platina do GTA VI</button>`}
+function games(){let list=D.games.filter(g=>g.name.toLowerCase().includes(query.toLowerCase()));
+if(sort==="progress")list=[...list].sort((a,b)=>b.progress-a.progress);
+if(sort==="name")list=[...list].sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
+return `<div class="tools"><input id="q" type="search" placeholder="Buscar nos ${D.gamesCount} jogos" value="${esc(query)}">
+<select id="sort"><option value="recent" ${sort==="recent"?"selected":""}>Recentes</option>
+<option value="progress" ${sort==="progress"?"selected":""}>Progresso</option>
+<option value="name" ${sort==="name"?"selected":""}>Nome</option></select></div>
+<div class="grid">${list.map(g=>`<div class="game" onclick="openGame('${esc(g.npCommunicationId)}')">
+<img loading="lazy" src="${esc(g.icon)}" alt=""><div class="gi"><div class="gn">${esc(g.name)}</div>
+<div class="gp"><span>${g.progress}%</span>${(g.earned?.platinum||0)>0?'<span class="seal">🏆 Platina</span>':`<span>${sum(g.earned)}/${sum(g.defined)}</span>`}</div>
+<div class="bar"><i style="width:${g.progress}%"></i></div></div></div>`).join("")||'<div class="empty">Nenhum jogo com esse nome.</div>'}</div>`}
+function trophyRow(t){const[lb,col]=TYPES[t.type]||TYPES.bronze;return `<div class="trophy ${t.earned?"":"locked"}">
+<img loading="lazy" src="${esc(t.icon)}" alt=""><div style="flex:1;min-width:0">
+<div class="type" style="color:${col}">${lb}</div><div class="tn">${esc(t.name)}</div>
+<div class="td">${esc(t.detail)}</div>
+${t.progress!=null&&!t.earned?`<div class="tp">${t.progress}/${t.progressTarget}</div><div class="bar"><i style="width:${Math.min(100,Math.round(100*t.progress/t.progressTarget))}%"></i></div>`:""}
+${t.earned&&t.earnedAt?`<div class="tp" style="color:var(--mut)">${new Date(t.earnedAt).toLocaleDateString("pt-BR")}</div>`:""}
+</div><span class="tag ${t.earned?"got":"miss"}">${t.earned?"Conquistado":"Falta"}</span></div>`}
+function gta(){const g=D.gta;let list=g.trophies;
+if(gtaFilter==="miss")list=list.filter(t=>!t.earned);
+if(gtaFilter==="got")list=list.filter(t=>t.earned);
+return `<button class="back" onclick="go('games')">← Jogos</button>
+<div class="gta-hero"><img class="bg" src="${esc(D.games.find(x=>x.name===g.name)?.icon||"")}" alt="">
+<div class="ov"><div class="nm">${esc(g.name)}</div><div><span class="pc">${g.progress}%</span> · ${sum(g.earned)}/${sum(g.defined)} troféus</div></div></div>
+<div class="counts">${Object.keys(TYPES).map(t=>`<div class="c"><div class="n" style="color:${TYPES[t][1]}">${g.earned[t]||0}/${g.defined[t]||0}</div><div class="l">${TYPES[t][0]}</div></div>`).join("")}</div>
+<div class="chips">${[["all","Todos"],["miss","Faltam"],["got","Conquistados"]].map(([k,l])=>`<button class="chip ${gtaFilter===k?"on":""}" onclick="gtaFilter='${k}';render()">${l}</button>`).join("")}</div>
+${list.map(trophyRow).join("")}`}
+function metas(){const miss=D.gta.trophies.filter(t=>!t.earned&&t.progress!=null)
+.sort((a,b)=>(b.progress/b.progressTarget)-(a.progress/a.progressTarget));
+const others=D.gta.trophies.filter(t=>!t.earned&&t.progress==null&&t.type!=="platinum");
+return `<h2 class="sec">Rumo à platina do GTA VI</h2>
+${miss.map(trophyRow).join("")}
+<h2 class="sec">Sem contador, só fazer</h2>${others.map(trophyRow).join("")}`}
+function perfil(){const plats=D.games.filter(g=>(g.earned?.platinum||0)>0);
+const recent=D.games.slice(0,6);
+return profileCard()+strip(D.summary.earnedTrophies)+`
+<div class="card"><div class="counts">
+<div class="c"><div class="n">${D.gamesCount}</div><div class="l">Jogos</div></div>
+<div class="c"><div class="n">${sum(D.summary.earnedTrophies)}</div><div class="l">Troféus</div></div>
+<div class="c"><div class="n">${D.platinums}</div><div class="l">Platinas</div></div>
+<div class="c"><div class="n">${D.summary.trophyLevel}</div><div class="l">Nível</div></div></div></div>
+<h2 class="sec">Suas platinas</h2>
+${plats.map(g=>`<div class="trophy"><img src="${esc(g.icon)}" alt=""><div style="flex:1;min-width:0">
+<div class="type" style="color:var(--plat)">Platina</div><div class="tn">${esc(g.name)}</div>
+<div class="td">${g.progress}% · ${sum(g.earned)}/${sum(g.defined)} troféus</div></div></div>`).join("")}
+<h2 class="sec">Jogos recentes</h2>
+${recent.map(g=>`<div class="trophy" onclick="openGame('${esc(g.npCommunicationId)}')"><img src="${esc(g.icon)}" alt="">
+<div style="flex:1;min-width:0"><div class="tn">${esc(g.name)}</div>
+<div class="td">${g.progress}% · ${sum(g.earned)}/${sum(g.defined)} troféus</div>
+<div class="bar"><i style="width:${g.progress}%"></i></div></div></div>`).join("")}`}
+function gameDetail(id){const g=D.games.find(x=>x.npCommunicationId===id);if(!g)return games();
+if(g.name===D.gta.name)return gta();
+return `<button class="back" onclick="go('games')">← Jogos</button>
+<div class="gta-hero"><img class="bg" src="${esc(g.icon)}" alt="">
+<div class="ov"><div class="nm">${esc(g.name)}</div><div><span class="pc">${g.progress}%</span> · ${esc(g.platform||"")} · ${sum(g.earned)}/${sum(g.defined)} troféus</div></div></div>
+<div class="counts">${Object.keys(TYPES).map(t=>`<div class="c"><div class="n" style="color:${TYPES[t][1]}">${g.earned?.[t]||0}/${g.defined?.[t]||0}</div><div class="l">${TYPES[t][0]}</div></div>`).join("")}</div>
+<div class="empty">Lista de troféus detalhada por enquanto só no GTA VI.</div>`}
+let detailId=null;
+function openGame(id){detailId=id;view="detail";render();scrollTo(0,0)}
+function go(v,f){view=v;if(f)gtaFilter=f;render();scrollTo(0,0)}
+function render(){const views={home,games,metas,perfil,gta,detail:()=>gameDetail(detailId)};
+$("#app").innerHTML=views[view]();
+document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===view||(view==="gta"&&b.dataset.v==="games")));
+const q=$("#q");if(q){q.oninput=e=>{query=e.target.value;const pos=q.selectionStart;render();const nq=$("#q");nq.focus();nq.setSelectionRange(pos,pos)}}
+const s=$("#sort");if(s)s.onchange=e=>{sort=e.target.value;render()}}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+fetch("snapshot.json").then(r=>r.json()).then(d=>{D=d;
+$("#updated").textContent="Atualizado em "+new Date(d.updatedAt).toLocaleDateString("pt-BR");
+render()}).catch(()=>{$("#app").innerHTML='<div class="empty">Não deu para carregar seus troféus.</div>'});
+</script>
+</body>
+</html>
