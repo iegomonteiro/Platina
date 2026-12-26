@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,6 +13,9 @@
 <meta name="apple-mobile-web-app-title" content="beaten">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://cdn.cloudflare.steamstatic.com" crossorigin>
+<link rel="preconnect" href="https://shared.akamai.steamstatic.com" crossorigin>
+<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
+<link rel="preconnect" href="https://wsrv.nl" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -64,7 +67,9 @@ img{display:block;max-width:100%}
 .covercard{display:block;width:100%;min-width:0;max-width:100%;overflow:hidden;text-align:left}
 .cover{position:relative;display:block;width:100%;overflow:hidden;border-radius:12px;background:linear-gradient(160deg,#26262f,#17171f);aspect-ratio:3/4}
 .cover img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
-.cover .fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:700;font-size:14px;line-height:1.3;color:var(--soft)}
+.cover .fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-weight:600;font-size:12px;line-height:1.35;color:var(--soft);overflow:hidden}
+.cover img{position:relative;z-index:1;opacity:0;transition:opacity .25s}
+.cover img.ok{opacity:1}
 .match{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.7);color:var(--mint);font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;z-index:2}
 .heart{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.7);color:var(--amber);display:flex;align-items:center;justify-content:center;font-size:13px;z-index:2}
 .ctitle{margin-top:8px;height:34px;font-size:13px;font-weight:500;line-height:17px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -127,7 +132,9 @@ textarea.input{padding:12px 14px;min-height:84px;resize:vertical}
 @media(min-width:768px){.palco .in{max-width:720px}}
 .palco .toprow{display:flex;gap:16px;align-items:flex-end;margin-top:-112px;position:relative;z-index:2}
 .palco .pcover{width:118px;flex:none;border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:linear-gradient(160deg,#26262f,#17171f);box-shadow:0 18px 40px rgba(0,0,0,.55);position:relative}
-.palco .pcover img{width:100%;height:100%;object-fit:cover}
+.palco .pcover img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.palco .pcover img.ok{opacity:1}
+.palco .pcover .fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:600;font-size:13px;color:var(--soft)}
 .palco h1{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
 .stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
 .stat3 .l{font-size:11px;color:var(--dim)}
@@ -212,7 +219,7 @@ const S={
   entries:[], sessions:[], lists:[], listItems:[], favorites:[null,null,null,null],
   profile:{display_name:'',username:'',bio:'',avatar_url:'',banner_url:'',accent:''},
   dismissed:[], frase:null, recs:[], recsCarregando:false,
-  buscaBiblio:'', filtroStatus:'todos', filtroGenero:'', ordena:'recentes', soFav:false,
+  buscaBiblio:'', filtroStatus:'todos', biblioLimite:60, filtroGenero:'', ordena:'recentes', soFav:false,
   topicoAberto:'chorar', topicosCache:{}, editandoFav:false, retroAberta:false,
   palco:null, sheet:null, toastTimer:null
 };
@@ -395,11 +402,28 @@ async function recomendacoes(){
 </script>
 <script>
 /* ---------- componentes ---------- */
-function capaHtml(g,extra){
+function capaLeve(url,largura){
+  // Capa Steam é grande pra grade (600x900); serve versão leve via wsrv, original é a reserva no onerror. Wikimedia já vem pequena.
+  if(/steamstatic\.com/.test(url)&&!/^data:/.test(url)){
+    const limpa=url.replace(/^https?:\/\//,'').split('?')[0];
+    return 'https://wsrv.nl/?url=ssl:'+limpa+'&w='+largura+'&h='+Math.round(largura*4/3)+'&fit=cover&output=webp';
+  }
+  return url;
+}
+function capaHtml(g,extra,opts){
+  opts=opts||{};
   const fb='<span class="fallback">'+esc(g.title)+'</span>';
   if(!g.cover_url)return '<span class="cover">'+fb+(extra||'')+'</span>';
-  const reserva=g.backdrop_url&&g.backdrop_url!==g.cover_url?' onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\''+esc(g.backdrop_url)+'\'}else this.remove()"':' onerror="this.remove()"';
-  return '<span class="cover">'+fb+'<img src="'+esc(g.cover_url)+'" alt="" loading="lazy" decoding="async"'+reserva+'>'+(extra||'')+'</span>';
+  const reserva=g.backdrop_url&&g.backdrop_url!==g.cover_url?esc(g.backdrop_url):'';
+  const leve=capaLeve(g.cover_url,opts.largura||240);
+  const srcset=leve!==g.cover_url?' srcset="'+esc(capaLeve(g.cover_url,180))+' 180w, '+esc(leve)+' 240w, '+esc(capaLeve(g.cover_url,360))+' 360w" sizes="(min-width:640px) 160px, 33vw"':'';
+  const prio=opts.prioridade?' fetchpriority="high" loading="eager"':' loading="lazy"';
+  // Sem título atrás da capa: o fallback só aparece se a imagem falhar de verdade.
+  return '<span class="cover"><img src="'+esc(leve)+'"'+srcset+' alt=""'+prio+' decoding="async"'+
+    ' onload="this.classList.add(\'ok\')"'+
+    ' onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(g.cover_url)+'\' }'+
+    (reserva?'else if(!this.dataset.r2){this.dataset.r2=1;this.src=\''+reserva+'\'}':'')+
+    'else{this.parentNode.innerHTML=\''+fb.replace(/'/g,"\\'")+'\'}">'+(extra||'')+'</span>';
 }
 function cartao(g,opts){
   opts=opts||{};
@@ -411,7 +435,7 @@ function cartao(g,opts){
   if(e&&e.favorite)extra+='<span class="heart">♥</span>';
   const meta=nota!=null?'<span class="star">★</span> '+fmtNota(nota)+(ano?' · '+ano:''):(ano?String(ano):'');
   return '<div class="cell"><button class="covercard press" onclick="abrirPalco(\''+esc(g.game_key)+'\')">'+
-    capaHtml(g,extra)+
+    capaHtml(g,extra,{prioridade:opts.prioridade})+
     '<span class="ctitle">'+esc(g.title)+'</span>'+
     '<span class="cmeta">'+meta+'</span>'+
     (opts.selo&&e?'<span class="selo '+e.status+'">'+STATUS[e.status]+'</span>':'')+
@@ -525,10 +549,10 @@ function viewBiblioteca(){
   if(S.ordena==='nota')lista.sort((a,b)=>(b.rating||0)-(a.rating||0));
   else if(S.ordena==='horas')lista.sort((a,b)=>(b.hours||0)-(a.hours||0));
   else if(S.ordena==='az')lista.sort((a,b)=>a.title.localeCompare(b.title));
-  const chip=(valor,rotulo)=>'<button class="chip press '+(S.filtroStatus===valor?'on':'')+'" onclick="S.filtroStatus=\''+valor+'\';render()">'+rotulo+' · '+cont[valor]+'</button>';
+  const chip=(valor,rotulo)=>'<button class="chip press '+(S.filtroStatus===valor?'on':'')+'" onclick="S.filtroStatus=\''+valor+'\';S.biblioLimite=60;render()">'+rotulo+' · '+cont[valor]+'</button>';
   let h='<div class="wrap">'+cabecalho('Biblioteca');
   h+='<div class="searchbar"><label class="box"><span class="muted">⌕</span>'+
-    '<input placeholder="Buscar na sua estante" value="'+esc(S.buscaBiblio)+'" oninput="S.buscaBiblio=this.value;render();const i=document.querySelector(\'.searchbar input\');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></label>'+
+    '<input placeholder="Buscar na sua estante" value="'+esc(S.buscaBiblio)+'" oninput="S.buscaBiblio=this.value;S.biblioLimite=60;render();const i=document.querySelector(\'.searchbar input\');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></label>'+
     '<button class="iconbtn press" onclick="abrirFiltros()" aria-label="Filtros">⚙</button></div>';
   h+='<div class="chips" style="margin-top:14px">'+chip('todos','Todos')+chip('jogando','Jogando')+chip('backlog','Backlog')+chip('quero','Quero jogar')+chip('zerado','Zerado')+chip('abandonado','Abandonado')+'</div>';
   if(!lista.length){
@@ -536,7 +560,9 @@ function viewBiblioteca(){
       '<p class="muted small">'+(S.entries.length?'Nenhum jogo bate com esse filtro.':'Registra o primeiro jogo pra começar sua estante.')+'</p>'+
       '<button class="btn btn-amber press" onclick="abrirRegistrar()">Registrar um jogo</button></div>';
   }else{
-    h+='<div class="grid3" style="margin-top:22px">'+lista.map(e=>cartao(e,{selo:true})).join('')+'</div>';
+    const visiveis=lista.slice(0,S.biblioLimite);
+    h+='<div class="grid3" style="margin-top:22px">'+visiveis.map((e,i)=>cartao(e,{selo:true,prioridade:i<9})).join('')+'</div>';
+    if(lista.length>visiveis.length)h+='<div style="margin-top:26px;text-align:center"><button class="btn press" onclick="S.biblioLimite+=60;render()">Mostrar mais ('+(lista.length-visiveis.length)+' restantes)</button></div>';
   }
   return h+credito()+'</div>';
 }
@@ -968,8 +994,7 @@ function renderPalco(){
     '<div class="band">'+(dados.backdrop_url||dados.cover_url?'<img src="'+esc(dados.backdrop_url||dados.cover_url)+'" alt="" onerror="this.remove()">':'')+
       '<span class="grad"></span><button class="close press" onclick="fecharPalco()" aria-label="Voltar">✕</button></div>'+
     '<div class="in"><div class="toprow">'+
-      '<span class="pcover"><span class="fallback" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:700;color:var(--soft)">'+esc(dados.title)+'</span>'+
-      (dados.cover_url?'<img src="'+esc(dados.cover_url)+'" alt="" style="position:relative" onerror="this.remove()">':'')+'</span>'+
+      '<span class="pcover">'+(dados.cover_url?'<img src="'+esc(capaLeve(dados.cover_url,360))+'" alt="" fetchpriority="high" decoding="async" onload="this.classList.add(\'ok\')" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\''+esc(dados.cover_url)+'\'}"else this.remove()">':'<span class="fallback">'+esc(dados.title)+'</span>')+'</span>'+
       '<span style="flex:1;min-width:0;padding-bottom:4px"><h1>'+esc(dados.title)+'</h1>'+
       '<div class="muted small" style="margin-top:6px">'+esc([dados.release_year,(dados.genres||[]).join(', ')].filter(Boolean).join(' · '))+'</div>'+
       ((dados.platforms||[]).length||dados.developer?'<div class="muted small">'+esc([dados.developer,(dados.platforms||[]).join(' · ')].filter(Boolean).join(' · '))+'</div>':'')+
