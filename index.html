@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -410,6 +410,11 @@ function capaLeve(url,largura){
   }
   return url;
 }
+function capaFalhou(img){
+  const pai=img.parentNode;if(!pai)return;
+  const fb=document.createElement('span');fb.className='fallback';fb.textContent=img.dataset.titulo||'';
+  pai.replaceChild(fb,img);
+}
 function capaHtml(g,extra,opts){
   opts=opts||{};
   const fb='<span class="fallback">'+esc(g.title)+'</span>';
@@ -419,11 +424,11 @@ function capaHtml(g,extra,opts){
   const srcset=leve!==g.cover_url?' srcset="'+esc(capaLeve(g.cover_url,180))+' 180w, '+esc(leve)+' 240w, '+esc(capaLeve(g.cover_url,360))+' 360w" sizes="(min-width:640px) 160px, 33vw"':'';
   const prio=opts.prioridade?' fetchpriority="high" loading="eager"':' loading="lazy"';
   // Sem título atrás da capa: o fallback só aparece se a imagem falhar de verdade.
-  return '<span class="cover"><img src="'+esc(leve)+'"'+srcset+' alt=""'+prio+' decoding="async"'+
+  return '<span class="cover"><img src="'+esc(leve)+'"'+srcset+' alt="" data-titulo="'+esc(g.title)+'"'+prio+' decoding="async"'+
     ' onload="this.classList.add(\'ok\')"'+
     ' onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(g.cover_url)+'\' }'+
     (reserva?'else if(!this.dataset.r2){this.dataset.r2=1;this.src=\''+reserva+'\'}':'')+
-    'else{this.parentNode.innerHTML=\''+fb.replace(/'/g,"\\'")+'\'}">'+(extra||'')+'</span>';
+    'else{capaFalhou(this)}">'+(extra||'')+'</span>';
 }
 function cartao(g,opts){
   opts=opts||{};
