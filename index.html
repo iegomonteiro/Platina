@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -54,9 +54,16 @@ img{display:block;max-width:100%}
 .chip.amber{background:var(--amber);color:var(--on-amber);font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{transition:transform .15s,background .2s,color .2s}.chip:active{transform:scale(.96)}
-.actgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
-.actbtn{min-height:40px;border-radius:12px;background:var(--surface2);color:var(--soft);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;transition:transform .15s,background .2s}
-.actbtn:active{transform:scale(.96)}.actbtn.amber{background:var(--amber);color:var(--on-amber);font-weight:700}.actbtn.on{background:var(--text);color:#000}
+.actgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:16px}
+.actbtn{height:38px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);color:var(--soft);font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 4px;white-space:nowrap;overflow:hidden;transition:transform .15s,background .2s,color .2s,border-color .2s}
+.actbtn svg{width:14px;height:14px;flex:none}
+.actbtn:active{transform:scale(.96)}.actbtn.amber{background:var(--amber);border-color:transparent;color:var(--on-amber);font-weight:700}.actbtn.on{background:var(--text);border-color:transparent;color:#000}
+.statusgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
+.statusgrid .chip{width:100%;justify-content:center;height:36px;font-size:12.5px;padding:0 4px}
+.modogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.modogrid .chip{width:100%;justify-content:center;height:36px;font-size:12.5px;padding:0 4px}
+.btn-sm{height:40px;min-height:40px;padding:0 16px;font-size:13.5px;border-radius:99px}
+.input-sm{min-height:40px;height:40px;font-size:14px}
 .hltb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .hltb .h{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
 .hltb .v{font-size:17px;font-weight:800;color:var(--amber)}.hltb .l{font-size:11px;color:var(--dim);margin-top:2px;line-height:1.3}
@@ -75,7 +82,7 @@ img{display:block;max-width:100%}
 .sheet{transition:transform .25s cubic-bezier(.22,1,.36,1)}
 .banner-empty{background:linear-gradient(160deg,#26262f,#121218)}
 .pavatar.empty{background:var(--surface2);color:var(--dim)}
-.btn{min-height:44px;padding:0 20px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;background:var(--surface2);color:var(--text)}
+.btn{min-height:42px;font-size:14px;padding:0 20px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;background:var(--surface2);color:var(--text)}
 .btn-amber{background:var(--amber);color:var(--on-amber)}
 .btn-block{width:100%}
 .card{background:var(--surface);border:1px solid rgba(244,244,246,.04);border-radius:16px;padding:16px}
@@ -648,12 +655,10 @@ function viewPerfil(){
   if(!S.user)h+='<div class="card" style="margin-top:18px"><b>Você está sem conta</b><p class="muted small" style="margin:6px 0 12px">Seus jogos ficam só neste aparelho. Entra com a mesma conta do CENA pra guardar tudo na conta.</p><button class="btn btn-amber press" onclick="abrirAuth()">Entrar</button></div>';
   h+='<div class="stats4" style="margin-top:22px">'+
     '<div class="c"><div class="n">'+zerados.length+'</div><div class="l">zerados</div></div>'+
-    '<div class="c"><div class="n">'+(horas?fmtHoras(Math.round(horas)):'—')+'</div><div class="l">horas'+(horasEst?' (est.)':'')+'</div></div>'+
+    '<div class="c"><div class="n" id="perfil-horas-n">'+(horas?fmtHoras(Math.round(horas)):'—')+'</div><div class="l" id="perfil-horas-l">horas'+(horasEst?' (est.)':'')+'</div></div>'+
     '<div class="c"><div class="n">'+(media==null?'—':fmtNota(media))+'</div><div class="l">nota média</div></div>'+
     '<div class="c"><div class="n">'+backlog+'</div><div class="l">no backlog</div></div></div>';
-  if(zerados.length)h+='<p class="muted tiny" style="margin-top:10px;text-align:center">'+
-    (estZerados.length?('Horas estimadas pela história principal de '+estZerados.length+' de '+zerados.length+' zerados'+(horasManuais?', somadas às horas que você registrou':'')+'.')
-      :'Buscando estimativa de horas dos seus zerados…')+'</p>';
+  if(zerados.length)h+='<p class="muted tiny" id="perfil-horas-nota" style="margin-top:10px;text-align:center">'+textoHorasPerfil(zerados,estZerados,horasManuais)+'</p>';
   h+='<h2 class="sec-title">Favoritos<span class="sp"></span><button onclick="S.editandoFav=!S.editandoFav;render()">'+(S.editandoFav?'Pronto':'✎ Editar')+'</button></h2><div class="grid4">';
   for(let i=0;i<4;i++){
     const f=S.favorites[i];
@@ -996,15 +1001,38 @@ async function buscarEstimativa(g){
     return v;
   }catch(e){S.estimativas[g.game_key]=null;return null;}
 }
-let estimativasPerfilBuscando=false;
+let estimativasPerfilBuscando=false,estimativasPerfilPronto=false;
+function textoHorasPerfil(zerados,estZerados,horasManuais){
+  if(estZerados.length)return 'Horas estimadas pela história principal de '+estZerados.length+' de '+zerados.length+' zerados'+(horasManuais?', somadas às horas que você registrou':'')+'.';
+  if(estimativasPerfilPronto)return horasManuais?'Horas que você registrou. Sem estimativa automática pros zerados por enquanto.':'Sem estimativa automática pros seus zerados por enquanto. Informe as horas num jogo pra somar aqui.';
+  return 'Buscando estimativa de horas dos seus zerados…';
+}
+function atualizarHorasPerfil(){
+  const n=document.getElementById('perfil-horas-n'); if(!n)return;
+  const zerados=S.entries.filter(e=>e.status==='zerado');
+  const horasManuais=S.entries.reduce((a,e)=>a+(Number(e.hours)||0),0);
+  const estZerados=zerados.map(e=>({e,est:estimativaDe(e)})).filter(x=>x.est&&x.est.main&&!(Number(x.e.hours)>0));
+  const horasEst=estZerados.reduce((a,x)=>a+Number(x.est.main),0);
+  const horas=horasManuais+horasEst;
+  n.textContent=horas?fmtHoras(Math.round(horas)):'—';
+  const l=document.getElementById('perfil-horas-l'); if(l)l.textContent='horas'+(horasEst?' (est.)':'');
+  const nota=document.getElementById('perfil-horas-nota'); if(nota)nota.textContent=textoHorasPerfil(zerados,estZerados,horasManuais);
+}
 async function buscarEstimativasPerfil(){
-  if(estimativasPerfilBuscando)return; estimativasPerfilBuscando=true;
+  if(estimativasPerfilBuscando||estimativasPerfilPronto)return; estimativasPerfilBuscando=true;
+  /* cache local entra de uma vez, sem rede e sem re-render */
+  try{
+    const cache=JSON.parse(localStorage.getItem('beaten-hltb-v1')||'{}');
+    for(const k in cache){if(S.estimativas[k]===undefined&&Date.now()-cache[k].t<7*864e5)S.estimativas[k]=cache[k].v;}
+  }catch(e){}
+  atualizarHorasPerfil();
   const zerados=S.entries.filter(e=>e.status==='zerado'&&!(Number(e.hours)>0)&&S.estimativas[e.game_key]===undefined&&!estimativaDe(e));
-  for(let i=0;i<zerados.length;i+=4){
-    await Promise.all(zerados.slice(i,i+4).map(e=>buscarEstimativa(e)));
-    if(S.rota==='perfil')render();
+  for(let i=0;i<zerados.length;i+=6){
+    await Promise.all(zerados.slice(i,i+6).map(e=>buscarEstimativa(e)));
+    atualizarHorasPerfil(); /* só o cartão de horas, página e capas intactas */
   }
-  estimativasPerfilBuscando=false;
+  estimativasPerfilBuscando=false;estimativasPerfilPronto=true;
+  atualizarHorasPerfil();
 }
 
 /* ---------- próxima jogatina ---------- */
@@ -1101,6 +1129,13 @@ async function abrirPalco(gameKey){
   if(detalhado&&detalhado!==g){catalogoPorChave[gameKey]=detalhado;if(S.palco&&S.palco.game_key===gameKey){S.palco=Object.assign({},detalhado,entradaDe(gameKey)||{});renderPalco();}}
 }
 function fecharPalco(){S.palco=null;const p=$('#palco');if(p)p.remove();}
+const ICONE={
+ lapis:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',
+ marcador:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4Z"/></svg>',
+ estrela:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1L3.2 9.4l6.1-.8Z"/></svg>',
+ coracao:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3 13.3 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.4.9 4.3 2.4.9-1.5 2.6-2.4 4.3-2.4 2.5 0 4.7 1.9 4.7 4.8 0 4-4 7.2-9 11.2Z"/></svg>',
+ mais:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ relogio:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'};
 function renderPalco(){
   fecharPalcoSemLimpar();
   const g=S.palco;if(!g)return;
@@ -1120,18 +1155,18 @@ function renderPalco(){
       ((dados.platforms||[]).length||dados.developer?'<div class="muted small">'+esc([dados.developer,(dados.platforms||[]).join(' · ')].filter(Boolean).join(' · '))+'</div>':'')+
       '</span></div>'+
     '<div class="actgrid">'+
-      '<button class="actbtn amber press" onclick="abrirRegistrar(S.palco)">✎ Registrar</button>'+
-      '<button class="actbtn press '+(e&&e.status==='backlog'?'on':'')+'" onclick="mudarStatus(\'backlog\')">🔖 Backlog</button>'+
-      '<button class="actbtn press '+(e&&e.status==='quero'?'on':'')+'" onclick="mudarStatus(\'quero\')">✦ Quero jogar</button>'+
-      '<button class="actbtn press '+(e&&e.favorite?'on':'')+'" onclick="alternarFavorito()">'+(e&&e.favorite?'♥ Favorito':'♡ Favorito')+'</button>'+
-      '<button class="actbtn press" onclick="abrirListasDoJogo()">＋ Lista</button>'+
+      '<button class="actbtn amber press" onclick="abrirRegistrar(S.palco)">'+ICONE.lapis+'Registrar</button>'+
+      '<button class="actbtn press '+(e&&e.status==='backlog'?'on':'')+'" onclick="mudarStatus(\'backlog\')">'+ICONE.marcador+'Backlog</button>'+
+      '<button class="actbtn press '+(e&&e.status==='quero'?'on':'')+'" onclick="mudarStatus(\'quero\')">'+ICONE.estrela+'Quero jogar</button>'+
+      '<button class="actbtn press '+(e&&e.favorite?'on':'')+'" onclick="alternarFavorito()">'+ICONE.coracao+'Favorito</button>'+
+      '<button class="actbtn press" onclick="abrirListasDoJogo()">'+ICONE.mais+'Lista</button>'+
       (!e?'<button class="actbtn press" onclick="semInteresse()">Sem interesse</button>':'<span></span>')+
     '</div>'+
     '<div class="card" style="margin-top:18px"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">'+
       '<b style="font-size:14px">Sua nota</b>'+estrelas(e?e.rating:null,'tocarNotaPalco')+
       '<b>'+(e&&e.rating!=null?fmtNota(e.rating):'—')+'</b>'+
       (e?'<span class="selo '+e.status+'" style="margin:0 0 0 auto">'+STATUS[e.status]+'</span>':'')+'</div>'+
-      '<div class="chips" style="margin-top:14px">'+Object.keys(STATUS).map(s=>'<button class="chip press '+(e&&e.status===s?'on':'')+'" onclick="mudarStatus(\''+s+'\')">'+STATUS[s]+'</button>').join('')+'</div>'+
+      '<div class="statusgrid">'+Object.keys(STATUS).map(s=>'<button class="chip press '+(e&&e.status===s?'on':'')+'" onclick="mudarStatus(\''+s+'\')">'+STATUS[s]+'</button>').join('')+'</div>'+
       '<div class="stat3"><div><div class="l">Tempo jogado</div><div class="v">'+fmtHoras(e?e.hours:null)+'</div></div>'+
       '<div><div class="l">Onde jogou</div><div class="v">'+esc(e&&e.played_where?e.played_where:'—')+'</div></div>'+
       '<div><div class="l">Quando</div><div class="v">'+esc(e?dataLabel(e):'—')+'</div></div></div></div>'+
@@ -1146,8 +1181,8 @@ function renderPalco(){
       '<button class="muted press" onclick="apagarSessao(\''+s.id+'\')" aria-label="Apagar sessão">🗑</button></div>').join('')
       :'<p class="muted small">Nenhuma sessão registrada ainda.</p>')+
     '<div class="card" style="margin-top:12px;padding:14px"><textarea id="sessao-nota" class="input" style="background:var(--surface2)" placeholder="Como foi a sessão?"></textarea>'+
-      '<div style="display:flex;gap:10px;margin-top:10px"><input id="sessao-horas" class="input" style="flex:1" inputmode="decimal" placeholder="Horas (ex.: 2,5)">'+
-      '<button class="btn press" style="background:var(--text);color:#000" onclick="adicionarSessao()">Registrar sessão</button></div></div>'+
+      '<div style="display:flex;gap:8px;margin-top:10px"><input id="sessao-horas" class="input input-sm" style="flex:1" inputmode="decimal" placeholder="Horas (ex.: 2,5)">'+
+      '<button class="btn btn-sm press" style="background:var(--text);color:#000" onclick="adicionarSessao()">Registrar sessão</button></div></div>'+
     (nasListas.length?'<h2 class="sec-title">Nas suas listas</h2><div class="chips">'+nasListas.map(l=>'<span class="chip">'+esc(l.name)+'</span>').join('')+'</div>':'')+
     (mesmaVibe.length?'<h2 class="sec-title">Na mesma vibe</h2>'+grade4(mesmaVibe):'')+
     (e?'<div style="margin-top:32px;text-align:center"><button style="color:var(--red);font-weight:600" onclick="confirmarTirar()">Tirar da biblioteca</button></div>':'')+
@@ -1167,7 +1202,7 @@ function secaoHorasHtml(g){
   }else{
     h+='<p class="muted small">Sem estimativa pra esse jogo ainda.</p>';
   }
-  h+='<div style="margin-top:10px"><button class="chip press" onclick="abrirEstimativaManual()">Informar horas</button></div>';
+  h+='<div style="margin-top:12px"><button class="btn btn-sm press" onclick="abrirEstimativaManual()">'+ICONE.relogio+'Informar horas</button></div>';
   return h;
 }
 function abrirEstimativaManual(){
@@ -1207,7 +1242,7 @@ function secaoExtrasHtml(g){
   if((g.modes||[]).length||true){
     const modosMeus=S.extras.filter(x=>x.game_key===g.game_key&&x.kind==='modo'&&x.status==='tenho').map(x=>x.name);
     const modosAtivos=[...new Set([...(g.modes||[]),...modosMeus])];
-    h+='<div class="chips" style="margin-bottom:14px">'+MODOS.map(m=>{
+    h+='<div class="modogrid">'+MODOS.map(m=>{
       const on=modosAtivos.includes(m);
       return '<button class="chip press '+(on?'on':'')+'" onclick="alternarModo(\''+m+'\')">'+(on?'✓ ':'')+m+'</button>';
     }).join('')+'</div>';
@@ -1223,8 +1258,8 @@ function secaoExtrasHtml(g){
   }else{
     h+='<p class="muted small">Nenhuma DLC conhecida pra esse jogo. Se tiver, adiciona aqui embaixo.</p>';
   }
-  h+='<div style="display:flex;gap:8px;margin-top:10px"><input id="nova-dlc" class="input" style="flex:1;min-height:44px" placeholder="Nome da DLC ou expansão">'+
-    '<button class="btn press" onclick="adicionarDlc()">Adicionar</button></div>';
+  h+='<div style="display:flex;gap:8px;margin-top:12px"><input id="nova-dlc" class="input input-sm" style="flex:1" placeholder="Nome da DLC ou expansão">'+
+    '<button class="btn btn-sm press" onclick="adicionarDlc()">'+ICONE.mais+'Adicionar DLC</button></div>';
   return h;
 }
 async function marcarDlc(nome,status){
