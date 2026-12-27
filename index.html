@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -335,7 +335,7 @@ const S={
   entries:[], sessions:[], lists:[], listItems:[], favorites:[null,null,null,null],
   profile:{display_name:'',username:'',bio:'',avatar_url:'',banner_url:'',accent:'',plataformas:[],pc_config:{}},
   extras:[], estimativas:{}, metacritic:{}, sinopses:{}, dismissed:[], frase:null, recs:[], recsCarregando:false,
-  buscaBiblio:'', filtroStatus:'todos', biblioLimite:60, filtroGenero:'', ordena:'recentes', soFav:false,
+  buscaBiblio:'', filtroStatus:'todos', biblioLimite:36, filtroGenero:'', ordena:'recentes', soFav:false,
   topicoAberto:'chorar', topicosCache:{}, editandoFav:false, retroAberta:false,
   palco:null, sheet:null, toastTimer:null
 };
@@ -528,18 +528,18 @@ async function recomendacoes(){
 <script>
 /* ---------- componentes ---------- */
 function capaLeve(url,largura){
-  // Capa Steam é grande pra grade (600x900); serve versão leve via wsrv, original é a reserva no onerror. Wikimedia já vem pequena.
-  if(/(steamstatic\.com|upload\.wikimedia\.org)/.test(url)&&!/^data:/.test(url)){
-    const limpa=url.replace(/^https?:\/\//,'').split('?')[0];
-    return 'https://wsrv.nl/?url=ssl:'+limpa+'&w='+largura+'&h='+Math.round(largura*4/3)+'&fit=cover&output=webp';
-  }
-  return url;
+  // Miniatura de verdade: grade no iPhone tem ~110px CSS, 200px webp q55 basta
+  // (~6KB contra ~23KB do 360 q padrao e ~50KB do original Steam 600x900).
+  if(!url||/^data:/.test(url))return url;
+  const w=Math.min(largura||200,360);
+  const limpa=String(url).replace(/^https?:\/\//,'').split('?')[0];
+  return 'https://wsrv.nl/?url=ssl:'+limpa+'&w='+w+'&h='+Math.round(w*4/3)+'&fit=cover&output=webp&q=55';
 }
 function arteLarga(url){
   // Arte horizontal (heroi/banda): recorte LARGO, nunca o vertical da capa (ampliava e borrava: "TROL NANT").
   if(/(steamstatic\.com|upload\.wikimedia\.org)/.test(url)&&!/^data:/.test(url)){
     const limpa=url.replace(/^https?:\/\//,'').split('?')[0];
-    return 'https://wsrv.nl/?url=ssl:'+limpa+'&w=880&h=440&fit=cover&a=attention&output=webp';
+    return 'https://wsrv.nl/?url=ssl:'+limpa+'&w=720&h=360&fit=cover&a=attention&output=webp&q=60';
   }
   return url;
 }
@@ -555,8 +555,8 @@ function heroiHtml(heroi){
   const abrir='onpointerdown="prefetchPalco(\''+esc(heroi.game_key)+'\')" onclick="abrirPalco(\''+esc(heroi.game_key)+'\')"';
   if(fundoVertical(heroi)&&heroi.cover_url){
     return '<button class="hero vertical press rise" '+abrir+'>'+
-      '<img class="bgblur" src="'+esc(capaLeve(heroi.cover_url,360))+'" alt="" fetchpriority="high" loading="eager" decoding="async" onerror="this.remove()">'+
-      '<img class="capalado" src="'+esc(capaLeve(heroi.cover_url,360))+'" alt="" fetchpriority="high" loading="eager" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\''+esc(heroi.cover_url)+'\'}else this.remove()">'+info+'</button>';
+      '<img class="bgblur" src="'+esc(capaLeve(heroi.cover_url,240))+'" alt="" fetchpriority="high" loading="eager" decoding="async" onerror="this.remove()">'+
+      '<img class="capalado" src="'+esc(capaLeve(heroi.cover_url,240))+'" alt="" fetchpriority="high" loading="eager" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\''+esc(heroi.cover_url)+'\'}else this.remove()">'+info+'</button>';
   }
   const arte=heroi.backdrop_url||heroi.cover_url;
   return '<button class="hero press rise" '+abrir+'>'+
@@ -565,7 +565,7 @@ function heroiHtml(heroi){
 function bandaHtml(dados){
   const arte=dados.backdrop_url||dados.cover_url;
   const vertical=fundoVertical(dados);
-  return '<div class="band'+(vertical?' vertical':'')+'">'+(arte?'<img src="'+esc(vertical?capaLeve(arte,480):arteLarga(arte))+'" alt="" fetchpriority="high" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\''+esc(arte)+'\'}else this.remove()">':'')+
+  return '<div class="band'+(vertical?' vertical':'')+'">'+(arte?'<img src="'+esc(vertical?capaLeve(arte,320):arteLarga(arte))+'" alt="" fetchpriority="high" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\''+esc(arte)+'\'}else this.remove()">':'')+
     '<span class="grad"></span><div class="grab" aria-hidden="true" style="position:absolute;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:40px;height:4px;border-radius:99px;background:rgba(255,255,255,.45);z-index:3"></div><button class="close press" onclick="fecharPalco()" aria-label="Voltar">✕</button></div>';
 }
 function capaFalhou(img){
@@ -578,8 +578,8 @@ function capaHtml(g,extra,opts){
   const fb='<span class="fallback">'+esc(g.title)+'</span>';
   if(!g.cover_url)return '<span class="cover">'+fb+(extra||'')+'</span>';
   const reserva=g.backdrop_url&&g.backdrop_url!==g.cover_url?esc(g.backdrop_url):'';
-  const leve=capaLeve(g.cover_url,opts.largura||240);
-  const srcset=leve!==g.cover_url?' srcset="'+esc(capaLeve(g.cover_url,180))+' 180w, '+esc(leve)+' 240w, '+esc(capaLeve(g.cover_url,360))+' 360w" sizes="(min-width:640px) 160px, 33vw"':'';
+  const leve=capaLeve(g.cover_url,opts.largura||200);
+  const srcset='';
   const prio=opts.prioridade?' fetchpriority="high" loading="eager"':' loading="lazy"';
   // Sem título atrás da capa: o fallback só aparece se a imagem falhar de verdade.
   return '<span class="cover"><img width="240" height="320" src="'+esc(leve)+'"'+srcset+' alt="" data-titulo="'+esc(g.title)+'"'+prio+' decoding="async"'+
@@ -681,7 +681,7 @@ function viewInicio(){
       const dica=backlog[Math.floor(Math.random()*Math.min(backlog.length,5))];
       h+='<h2 class="sec-title">Do seu backlog</h2>'+
         '<button class="rowline press" onpointerdown="prefetchPalco(\''+esc(dica.game_key)+'\')" onclick="abrirPalco(\''+esc(dica.game_key)+'\')">'+
-        (dica.cover_url?'<img src="'+esc(dica.cover_url)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'<span style="width:54px;height:72px;border-radius:8px;background:var(--surface2);flex:none"></span>')+
+        (dica.cover_url?'<img src="'+esc(capaLeve(dica.cover_url,160))+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'<span style="width:54px;height:72px;border-radius:8px;background:var(--surface2);flex:none"></span>')+
         '<span style="flex:1;min-width:0"><b style="font-size:15px">'+esc(dica.title)+'</b>'+
         '<div class="muted small">'+(dica.status==='quero'?'Tá na sua lista de quero jogar. Que tal hoje?':'Esperando na fila. Que tal hoje?')+'</div></span>'+
         '<span class="muted">›</span></button>';
@@ -708,10 +708,10 @@ function viewBiblioteca(){
   if(S.ordena==='nota')lista.sort((a,b)=>(b.rating||0)-(a.rating||0));
   else if(S.ordena==='horas')lista.sort((a,b)=>(b.hours||0)-(a.hours||0));
   else if(S.ordena==='az')lista.sort((a,b)=>a.title.localeCompare(b.title));
-  const chip=(valor,rotulo)=>'<button class="chip press '+(S.filtroStatus===valor?'on':'')+'" onclick="S.filtroStatus=\''+valor+'\';S.biblioLimite=60;render()">'+rotulo+' · '+cont[valor]+'</button>';
+  const chip=(valor,rotulo)=>'<button class="chip press '+(S.filtroStatus===valor?'on':'')+'" onclick="S.filtroStatus=\''+valor+'\';S.biblioLimite=36;render()">'+rotulo+' · '+cont[valor]+'</button>';
   let h='<div class="wrap">'+cabecalho('Biblioteca');
   h+='<div class="searchbar"><label class="box"><span class="muted">⌕</span>'+
-    '<input placeholder="Buscar na sua estante" value="'+esc(S.buscaBiblio)+'" oninput="S.buscaBiblio=this.value;S.biblioLimite=60;render();const i=document.querySelector(\'.searchbar input\');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></label>'+
+    '<input placeholder="Buscar na sua estante" value="'+esc(S.buscaBiblio)+'" oninput="S.buscaBiblio=this.value;S.biblioLimite=36;render();const i=document.querySelector(\'.searchbar input\');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></label>'+
     '<button class="iconbtn press" onclick="abrirFiltros()" aria-label="Filtros">⚙</button></div>';
   h+='<div class="chips" style="margin-top:14px">'+chip('todos','Todos')+chip('jogando','Jogando')+chip('backlog','Backlog')+chip('quero','Quero jogar')+chip('zerado','Zerado')+chip('abandonado','Abandonado')+'</div>';
   if(!lista.length){
@@ -721,7 +721,7 @@ function viewBiblioteca(){
   }else{
     const visiveis=lista.slice(0,S.biblioLimite);
     h+='<div class="grid3" style="margin-top:22px">'+visiveis.map((e,i)=>cartao(e,{selo:true,prioridade:i<9})).join('')+'</div>';
-    if(lista.length>visiveis.length)h+='<div style="margin-top:26px;text-align:center"><button class="btn press" onclick="S.biblioLimite+=60;render()">Mostrar mais ('+(lista.length-visiveis.length)+' restantes)</button></div>';
+    if(lista.length>visiveis.length)h+='<div style="margin-top:26px;text-align:center"><button class="btn press" onclick="S.biblioLimite+=36;render()">Mostrar mais ('+(lista.length-visiveis.length)+' restantes)</button></div>';
   }
   return h+credito()+'</div>';
 }
@@ -868,7 +868,7 @@ function viewPerfil(){
       (l.description?'<p class="muted small" style="margin-top:4px">'+esc(l.description)+'</p>':'')+
       (itens.length?'<div style="display:flex;gap:8px;margin-top:12px;overflow:hidden">'+itens.slice(0,5).map(i=>
         '<button class="press" style="flex:none" onclick="abrirPalco(\''+esc(i.game_key)+'\')"><span class="cover" style="width:48px;height:64px;border-radius:8px">'+
-        (i.cover_url?'<img src="'+esc(i.cover_url)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span></button>').join('')+'</div>':'')+
+        (i.cover_url?'<img src="'+esc(capaLeve(i.cover_url,160))+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span></button>').join('')+'</div>':'')+
       '</div>';
   }
   h+='<div style="display:flex;gap:8px;margin-top:6px"><input id="nova-lista" class="input" style="flex:1" placeholder="Nome da nova lista">'+
@@ -1073,7 +1073,7 @@ function buscarRegistrar(q){
     const b=$('#reg-resultados'); if(!b)return;
     if(!r.length){b.innerHTML='<p class="muted small">Não achei no catálogo. Pode salvar com esse título mesmo, manual, sem capa ou com capa por URL/upload aqui embaixo.</p>';return;}
     b.innerHTML=r.slice(0,6).map((g,i)=>'<button class="result press" onclick="escolherJogo('+i+')">'+
-      (g.cover_url?'<img src="'+esc(g.cover_url)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'')+
+      (g.cover_url?'<img src="'+esc(capaLeve(g.cover_url,160))+'" alt="" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">':'')+
       '<span style="flex:1;min-width:0"><b style="font-size:14px">'+esc(g.title)+'</b><div class="muted tiny">Catálogo</div></span></button>').join('');
     reg.resultados=r;
   },350);
@@ -1390,7 +1390,7 @@ function renderProxima(){
     if(!proxima.resultados.length)h+='<p class="muted small" style="margin-top:16px">Nada bateu com isso agora. Afrouxa um filtro ou registra mais jogos no backlog.</p>';
     else h+='<div style="margin-top:18px;display:flex;flex-direction:column;gap:8px">'+
       proxima.resultados.map((g,i)=>'<button class="result press" onclick="fecharSheet();abrirPalco(\''+esc(g.game_key)+'\')">'+
-        (g.cover_url?'<img src="'+esc(g.cover_url)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'<span style="width:36px;height:48px;border-radius:6px;background:var(--surface);flex:none"></span>')+
+        (g.cover_url?'<img src="'+esc(capaLeve(g.cover_url,160))+'" alt="" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">':'<span style="width:36px;height:48px;border-radius:6px;background:var(--surface);flex:none"></span>')+
         '<span style="flex:1;min-width:0"><b style="font-size:14px">'+esc(g.title)+'</b>'+
         '<div class="muted tiny">'+esc(g.motivoProxima||'')+'</div></span><span class="muted">›</span></button>').join('')+'</div>';
   }
@@ -1556,7 +1556,7 @@ function progressoFranquia(f){
   return {total,zerados,tenho};
 }
 function prefetchCapasFranquia(id){const f=FRANQ&&FRANQ.franquias?FRANQ.franquias[id]:null;if(!f)return;
-  f.jogos.slice(0,12).forEach(j=>{const c=j.capa;if(c){const i=new Image();i.src=capaLeve(c,240);}});}
+  f.jogos.slice(0,12).forEach(j=>{const c=j.capa;if(c){const i=new Image();i.src=capaLeve(c,200);}});}
 function faixaFranquiaHtml(g){
   const fr=franquiaDoJogo(g);
   if(!fr)return '';
@@ -1762,7 +1762,7 @@ function renderPalco(){
   div.innerHTML=
     bandaHtml(dados)+
     '<div class="in"><div class="toprow">'+
-      '<span class="pcover">'+(dados.cover_url?'<img src="'+esc(capaLeve(dados.cover_url,360))+'" alt="" fetchpriority="high" decoding="async" onload="this.classList.add(\'ok\')" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\''+esc(dados.cover_url)+'\'}"else this.remove()">':'<span class="fallback">'+esc(dados.title)+'</span>')+'</span>'+
+      '<span class="pcover">'+(dados.cover_url?'<img src="'+esc(capaLeve(dados.cover_url,280))+'" alt="" fetchpriority="high" decoding="async" onload="this.classList.add(\'ok\')" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\''+esc(dados.cover_url)+'\'}"else this.remove()">':'<span class="fallback">'+esc(dados.title)+'</span>')+'</span>'+
       '<span style="flex:1;min-width:0;padding-bottom:4px"><h1>'+esc(dados.title)+'</h1>'+
       '<div class="muted small" style="margin-top:6px">'+esc([dados.release_year,(dados.genres||[]).join(', ')].filter(Boolean).join(' · '))+'</div>'+
       ((dados.platforms||[]).length||dados.developer?'<div class="muted small">'+esc([dados.developer,(dados.platforms||[]).join(' · ')].filter(Boolean).join(' · '))+'</div>':'')+
@@ -1929,7 +1929,7 @@ function folhaDlcHtml(nome,d){
        '<div class="skel" style="height:64px;margin-top:10px" aria-hidden="true"></div>';
     return h+segDlcHtml(nome);
   }
-  if(d.imagem)h+='<img class="dlc-img" src="'+esc(d.imagem)+'" alt="" loading="lazy" onerror="this.remove()" style="margin-top:14px">';
+  if(d.imagem)h+='<img class="dlc-img" src="'+esc(capaLeve(d.imagem,360))+'" alt="" loading="lazy" onerror="this.remove()" style="margin-top:14px">';
   const meta=[];
   if(d.ano)meta.push(String(d.ano));
   if(d.gratis)meta.push('Grátis');
@@ -2203,5 +2203,6 @@ async function iniciar(){
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){fecharSheet();fecharPalco();}});
 iniciar();
 </script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
 </body>
 </html>
