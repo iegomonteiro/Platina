@@ -110,7 +110,7 @@ async function apiGame(id) {
         return r && r.success && r.data ? r.data.name : null;
       } catch { return null; }
     }));
-    dlcs = nomes.filter(n => n && !/soundtrack|trilha sonora|artbook|art book|wallpaper|season pass|passe de temporada/i.test(n));
+    dlcs = nomes.filter(n => n && !/soundtrack|trilha sonora|artbook|art book|wallpaper|season pass|passe de temporada|digital deluxe|deluxe edition|upgrade/i.test(n));
   }
   return {
     dlcs, modes,
