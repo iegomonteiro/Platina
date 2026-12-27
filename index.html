@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -49,28 +49,35 @@ img{display:block;max-width:100%}
 .sec-title{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:32px 0 12px;display:flex;align-items:center;gap:10px}
 .sec-title .sp{flex:1}
 .sec-title button{font-size:13px;color:var(--dim);font-weight:500}
-.chip{height:36px;min-height:36px;padding:0 12px;border-radius:99px;font-size:13px;white-space:nowrap;background:var(--surface2);color:var(--dim);display:inline-flex;align-items:center;gap:6px;border:1px solid transparent}
-.chip.on{background:var(--text);color:#000;font-weight:600}
-.chip.amber{background:var(--amber);color:var(--on-amber);font-weight:700}
+/* botões padrão CENA: compactos, raio 10, superfície discreta, ativo elegante */
+.chip{height:34px;min-height:34px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:500;white-space:nowrap;background:var(--surface);color:var(--dim);display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);transition:transform .15s,background .2s,color .2s,border-color .2s}
+.chip.on{background:rgba(245,184,61,.14);border-color:rgba(245,184,61,.55);color:var(--amber);font-weight:600}
+.chip.amber{background:var(--amber);border-color:transparent;color:var(--on-amber);font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{transition:transform .15s,background .2s,color .2s}.chip:active{transform:scale(.96)}
-.actgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:16px}
-.actbtn{height:38px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);color:var(--soft);font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 4px;white-space:nowrap;overflow:hidden;transition:transform .15s,background .2s,color .2s,border-color .2s}
-.actbtn svg{width:14px;height:14px;flex:none}
-.actbtn:active{transform:scale(.96)}.actbtn.amber{background:var(--amber);border-color:transparent;color:var(--on-amber);font-weight:700}.actbtn.on{background:var(--text);border-color:transparent;color:#000}
+.chip:active{transform:scale(.96)}
+.actgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.actbtn{height:40px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--soft);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;white-space:nowrap;overflow:hidden;transition:transform .15s,background .2s,color .2s,border-color .2s}
+.actbtn svg{width:15px;height:15px;flex:none;opacity:.85}
+.actbtn:active{transform:scale(.96)}
+.actbtn.amber{background:var(--amber);border-color:transparent;color:var(--on-amber);font-weight:700}
+.actbtn.on{background:rgba(245,184,61,.14);border-color:rgba(245,184,61,.55);color:var(--amber)}
 .statusgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
-.statusgrid .chip{width:100%;justify-content:center;height:36px;font-size:12.5px;padding:0 4px}
-.modogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}
-.modogrid .chip{width:100%;justify-content:center;height:36px;font-size:12.5px;padding:0 4px}
-.btn-sm{height:40px;min-height:40px;padding:0 16px;font-size:13.5px;border-radius:99px}
-.input-sm{min-height:40px;height:40px;font-size:14px}
+.statusgrid .chip{width:100%;justify-content:center;background:var(--surface2);border-color:transparent}
+.statusgrid .chip.on{background:rgba(245,184,61,.14);border-color:rgba(245,184,61,.55)}
+.modochips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.modochip{height:30px;padding:0 11px;border-radius:99px;font-size:12px;font-weight:600;color:var(--soft);background:var(--surface);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px}
+.modochip i{width:6px;height:6px;border-radius:50%;background:var(--mint);flex:none}
+.btn-sm{height:38px;min-height:38px;padding:0 16px;font-size:13px;font-weight:600;border-radius:12px}
+.input-sm{min-height:38px;height:38px;font-size:14px;border-radius:12px}
+.linkdiscreto{font-size:12px;color:var(--dim);font-weight:500;padding:6px 2px}
+.linkdiscreto:active{color:var(--amber)}
 .hltb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .hltb .h{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
 .hltb .v{font-size:17px;font-weight:800;color:var(--amber)}.hltb .l{font-size:11px;color:var(--dim);margin-top:2px;line-height:1.3}
-.extra-row{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.extra-row{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 10px 9px 14px;margin-bottom:8px}
 .extra-row .t{flex:1;min-width:0;font-size:14px;font-weight:500}
-.seg{display:flex;background:var(--surface2);border-radius:99px;padding:3px;gap:2px;flex:none}
-.seg button{min-height:28px;padding:0 9px;border-radius:99px;font-size:11px;font-weight:600;color:var(--dim)}
+.seg{display:flex;background:var(--surface2);border-radius:10px;padding:3px;gap:2px;flex:none}
+.seg button{min-height:28px;padding:0 10px;border-radius:8px;font-size:11.5px;font-weight:600;color:var(--dim);transition:background .2s,color .2s}
 .seg button.on{background:var(--amber);color:var(--on-amber)}
 .nextcard{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#1d1a10,var(--surface));border:1px solid rgba(245,184,61,.25);border-radius:16px;padding:16px;width:100%;text-align:left}
 .nextcard .pad{width:40px;height:40px;border-radius:12px;background:rgba(245,184,61,.15);color:var(--amber);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
@@ -92,7 +99,7 @@ body.travado{position:fixed;left:0;right:0;width:100%;overflow:hidden;overscroll
 .grab-zone .grab{margin:0 auto}
 .banner-empty{background:linear-gradient(160deg,#26262f,#121218)}
 .pavatar.empty{background:var(--surface2);color:var(--dim)}
-.btn{min-height:42px;font-size:14px;padding:0 20px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;background:var(--surface2);color:var(--text)}
+.btn{min-height:42px;font-size:14px;padding:0 18px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;background:var(--surface2);color:var(--text)}
 .btn-amber{background:var(--amber);color:var(--on-amber)}
 .btn-block{width:100%}
 .card{background:var(--surface);border:1px solid rgba(244,244,246,.04);border-radius:16px;padding:16px}
@@ -130,7 +137,7 @@ body.travado{position:fixed;left:0;right:0;width:100%;overflow:hidden;overscroll
 .empty{background:var(--surface);border-radius:16px;padding:28px 20px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
 .empty .big{font-size:34px}
 .searchbar{display:flex;gap:8px;align-items:center;margin-top:16px}
-.searchbar .box{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:99px;padding:0 14px;min-height:40px;min-width:0}
+.searchbar .box{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:40px;min-width:0}
 .searchbar input{flex:1;background:none;border:0;outline:0;min-width:0;font-size:14px}
 .tabbar{position:fixed;left:0;right:0;bottom:0;top:auto;transform:translateZ(0);z-index:40;background:rgba(16,16,22,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 .tabbar .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
@@ -203,8 +210,8 @@ textarea.input{padding:12px 14px;min-height:84px;resize:vertical}
 .pavatar img{width:100%;height:100%;object-fit:cover}
 .progress{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden}
 .progress i{display:block;height:100%;background:var(--amber);border-radius:99px;transition:width .3s}
-.opt{width:100%;min-height:48px;background:var(--surface2);border-radius:16px;padding:0 16px;text-align:left;font-weight:600;margin-top:8px}
-.opt.on{background:var(--text);color:#000}
+.opt{width:100%;min-height:46px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 16px;text-align:left;font-weight:600;margin-top:8px}
+.opt.on{background:rgba(245,184,61,.14);border-color:rgba(245,184,61,.55);color:var(--amber)}
 .error{background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.45);color:#ffc9c3;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
 .accentdot{width:34px;height:34px;border-radius:50%;border:2px solid transparent}
 .accentdot.on{border-color:#fff}
@@ -1067,18 +1074,18 @@ function estimativaDe(g){
 async function buscarEstimativa(g){
   if(!g||S.estimativas[g.game_key]!==undefined)return S.estimativas[g.game_key];
   try{
-    const cache=JSON.parse(localStorage.getItem('beaten-hltb-v1')||'{}');
+    const cache=JSON.parse(localStorage.getItem('beaten-hltb-v2')||'{}');
     if(cache[g.game_key]&&Date.now()-cache[g.game_key].t<7*864e5){S.estimativas[g.game_key]=cache[g.game_key].v;return cache[g.game_key].v;}
   }catch(e){}
   try{
-    const r=await fetch('/api/hltb?q='+encodeURIComponent(g.title));
+    const r=await fetch('/api/hltb?q='+encodeURIComponent(g.title)+'&key='+encodeURIComponent(g.game_key)+'&ano='+(g.release_year||''));
     const d=r.ok?await r.json():null;
-    const v=d&&d.found?{main:d.main,extra:d.extra,comp:d.comp,fonte:'HowLongToBeat'}:null;
+    const v=d&&(d.found||(d.dlcs&&d.dlcs.length))?{main:d.main,extra:d.extra,comp:d.comp,dlcs:d.dlcs||[],modos:d.modos||[],fonte:'HowLongToBeat'}:null;
     S.estimativas[g.game_key]=v;
     try{
-      const cache=JSON.parse(localStorage.getItem('beaten-hltb-v1')||'{}');
+      const cache=JSON.parse(localStorage.getItem('beaten-hltb-v2')||'{}');
       cache[g.game_key]={t:Date.now(),v};
-      localStorage.setItem('beaten-hltb-v1',JSON.stringify(cache));
+      localStorage.setItem('beaten-hltb-v2',JSON.stringify(cache));
     }catch(e){}
     return v;
   }catch(e){S.estimativas[g.game_key]=null;return null;}
@@ -1086,7 +1093,7 @@ async function buscarEstimativa(g){
 let estimativasPerfilBuscando=false,estimativasPerfilPronto=false;
 function textoHorasPerfil(zerados,estZerados,horasManuais){
   if(estZerados.length)return 'Horas estimadas pela história principal de '+estZerados.length+' de '+zerados.length+' zerados'+(horasManuais?', somadas às horas que você registrou':'')+'.';
-  if(estimativasPerfilPronto)return horasManuais?'Horas que você registrou. Sem estimativa automática pros zerados por enquanto.':'Sem estimativa automática pros seus zerados por enquanto. Informe as horas num jogo pra somar aqui.';
+  if(estimativasPerfilPronto)return horasManuais?'Horas que você registrou. Sem estimativa automática pros zerados por enquanto.':'Estimativa automática indisponível pros seus zerados por enquanto.';
   return 'Buscando estimativa de horas dos seus zerados…';
 }
 function atualizarHorasPerfil(){
@@ -1104,7 +1111,7 @@ async function buscarEstimativasPerfil(){
   if(estimativasPerfilBuscando||estimativasPerfilPronto)return; estimativasPerfilBuscando=true;
   /* cache local entra de uma vez, sem rede e sem re-render */
   try{
-    const cache=JSON.parse(localStorage.getItem('beaten-hltb-v1')||'{}');
+    const cache=JSON.parse(localStorage.getItem('beaten-hltb-v2')||'{}');
     for(const k in cache){if(S.estimativas[k]===undefined&&Date.now()-cache[k].t<7*864e5)S.estimativas[k]=cache[k].v;}
   }catch(e){}
   atualizarHorasPerfil();
@@ -1277,7 +1284,7 @@ function renderPalco(){
       :'<p class="muted small">Nenhuma sessão registrada ainda.</p>')+
     '<div class="card" style="margin-top:12px;padding:14px"><textarea id="sessao-nota" class="input" style="background:var(--surface2)" placeholder="Como foi a sessão?"></textarea>'+
       '<div style="display:flex;gap:8px;margin-top:10px"><input id="sessao-horas" class="input input-sm" style="flex:1" inputmode="decimal" placeholder="Horas (ex.: 2,5)">'+
-      '<button class="btn btn-sm press" style="background:var(--text);color:#000" onclick="adicionarSessao()">Registrar sessão</button></div></div>'+
+      '<button class="btn btn-sm btn-amber press" onclick="adicionarSessao()">Registrar sessão</button></div></div>'+
     (nasListas.length?'<h2 class="sec-title">Nas suas listas</h2><div class="chips">'+nasListas.map(l=>'<span class="chip">'+esc(l.name)+'</span>').join('')+'</div>':'')+
     (mesmaVibe.length?'<h2 class="sec-title">Na mesma vibe</h2>'+grade4(mesmaVibe):'')+
     (e?'<div style="margin-top:32px;text-align:center"><button style="color:var(--red);font-weight:600" onclick="confirmarTirar()">Tirar da biblioteca</button></div>':'')+
@@ -1293,19 +1300,19 @@ function secaoHorasHtml(g){
   if(est&&(est.main||est.extra||est.comp)){
     const cel=(v,l)=>'<div class="h"><div class="v">'+(v?fmtHoras(Math.round(v)):'—')+'</div><div class="l">'+l+'</div></div>';
     h+='<div class="hltb">'+cel(est.main,'História principal')+cel(est.extra,'Principal + extras')+cel(est.comp,'Completista')+'</div>'+
-      '<p class="muted tiny" style="margin-top:8px">Estimativa de jogadores'+(est.fonte?' · '+esc(est.fonte):'')+'. Seu ritmo pode variar.</p>';
+      '<p class="muted tiny" style="margin-top:8px">Estimativa de jogadores'+(est.fonte?' · '+esc(est.fonte):'')+'. Seu ritmo pode variar. '+
+      '<button class="linkdiscreto press" onclick="abrirEstimativaManual()">Corrigir</button></p>';
   }else if(S.estimativas[g.game_key]===undefined){
     h+='<p class="muted small">Buscando estimativa de horas…</p>';
   }else{
-    h+='<p class="muted small">Sem estimativa pra esse jogo ainda.</p>';
+    h+='<p class="muted small">Sem estimativa conhecida pra esse jogo.</p>';
   }
-  h+='<div style="margin-top:12px"><button class="btn btn-sm press" onclick="abrirEstimativaManual()">'+ICONE.relogio+'Informar horas</button></div>';
   return h;
 }
 function abrirEstimativaManual(){
   const g=S.palco; const atual=S.extras.find(x=>x.game_key===g.game_key&&x.kind==='estimativa')||{};
   abrirSheet(topoSheet('Horas pra zerar')+
-    '<p class="muted small">Sua estimativa vale mais que a da internet.</p>'+
+    '<p class="muted small">Correção opcional: sua estimativa vale mais que a automática.</p>'+
     '<label class="field">História principal (h)<input id="est-main" class="input" inputmode="decimal" value="'+esc(atual.hours_main||'')+'" placeholder="Ex.: 25"></label>'+
     '<label class="field">Principal + extras (h)<input id="est-extra" class="input" inputmode="decimal" value="'+esc(atual.hours_extra||'')+'" placeholder="Ex.: 40"></label>'+
     '<label class="field">Completista (h)<input id="est-comp" class="input" inputmode="decimal" value="'+esc(atual.hours_comp||'')+'" placeholder="Ex.: 80"></label>'+
@@ -1330,20 +1337,15 @@ async function salvarEstimativaManual(){
     hours_main:num('#est-main'),hours_extra:num('#est-extra'),hours_comp:num('#est-comp')});
   fecharSheet();renderPalco();render();toast('Estimativa salva');
 }
-const MODOS=['Campanha','Multiplayer','Cooperativo','Online','Tela dividida'];
 function secaoExtrasHtml(g){
-  const dlcsCatalogo=(g.dlcs||[]);
+  const est=estimativaDe(g);
+  const dlcsCatalogo=[...new Set([...(g.dlcs||[]),...((est&&est.dlcs)||[])])];
   const meus=S.extras.filter(x=>x.game_key===g.game_key&&x.kind==='dlc');
   const nomes=[...new Set([...dlcsCatalogo,...meus.map(x=>x.name)])];
+  const modos=[...new Set([...(g.modes||[]),...((est&&est.modos)||[])])];
   let h='<h2 class="sec-title">Conteúdo extra</h2>';
-  if((g.modes||[]).length||true){
-    const modosMeus=S.extras.filter(x=>x.game_key===g.game_key&&x.kind==='modo'&&x.status==='tenho').map(x=>x.name);
-    const modosAtivos=[...new Set([...(g.modes||[]),...modosMeus])];
-    h+='<div class="modogrid">'+MODOS.map(m=>{
-      const on=modosAtivos.includes(m);
-      return '<button class="chip press '+(on?'on':'')+'" onclick="alternarModo(\''+m+'\')">'+(on?'✓ ':'')+m+'</button>';
-    }).join('')+'</div>';
-  }
+  if(modos.length)
+    h+='<div class="modochips">'+modos.map(m=>'<span class="modochip"><i></i>'+esc(m)+'</span>').join('')+'</div>';
   if(nomes.length){
     h+=nomes.map(nome=>{
       const meu=meus.find(x=>x.name===nome);
@@ -1352,11 +1354,14 @@ function secaoExtrasHtml(g){
         '<button class="'+(st===o[0]?'on':'')+'" onclick="marcarDlc(\''+esc(nome).replace(/'/g,"\\'")+'\',\''+o[0]+'\')">'+o[1]+'</button>').join('');
       return '<div class="extra-row"><span class="t">'+esc(nome)+'</span><span class="seg">'+seg+'</span></div>';
     }).join('');
+  }else if(S.estimativas[g.game_key]===undefined){
+    h+='<p class="muted small">Buscando DLCs e modos…</p>';
   }else{
-    h+='<p class="muted small">Nenhuma DLC conhecida pra esse jogo. Se tiver, adiciona aqui embaixo.</p>';
+    h+='<p class="muted small">Nenhuma DLC conhecida pra esse jogo.</p>';
   }
-  h+='<div style="display:flex;gap:8px;margin-top:12px"><input id="nova-dlc" class="input input-sm" style="flex:1" placeholder="Nome da DLC ou expansão">'+
-    '<button class="btn btn-sm press" onclick="adicionarDlc()">'+ICONE.mais+'Adicionar DLC</button></div>';
+  h+='<button class="linkdiscreto press" onclick="document.getElementById(\'add-dlc\').style.display=\'flex\';this.remove()">Adicionar outra DLC</button>'+
+    '<div id="add-dlc" style="display:none;gap:8px;margin-top:8px"><input id="nova-dlc" class="input input-sm" style="flex:1" placeholder="Nome da DLC ou expansão">'+
+    '<button class="btn btn-sm press" onclick="adicionarDlc()">'+ICONE.mais+'Adicionar</button></div>';
   return h;
 }
 async function marcarDlc(nome,status){
@@ -1368,13 +1373,6 @@ async function adicionarDlc(){
   const nome=($('#nova-dlc').value||'').trim(); if(!nome){toast('Escreve o nome da DLC');return;}
   await salvarExtra({game_key:S.palco.game_key,kind:'dlc',name:nome,status:'quero'});
   renderPalco();toast('DLC adicionada');
-}
-async function alternarModo(modo){
-  const atual=S.extras.find(x=>x.game_key===S.palco.game_key&&x.kind==='modo'&&x.name===modo);
-  const catalogo=(S.palco.modes||[]).includes(modo);
-  if(catalogo&&!atual){toast(modo+' já consta no catálogo desse jogo');return;}
-  await salvarExtra({game_key:S.palco.game_key,kind:'modo',name:modo,status:atual&&atual.status==='tenho'?'nao':'tenho'});
-  renderPalco();
 }
 function fecharPalcoSemLimpar(){const p=$('#palco');if(p)p.remove();}
 async function mudarStatus(status){

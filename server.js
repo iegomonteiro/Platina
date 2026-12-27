@@ -23,6 +23,17 @@ const MIME = {
 };
 
 const cache = new Map();
+// Base HowLongToBeat embutida (dataset público, mar/2026): tempos dos jogos do
+// dono por game_key + catálogo enxuto pra qualquer jogo. A página viva do HLTB
+// atualiza por id quando responde; a busca programática deles recusa (403).
+let DADOS = { porChave: {}, catalogo: [] };
+try { DADOS = JSON.parse(fs.readFileSync(path.join(DIR, 'dados-jogos.json'), 'utf8')); } catch {}
+const normTitulo = t => String(t || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const catalogoPorNome = new Map();
+for (const linha of DADOS.catalogo || []) {
+  const arr = catalogoPorNome.get(linha[0]) || [];
+  arr.push(linha); catalogoPorNome.set(linha[0], arr);
+}
 async function buscarJson(url, ttlMs) {
   const hit = cache.get(url);
   if (hit && Date.now() - hit.t < ttlMs) return hit.v;
@@ -84,13 +95,12 @@ async function apiGame(id) {
     if (d.platforms.mac) plataformas.push('Mac');
     if (d.platforms.linux) plataformas.push('Linux');
   }
-  const cats = (d.categories || []).map(c => c.description);
+  const catIds = new Set((d.categories || []).map(c => c.id));
   const modes = [];
-  if (cats.some(c => /single-player|um jogador/i.test(c))) modes.push('Campanha');
-  if (cats.some(c => /multi-player|multijogador/i.test(c))) modes.push('Multiplayer');
-  if (cats.some(c => /co-op|cooperativo/i.test(c))) modes.push('Cooperativo');
-  if (cats.some(c => /online/i.test(c))) modes.push('Online');
-  if (cats.some(c => /shared\/split screen|tela dividida/i.test(c))) modes.push('Tela dividida');
+  if (catIds.has(2)) modes.push('Campanha');
+  if (catIds.has(1) || catIds.has(49) || catIds.has(36)) modes.push('Multiplayer');
+  if (catIds.has(9) || catIds.has(38) || catIds.has(39)) modes.push('Cooperativo');
+  if (catIds.has(24) || catIds.has(37)) modes.push('Tela dividida');
   let dlcs = [];
   if (Array.isArray(d.dlc) && d.dlc.length) {
     const nomes = await Promise.all(d.dlc.slice(0, 16).map(async dlcId => {
@@ -100,7 +110,7 @@ async function apiGame(id) {
         return r && r.success && r.data ? r.data.name : null;
       } catch { return null; }
     }));
-    dlcs = nomes.filter(Boolean);
+    dlcs = nomes.filter(n => n && !/soundtrack|trilha sonora|artbook|art book|wallpaper|season pass|passe de temporada/i.test(n));
   }
   return {
     dlcs, modes,
@@ -120,52 +130,67 @@ async function apiGame(id) {
   };
 }
 
-// Estimativa de horas via HowLongToBeat (sem chave; token da própria busca do site).
-// Se a fonte recusar, responde found:false e o app mostra "sem estimativa".
-const HLTB_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
-async function apiHltb(q) {
-  const chave = 'hltb:' + q.toLowerCase();
+// Estimativa de horas + DLCs + modos, automáticos (padrão CENA: a página
+// mostra, o usuário não informa). Fontes: base HLTB embutida e página viva
+// do jogo no HowLongToBeat (SSR, __NEXT_DATA__), que traz tempos atuais,
+// relacionamentos (DLCs) e níveis single/coop/multi.
+async function paginaHltb(id) {
+  const chave = 'hltb-pagina:' + id;
   const hit = cache.get(chave);
   if (hit && Date.now() - hit.t < 7 * 24 * 3600 * 1000) return hit.v;
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 12000);
+  const timer = setTimeout(() => ctrl.abort(), 9000);
   try {
-    const init = await fetch('https://howlongtobeat.com/api/search/site/init', {
-      signal: ctrl.signal,
-      headers: { 'User-Agent': HLTB_UA, 'Referer': 'https://howlongtobeat.com/' }
+    const r = await fetch('https://howlongtobeat.com/game/' + id, {
+      signal: ctrl.signal, headers: { 'User-Agent': 'Mozilla/5.0' }
     });
-    if (!init.ok) throw new Error('init ' + init.status);
-    const { token } = await init.json();
-    const r = await fetch('https://howlongtobeat.com/api/search/site', {
-      method: 'POST', signal: ctrl.signal,
-      headers: {
-        'Content-Type': 'application/json', 'User-Agent': HLTB_UA,
-        'Referer': 'https://howlongtobeat.com/', 'Origin': 'https://howlongtobeat.com',
-        'x-auth-token': token
-      },
-      body: JSON.stringify({
-        searchType: 'games', searchTerms: q.split(/\s+/), searchPage: 1, size: 8,
-        searchOptions: { games: { userId: 0, platform: '', sortCategory: 'popular', rangeCategory: 'main',
-          rangeTime: { min: 0, max: 0 }, gameplay: { perspective: '', flow: '', genre: '', difficulty: '' },
-          rangeYear: { min: '', max: '' }, modifier: '' },
-          users: { sortCategory: 'postcount' }, filter: '', sort: 0, randomizer: 0 }
-      })
-    });
-    if (!r.ok) throw new Error('search ' + r.status);
-    const d = await r.json();
-    const norm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-    const alvo = norm(q);
-    const lista = (d && d.data) || [];
-    const jogo = lista.find(g => norm(g.game_name) === alvo) ||
-      lista.find(g => norm(g.game_name).startsWith(alvo) || alvo.startsWith(norm(g.game_name))) || lista[0];
+    if (!r.ok) return null;
+    const html = await r.text();
+    const m = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+    if (!m) return null;
+    const dados = JSON.parse(m[1]).props.pageProps.game.data;
+    const g = dados.game[0];
     const horas = seg => seg ? Math.round(seg / 360) / 10 : null;
-    const v = jogo ? { found: true, title: jogo.game_name, main: horas(jogo.comp_main),
-      extra: horas(jogo.comp_plus), comp: horas(jogo.comp_100) } : { found: false };
+    const v = {
+      title: g.game_name, main: horas(g.comp_main), extra: horas(g.comp_plus), comp: horas(g.comp_100),
+      dlcs: (dados.relationships || []).filter(x => x.game_type === 'dlc' || x.game_type === 'expansion').map(x => x.game_name),
+      sp: Boolean(g.comp_lvl_sp)
+    };
     cache.set(chave, { t: Date.now(), v });
     return v;
-  } catch {
-    return { found: false };
-  } finally { clearTimeout(timer); }
+  } catch { return null; } finally { clearTimeout(timer); }
+}
+async function apiHltb(q, gameKey, ano) {
+  const doDono = gameKey && DADOS.porChave ? DADOS.porChave[gameKey] : null;
+  let base = null;
+  if (doDono) {
+    base = { id: doDono.hltb, main: doDono.h[0], extra: doDono.h[1], comp: doDono.h[2],
+      dlcs: doDono.dlcs || [], modos: doDono.modos || [] };
+  } else {
+    const cands = catalogoPorNome.get(normTitulo(q)) || [];
+    if (cands.length) {
+      const ordenados = [...cands].sort((a, b) => {
+        const da = ano && a[5] ? Math.abs(a[5] - ano) : 99;
+        const db = ano && b[5] ? Math.abs(b[5] - ano) : 99;
+        return da - db || (b[8] || 0) - (a[8] || 0);
+      });
+      const c = ordenados[0];
+      const modos = ['Campanha'];
+      if (c[6] > 2) modos.push('Cooperativo');
+      if (c[7] > 2) modos.push('Multiplayer');
+      base = { id: c[1], main: c[2], extra: c[3], comp: c[4], dlcs: [], modos };
+    }
+  }
+  if (!base) return { found: false };
+  const viva = base.id ? await paginaHltb(base.id) : null;
+  const main = (viva && viva.main) || base.main;
+  if (!main && !(viva && viva.dlcs.length) && !base.dlcs.length) return { found: false };
+  return {
+    found: Boolean(main), title: (viva && viva.title) || q,
+    main, extra: (viva && viva.extra) || base.extra, comp: (viva && viva.comp) || base.comp,
+    dlcs: [...new Set([...(base.dlcs || []), ...((viva && viva.dlcs) || [])])],
+    modos: base.modos
+  };
 }
 
 function json(res, code, obj) {
@@ -186,7 +211,7 @@ const server = http.createServer(async (req, res) => {
     if (u.pathname === '/api/hltb') {
       const q = (u.searchParams.get('q') || '').trim();
       if (q.length < 2) return json(res, 200, { found: false });
-      return json(res, 200, await apiHltb(q));
+      return json(res, 200, await apiHltb(q, u.searchParams.get('key') || '', Number(u.searchParams.get('ano')) || null));
     }
     if (u.pathname === '/api/game') {
       const id = (u.searchParams.get('id') || '').replace(/\D/g, '');
