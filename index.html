@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -232,6 +232,12 @@ textarea.input{padding:12px 14px;min-height:84px;resize:vertical}
 .error{background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.45);color:#ffc9c3;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
 .accentdot{width:34px;height:34px;border-radius:50%;border:2px solid transparent}
 .accentdot.on{border-color:#fff}
+.platrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;max-width:100%}
+.platbadge{height:30px;padding:0 10px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--soft);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.platbadge svg{width:15px;height:15px;flex:none}
+.platgrupo{font-size:12px;color:var(--dim);font-weight:700;margin:14px 0 8px}
+.platchips{display:flex;flex-wrap:wrap;gap:6px}
+.platchips .chip svg{width:15px;height:15px;flex:none}
 </style>
 </head>
 <body>
@@ -279,7 +285,7 @@ try{ if(window.supabase) sb=window.supabase.createClient(CONFIG.SUPABASE_URL,CON
 const S={
   rota:'inicio', user:null, carregando:true,
   entries:[], sessions:[], lists:[], listItems:[], favorites:[null,null,null,null],
-  profile:{display_name:'',username:'',bio:'',avatar_url:'',banner_url:'',accent:''},
+  profile:{display_name:'',username:'',bio:'',avatar_url:'',banner_url:'',accent:'',plataformas:[]},
   extras:[], estimativas:{}, dismissed:[], frase:null, recs:[], recsCarregando:false,
   buscaBiblio:'', filtroStatus:'todos', biblioLimite:60, filtroGenero:'', ordena:'recentes', soFav:false,
   topicoAberto:'chorar', topicosCache:{}, editandoFav:false, retroAberta:false,
@@ -668,6 +674,36 @@ async function carregarTopico(id){
   S.topicosCache[id]=achados;
   if(S.rota==='topicos')render();
 }
+
+/* plataformas do perfil: símbolos desenhados aqui, por família */
+const PLATAFORMAS=[
+ ['PlayStation',[['ps5','PS5','ps'],['ps4','PS4','ps'],['ps3','PS3','ps'],['ps2','PS2','ps'],['ps1','PS1','ps'],['psvita','PS Vita','ps'],['psp','PSP','ps'],['psportal','PS Portal','ps'],['psvr2','PS VR2','ps']]],
+ ['PC',[['pc','PC','pc'],['steamdeck','Steam Deck','deck'],['rogally','ROG Ally','deck'],['notebook','Notebook','pc']]],
+ ['Xbox',[['xboxseries','Xbox Series','xbox'],['xboxone','Xbox One','xbox'],['xbox360','Xbox 360','xbox'],['xboxclassico','Xbox clássico','xbox']]],
+ ['Nintendo',[['switch2','Switch 2','nintendo'],['switch','Switch','nintendo'],['wiiu','Wii U','nintendo'],['wii','Wii','nintendo'],['3ds','3DS','nintendo'],['ds','DS','nintendo'],['gamecube','GameCube','nintendo'],['n64','N64','nintendo'],['snes','SNES','nintendo'],['nes','NES','nintendo'],['gameboy','Game Boy','nintendo']]],
+ ['Outras',[['celular','Celular','celular'],['quest','Meta Quest','vr'],['arcade','Arcade','arcade'],['emulador','Emulador','pc']]]
+];
+const PLAT_MAP={};PLATAFORMAS.forEach(([,l])=>l.forEach(([id,nome,fam])=>PLAT_MAP[id]={nome,fam}));
+function iconePlataforma(fam){
+  const c='fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  const paths={
+   ps:'<path d="M7 3.5 10 8H4z"/><circle cx="16.5" cy="6" r="2.6"/><path d="M5 13.5l4 4M9 13.5l-4 4"/><rect x="13.8" y="13.8" width="5.4" height="5.4"/>',
+   xbox:'<circle cx="12" cy="12" r="8.5"/><path d="M6.5 5.5c2.4 2.2 8.6 2.2 11 0M6.5 18.5c2.4-2.2 8.6-2.2 11 0M8 7l8 10M16 7L8 17"/>',
+   nintendo:'<rect x="3" y="6" width="18" height="12" rx="6"/><path d="M8.5 6v12M15.5 6v12"/><circle cx="5.8" cy="10" r=".6" fill="currentColor"/><circle cx="18.2" cy="14" r=".6" fill="currentColor"/>',
+   pc:'<rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20.5h6M12 16.5v4"/>',
+   deck:'<rect x="2.5" y="7" width="19" height="10" rx="5"/><rect x="8" y="9.5" width="8" height="5" rx="1"/><path d="M5.5 12h.01M18.5 12h.01"/>',
+   celular:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.8h3"/>',
+   vr:'<path d="M3 9.5A2.5 2.5 0 0 1 5.5 7h13A2.5 2.5 0 0 1 21 9.5v4a3.5 3.5 0 0 1-6.2 2.2L12 13l-2.8 2.7A3.5 3.5 0 0 1 3 13.5z"/>',
+   arcade:'<path d="M12 4v7"/><circle cx="12" cy="3.8" r="1.8"/><path d="M5 20.5h14M7 20.5l1.5-6h7L17 20.5"/><circle cx="16.8" cy="11" r=".7" fill="currentColor"/>'
+  };
+  return '<svg viewBox="0 0 24 24" '+c+' aria-hidden="true">'+(paths[fam]||paths.pc)+'</svg>';
+}
+function plataformasPerfil(){
+  const l=Array.isArray(S.profile.plataformas)?S.profile.plataformas:[];
+  const ids=l.filter(id=>PLAT_MAP[id]);
+  if(!ids.length)return '';
+  return '<div class="platrow">'+ids.map(id=>'<span class="platbadge">'+iconePlataforma(PLAT_MAP[id].fam)+esc(PLAT_MAP[id].nome)+'</span>').join('')+'</div>';
+}
 function viewPerfil(){
   const zerados=S.entries.filter(e=>e.status==='zerado');
   const horasManuais=S.entries.reduce((a,e)=>a+(Number(e.hours)||0),0);
@@ -686,6 +722,7 @@ function viewPerfil(){
     '<div class="muted small">'+esc(S.profile.username?'@'+S.profile.username+' · beaten':'beaten')+'</div></span>'+
     '<button class="chip press" onclick="abrirEditarPerfil()">Editar</button></div>';
   if(S.profile.bio)h+='<p class="small" style="margin-top:12px;color:var(--soft)">'+esc(S.profile.bio)+'</p>';
+  h+=plataformasPerfil();
   if(!S.user)h+='<div class="card" style="margin-top:18px"><b>Você está sem conta</b><p class="muted small" style="margin:6px 0 12px">Seus jogos ficam só neste aparelho. Entra com a mesma conta do CENA pra guardar tudo na conta.</p><button class="btn btn-amber press" onclick="abrirAuth()">Entrar</button></div>';
   h+='<div class="stats4" style="margin-top:22px">'+
     '<div class="c"><div class="n">'+zerados.length+'</div><div class="l">zerados</div></div>'+
@@ -848,7 +885,7 @@ function fecharSheetAnimado(){
 }
 function fecharSheet(){
   if(!sheetAberta&&!$('#overlay').innerHTML)return;
-  $('#overlay').innerHTML='';S.sheet=null;
+  $('#overlay').innerHTML='';S.sheet=null;pfPlataformas=null;
   if(sheetAberta){sheetAberta=false;destravarCorpo();}
 }
 function topoSheet(titulo){return '<div class="top"><h3 style="flex:1">'+esc(titulo)+'</h3><button class="iconbtn press" onclick="fecharSheet()" aria-label="Fechar">✕</button></div>';}
@@ -1030,11 +1067,16 @@ async function definirFavorito(slot,gameKey){
   fecharSheet();render();
 }
 function abrirEditarPerfil(){
+  if(pfPlataformas===null)pfPlataformas=(S.profile.plataformas||[]).slice();
   const acentos=['#f5b83d','#3ddc97','#6ea8fe','#ff6f61','#c792ea','#f4f4f6'];
   abrirSheet(topoSheet('Editar perfil')+
     '<label class="field" style="margin-top:0">Nome<input id="pf-nome" class="input" value="'+esc(S.profile.display_name||'')+'" placeholder="Seu nome"></label>'+
     '<label class="field">@usuário<input id="pf-user" class="input" value="'+esc(S.profile.username||'')+'" placeholder="iego"></label>'+
     '<label class="field">Bio<textarea id="pf-bio" class="input" placeholder="Uma frase sobre você nos jogos">'+esc(S.profile.bio||'')+'</textarea></label>'+
+    '<div class="field">Minhas plataformas<div>'+
+      PLATAFORMAS.map(([grupo,lista])=>'<p class="platgrupo">'+grupo+'</p><div class="platchips">'+
+        lista.map(([id,nome,fam])=>'<button type="button" class="chip press plat-opt'+((pfPlataformas||[]).includes(id)?' on':'')+'" data-plat="'+id+'" onclick="alternarPlataforma(this)">'+iconePlataforma(fam)+nome+'</button>').join('')+'</div>').join('')+
+      '</div></div>'+
     '<label class="field">Foto de perfil<input id="pf-avatar-file" class="input" type="file" accept="image/*" onchange="fotoPerfilUpload(this,\'avatar\')"></label>'+
     '<label class="field">ou foto por URL<input id="pf-avatar" class="input" value="'+esc((S.profile.avatar_url||'').startsWith('data:')?'':S.profile.avatar_url||'')+'" placeholder="https://…"></label>'+
     '<label class="field">Papel de parede<input id="pf-banner-file" class="input" type="file" accept="image/*" onchange="fotoPerfilUpload(this,\'banner\')"></label>'+
@@ -1047,6 +1089,13 @@ function abrirEditarPerfil(){
     '<button class="btn btn-amber btn-block press" style="margin-top:20px" onclick="salvarPerfil()">Salvar perfil</button>');
 }
 let fotoPendente={};
+let pfPlataformas=null;
+function alternarPlataforma(btn){
+  if(pfPlataformas===null)pfPlataformas=(S.profile.plataformas||[]).slice();
+  const id=btn.dataset.plat, i=pfPlataformas.indexOf(id);
+  if(i>=0){pfPlataformas.splice(i,1);btn.classList.remove('on');}
+  else{pfPlataformas.push(id);btn.classList.add('on');}
+}
 function fotoPerfilUpload(input,qual){
   const file=input.files&&input.files[0]; if(!file)return;
   const img=new Image();
@@ -1069,12 +1118,13 @@ async function salvarPerfil(){
   S.profile.display_name=$('#pf-nome').value.trim();
   S.profile.username=$('#pf-user').value.trim().replace(/^@/,'');
   S.profile.bio=$('#pf-bio').value.trim();
+  if(pfPlataformas!==null){const ordem=Object.keys(PLAT_MAP);S.profile.plataformas=pfPlataformas.slice().sort((a,b)=>ordem.indexOf(a)-ordem.indexOf(b));pfPlataformas=null;}
   S.profile.avatar_url=fotoPendente.avatar!==undefined?fotoPendente.avatar:($('#pf-avatar').value.trim()||((S.profile.avatar_url||'').startsWith('data:')?S.profile.avatar_url:''));
   S.profile.banner_url=fotoPendente.banner!==undefined?fotoPendente.banner:($('#pf-banner').value.trim()||((S.profile.banner_url||'').startsWith('data:')?S.profile.banner_url:''));
   fotoPendente={};
   aplicarAcento();
   if(S.user){
-    const {error}=await sb.from('beaten_profile').upsert({user_id:S.user.id,display_name:S.profile.display_name,username:S.profile.username,bio:S.profile.bio,avatar_url:S.profile.avatar_url,banner_url:S.profile.banner_url,accent:S.profile.accent||'',updated_at:new Date().toISOString()},{onConflict:'user_id'});
+    const {error}=await sb.from('beaten_profile').upsert({user_id:S.user.id,display_name:S.profile.display_name,username:S.profile.username,bio:S.profile.bio,avatar_url:S.profile.avatar_url,banner_url:S.profile.banner_url,accent:S.profile.accent||'',plataformas:S.profile.plataformas||[],updated_at:new Date().toISOString()},{onConflict:'user_id'});
     if(error){toast('Não consegui salvar o perfil');return;}
   }else salvarLocal();
   fecharSheet();render();toast('Perfil salvo');
