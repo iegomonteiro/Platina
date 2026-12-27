@@ -29,6 +29,11 @@ const emVoo = new Map(); // dedupe: mesma URL em voo = uma chamada só
 // atualiza por id quando responde; a busca programática deles recusa (403).
 let DADOS = { porChave: {}, catalogo: [] };
 try { DADOS = JSON.parse(fs.readFileSync(path.join(DIR, 'dados-jogos.json'), 'utf8')); } catch {}
+// Detalhes das DLCs dos jogos do dono (sinopse pt-BR, horas, preço), base
+// pesquisada: Steam pt-BR quando há, HowLongToBeat pras horas e sinopse
+// traduzida quando a DLC não está na Steam (ex.: Valhalla, AWE).
+let DLCS = {};
+try { DLCS = JSON.parse(fs.readFileSync(path.join(DIR, 'dlc-detalhes.json'), 'utf8')); } catch {}
 const normTitulo = t => String(t || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const catalogoPorNome = new Map();
 for (const linha of DADOS.catalogo || []) {
@@ -161,6 +166,13 @@ async function paginaHltb(id) {
     const v = {
       title: g.game_name, main: horas(g.comp_main), extra: horas(g.comp_plus), comp: horas(g.comp_100),
       dlcs: (dados.relationships || []).filter(x => x.game_type === 'dlc' || x.game_type === 'expansion').map(x => x.game_name),
+      rel: (dados.relationships || []).filter(x => x.game_type === 'dlc' || x.game_type === 'expansion')
+        .map(x => ({ id: x.game_id, nome: x.game_name, nota: x.review_score || null,
+          horas: [horas(x.comp_main), horas(x.comp_plus), horas(x.comp_100)] })),
+      resumo: (g.profile_summary || '').replace(/\s+/g, ' ').trim().slice(0, 600),
+      imagem: g.game_image ? 'https://howlongtobeat.com/games/' + g.game_image : null,
+      ano: (g.release_world || '').slice(0, 4) || null,
+      steam: g.profile_steam || null,
       sp: Boolean(g.comp_lvl_sp)
     };
     cache.set(chave, { t: Date.now(), v });
@@ -235,6 +247,72 @@ function apiEstimativasLote(keys) {
   return { estimativas: out };
 }
 
+// Detalhe de uma DLC ao tocar nela: sinopse, horas, preço. Base pesquisada
+// primeiro (imediata); fora dela, Steam pt-BR da DLC + relações do HLTB.
+async function detalheSteamDlc(id) {
+  try {
+    const dd = await buscarJson('https://store.steampowered.com/api/appdetails?appids=' + id + '&cc=BR&l=brazilian&filters=basic,price_overview,release_date', 6 * 3600 * 1000, 3500);
+    const r = dd[String(id)];
+    if (!r || !r.success || !r.data) return null;
+    const d = r.data;
+    return {
+      nomeSteam: d.name || '',
+      sinopse: (d.short_description || '').replace(/<[^>]*>/g, '').trim(),
+      gratis: Boolean(d.is_free),
+      preco: d.price_overview ? { final: d.price_overview.final / 100, desconto: d.price_overview.discount_percent } : null,
+      imagem: d.header_image || null,
+      ano: d.release_date && d.release_date.date ? (String(d.release_date.date).match(/(19|20)\d{2}/) || [null])[0] : null
+    };
+  } catch { return null; }
+}
+async function apiDlc(jogo, nome, gameKey, steamId) {
+  const chaveBase = (gameKey || '') + '|' + normTitulo(nome);
+  if (DLCS[chaveBase]) return Object.assign({ nome, jogo }, DLCS[chaveBase]);
+  const chaveCache = 'dlc:' + normTitulo(jogo) + '|' + normTitulo(nome);
+  const hit = cache.get(chaveCache);
+  if (hit && Date.now() - hit.t < 7 * 24 * 3600 * 1000) return hit.v;
+  const out = { nome, jogo, sinopse: '', fonte: '', horas: null, gratis: false, preco: null, ano: null, imagem: null, nota: null };
+  // Steam: DLCs do jogo-base casando pelo nome
+  if (steamId) {
+    try {
+      const base = await buscarJson('https://store.steampowered.com/api/appdetails?appids=' + steamId + '&cc=BR&l=brazilian&filters=basic,dlc', 6 * 3600 * 1000, 3500);
+      const ids = (base[String(steamId)] && base[String(steamId)].data && base[String(steamId)].data.dlc) || [];
+      const detalhes = await Promise.all(ids.slice(0, 16).map(async id => {
+        const det = await detalheSteamDlc(id);
+        return det ? Object.assign({ id }, det) : null;
+      }));
+      const alvo = normTitulo(nome);
+      const achado = detalhes.filter(Boolean)
+        .filter(d => !/bundle|soundtrack|trilha sonora|artbook|art book|season pass|passe de temporada/i.test(d.nomeSteam || ''))
+        .filter(d => { const n = normTitulo(d.nomeSteam || ''); return n === alvo || n.endsWith(' ' + alvo) || n.includes(alvo); })
+        .sort((a, b) => (a.nomeSteam || '').length - (b.nomeSteam || '').length)[0];
+      if (achado) Object.assign(out, achado, { fonte: 'Steam' });
+    } catch {}
+  }
+  // HowLongToBeat: relação do jogo-base traz horas; página da DLC, resumo
+  try {
+    const est = estimativaBase(jogo, gameKey, null);
+    const paiId = (gameKey && DADOS.porChave && DADOS.porChave[gameKey] && DADOS.porChave[gameKey].hltb) || null;
+    const pai = paiId ? await paginaHltb(paiId) : null;
+    const rel = pai && (pai.rel || []).find(x => normTitulo(x.nome) === normTitulo(nome));
+    if (rel) {
+      out.horas = rel.horas; out.nota = rel.nota;
+      const pagina = await paginaHltb(rel.id);
+      if (pagina) {
+        if (!out.imagem) out.imagem = pagina.imagem;
+        if (!out.ano) out.ano = pagina.ano;
+        if (!out.sinopse && pagina.steam) {
+          const det = await detalheSteamDlc(pagina.steam);
+          if (det && det.sinopse) Object.assign(out, det, { fonte: 'Steam' });
+        }
+        if (!out.sinopse && pagina.resumo) { out.sinopse = pagina.resumo; out.fonte = 'HowLongToBeat (sinopse original)'; }
+      }
+    }
+  } catch {}
+  cache.set(chaveCache, { t: Date.now(), v: out });
+  return out;
+}
+
 function json(res, code, obj, cacheSeg) {
   const body = JSON.stringify(obj);
   res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8',
@@ -264,6 +342,13 @@ const server = http.createServer(async (req, res) => {
     if (u.pathname === '/api/estimativas') {
       const keys = (u.searchParams.get('keys') || '').split(',').map(k => k.trim()).filter(Boolean);
       return json(res, 200, apiEstimativasLote(keys), 600);
+    }
+    if (u.pathname === '/api/dlc') {
+      const jogo = (u.searchParams.get('q') || '').trim();
+      const nome = (u.searchParams.get('dlc') || '').trim();
+      if (!nome) return json(res, 400, { error: 'dlc obrigatoria' });
+      const steamId = (u.searchParams.get('id') || '').replace(/\D/g, '');
+      return json(res, 200, await apiDlc(jogo, nome, u.searchParams.get('key') || '', steamId), 3600);
     }
     if (u.pathname === '/api/game') {
       const id = (u.searchParams.get('id') || '').replace(/\D/g, '');
