@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -271,6 +271,21 @@ button.platbadge{cursor:pointer}button.platbadge:active{transform:scale(.96)}
 .modochip{height:28px;border-radius:8px;border:0;background:transparent;flex:none}
 .seg{border-radius:10px}.seg button{border-radius:8px}
 .platrow{flex-wrap:wrap}
+
+/* folha de zerado: avaliar como no CENA, compacta e segmentada */
+.zerado-head{display:flex;gap:14px;align-items:center}
+.zerado-head img{width:54px;height:72px;border-radius:10px;object-fit:cover;flex:none;background:var(--surface2)}
+.zerado-head .t{flex:1;min-width:0}
+.zerado-head .t b{font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.25;display:block}
+.zerado-head .t span{font-size:12px;color:var(--dim)}
+.zerado-stars{display:flex;align-items:center;gap:12px}
+.zerado-stars .stars{font-size:34px}
+.zerado-stars .stars button{font-size:34px;padding:4px 2px}
+.platpick{display:flex;flex-wrap:wrap;gap:6px}
+.platpick .platbadge{height:34px;padding:0 12px;font-size:13px;background:var(--surface2);color:var(--dim);transition:background .2s,color .2s,border-color .2s}
+.platpick .platbadge.on{background:rgba(245,184,61,.16);border-color:rgba(245,184,61,.55);color:var(--amber);font-weight:700}
+.zerado-acoes{display:flex;gap:10px;margin-top:22px}
+.zerado-acoes .btn{flex:1}
 </style>
 </head>
 <body>
@@ -960,7 +975,7 @@ function fecharSheetAnimado(){
 }
 function fecharSheet(){
   if(!sheetAberta&&!$('#overlay').innerHTML)return;
-  $('#overlay').innerHTML='';S.sheet=null;pfPlataformas=null;
+  $('#overlay').innerHTML='';S.sheet=null;pfPlataformas=null;folhaZerado=null;
   if(sheetAberta){sheetAberta=false;destravarCorpo();}
 }
 function topoSheet(titulo){return '<div class="top"><h3 style="flex:1">'+esc(titulo)+'</h3><button class="iconbtn press" onclick="fecharSheet()" aria-label="Fechar">✕</button></div>';}
@@ -1104,6 +1119,13 @@ async function salvarRegistro(){
     else if(/^\d{4}$/.test(dataInput))diary=dataInput+'-01-01';
   }
   const horasTxt=($('#reg-horas').value||'').replace(',','.').trim();
+  const anteriorReg=entradaDe(g.game_key);
+  if(reg.status==='zerado'&&!(anteriorReg&&anteriorReg.status==='zerado')){
+    abrirFolhaZerado(g,{rating:reg.nota,review:$('#reg-review').value,
+      played_where:$('#reg-onde').value.trim(),hours:horasTxt?Number(horasTxt):null,
+      diary_date:diary,date_precision:reg.precisao});
+    return;
+  }
   const salvo=await salvarEntrada(Object.assign({},g,{
     status:reg.status,rating:reg.nota,review:$('#reg-review').value,
     played_where:$('#reg-onde').value.trim(),hours:horasTxt?Number(horasTxt):null,
@@ -1797,9 +1819,134 @@ async function marcarDlcFolha(nome,status){
   abrirSheet(folhaDlcHtml(nome,(cacheDlc()[S.palco.game_key+'|'+nome]||{}).v||{}));
 }
 
+
+/* ---------- folha de zerado: nota + plataforma onde zerou ---------- */
+let folhaZerado=null;
+function plataformaPorNome(txt){
+  const t=String(txt||'').trim().toLowerCase(); if(!t)return null;
+  for(const id in PLAT_MAP){if(id===t||PLAT_MAP[id].nome.toLowerCase()===t)return id;}
+  if(t==='pc'||t==='steam')return 'pc';
+  return null;
+}
+function plataformasDoJogo(g){
+  const info=infoJogoBase(g);
+  let ids=info&&info.plataformas?info.plataformas.filter(id=>PLAT_MAP[id]):[];
+  if(!ids.length&&(g.platforms||[]).includes('PC'))ids=['pc'];
+  return ids;
+}
+async function abrirFolhaZerado(g,prefill){
+  prefill=prefill||{};
+  const e=entradaDe(g.game_key);
+  await carregarFranquias();
+  const doJogo=plataformasDoJogo(g);
+  const minhas=(S.profile.plataformas||[]).filter(id=>PLAT_MAP[id]);
+  const ordem=[...doJogo.filter(id=>minhas.includes(id)),...doJogo.filter(id=>!minhas.includes(id)),...minhas.filter(id=>!doJogo.includes(id))];
+  const ondeAtual=prefill.played_where!=null?prefill.played_where:(e?e.played_where||'':'');
+  let plataforma=plataformaPorNome(ondeAtual);
+  if(!plataforma&&!ondeAtual)plataforma=ordem.find(id=>doJogo.includes(id)&&minhas.includes(id))||null;
+  const hoje=new Date().toISOString().slice(0,10);
+  folhaZerado={
+    jogo:g, anterior:e?Object.assign({},e):null,
+    nota:prefill.rating!=null?prefill.rating:(e?e.rating:null),
+    plataforma, ondeCustom:plataforma?'':(ondeAtual||''),
+    principais:ordem, mostrarTodas:!ordem.length,
+    precisao:prefill.date_precision||(e&&e.date_precision)||'dia',
+    data:prefill.diary_date||(e&&e.diary_date)||hoje,
+    horas:prefill.hours!=null?prefill.hours:(e?e.hours:null),
+    review:prefill.review!=null?prefill.review:(e?e.review||'':'')
+  };
+  renderFolhaZerado();
+}
+function platBadgePick(id){
+  const f=folhaZerado;
+  return '<button class="platbadge press '+(f.plataforma===id?'on':'')+'" onclick="escolherPlataformaZerado(\''+id+'\')" aria-pressed="'+(f.plataforma===id)+'">'+
+    iconePlataforma(PLAT_MAP[id].fam)+esc(PLAT_MAP[id].nome)+'</button>';
+}
+function lerCamposZerado(){
+  const f=folhaZerado; if(!f)return;
+  const d=$('#zerado-data'),h=$('#zerado-horas'),r=$('#zerado-review');
+  if(d){const v=d.value;f.data=!v?'':(f.precisao==='dia'?v:(f.precisao==='mes'?v+'-01':(/^\d{4}$/.test(v)?v+'-01-01':'')));}
+  if(h){const t=h.value.replace(',','.').trim();f.horas=t?Number(t):null;}
+  if(r)f.review=r.value;
+}
+function renderFolhaZerado(){
+  const f=folhaZerado; if(!f)return;
+  lerCamposZerado();
+  const sheetAntes=$('#overlay .sheet'); const scrollFolha=sheetAntes?sheetAntes.scrollTop:0;
+  const g=f.jogo;
+  const dataValor=!f.data?'':(f.precisao==='dia'?f.data:(f.precisao==='mes'?String(f.data).slice(0,7):String(f.data).slice(0,4)));
+  const tipoData=f.precisao==='dia'?'date':(f.precisao==='mes'?'month':'number');
+  let plats=f.principais.map(platBadgePick).join('');
+  if(f.ondeCustom)plats+='<button class="platbadge press on" onclick="folhaZerado.ondeCustom=\'\';renderFolhaZerado()">'+esc(f.ondeCustom)+'</button>';
+  if(f.mostrarTodas){
+    plats+=PLATAFORMAS.map(([grupo,lista])=>{
+      const resto=lista.filter(([id])=>!f.principais.includes(id));
+      return resto.length?'<span style="flex-basis:100%" class="platgrupo">'+grupo+'</span>'+resto.map(([id])=>platBadgePick(id)).join(''):'';
+    }).join('');
+  }
+  abrirSheet(topoSheet('Você zerou')+
+    '<div class="zerado-head">'+(g.cover_url?'<img src="'+esc(capaLeve(g.cover_url,180))+'" alt="" onerror="this.remove()">':'')+
+    '<span class="t"><b>'+esc(g.title)+'</b><span>'+esc([g.release_year,(g.genres||[]).join(', ')].filter(Boolean).join(' · '))+'</span></span></div>'+
+    '<label class="field">Sua nota<div class="zerado-stars"><span id="zerado-estrelas">'+estrelas(f.nota,'tocarNotaZerado')+'</span>'+
+      '<b id="zerado-nota-num" style="font-size:17px">'+(f.nota!=null?fmtNota(f.nota):'—')+'</b>'+
+      '<button class="muted small" onclick="folhaZerado.nota=null;renderFolhaZerado()">Tirar a nota</button>'+'</div></label>'+
+    '<label class="field">Onde você zerou?<div class="platpick">'+plats+'</div>'+
+      (f.mostrarTodas?'':'<button class="linkdiscreto press" style="align-self:flex-start" onclick="folhaZerado.mostrarTodas=true;renderFolhaZerado()">Outra plataforma</button>')+'</label>'+
+    '<label class="field">Quando foi?<div class="chips">'+
+      [['dia','Data exata'],['mes','Mês e ano'],['ano','Só o ano']].map(p=>'<button class="chip press '+(f.precisao===p[0]?'on':'')+'" onclick="folhaZerado.precisao=\''+p[0]+'\';renderFolhaZerado()">'+p[1]+'</button>').join('')+
+      '</div><input id="zerado-data" class="input" type="'+tipoData+'" value="'+esc(dataValor)+'" '+(tipoData==='number'?'placeholder="Ex.: 2026" min="1950" max="2100"':'')+'></label>'+
+    '<label class="field">Tempo jogado (h) · opcional<input id="zerado-horas" class="input" inputmode="decimal" placeholder="Ex.: 12,5" value="'+esc(f.horas!=null?String(f.horas).replace('.',','):'')+'"></label>'+
+    '<label class="field">Review · opcional<textarea id="zerado-review" class="input" placeholder="O que você achou?">'+esc(f.review||'')+'</textarea></label>'+
+    '<div class="zerado-acoes"><button class="btn press" onclick="fecharSheet()">Cancelar</button>'+
+    '<button class="btn btn-amber press" onclick="guardarZerado()">Guardar</button></div>');
+  const sheetNova=$('#overlay .sheet'); if(sheetNova&&scrollFolha)sheetNova.scrollTop=scrollFolha;
+}
+function tocarNotaZerado(ev,i){
+  const r=ev.currentTarget.getBoundingClientRect();
+  folhaZerado.nota=(ev.clientX-r.left)<r.width/2?i-1:i;
+  if(folhaZerado.nota<1)folhaZerado.nota=1;
+  const el=$('#zerado-estrelas'); if(el)el.innerHTML=estrelas(folhaZerado.nota,'tocarNotaZerado');
+  const num=$('#zerado-nota-num'); if(num)num.textContent=fmtNota(folhaZerado.nota);
+}
+function escolherPlataformaZerado(id){
+  folhaZerado.plataforma=folhaZerado.plataforma===id?null:id;
+  folhaZerado.ondeCustom='';
+  renderFolhaZerado();
+}
+async function guardarZerado(){
+  const f=folhaZerado; if(!f)return;
+  const g=f.jogo, anterior=f.anterior;
+  const dataInput=($('#zerado-data')||{}).value||'';
+  let diary=null;
+  if(dataInput){
+    if(f.precisao==='dia')diary=dataInput;
+    else if(f.precisao==='mes')diary=dataInput+'-01';
+    else if(/^\d{4}$/.test(dataInput))diary=dataInput+'-01-01';
+  }
+  const horasTxt=(($('#zerado-horas')||{}).value||'').replace(',','.').trim();
+  const salvo=await salvarEntrada(Object.assign({},g,anterior||{},{
+    status:'zerado',rating:f.nota,
+    played_where:f.plataforma?PLAT_MAP[f.plataforma].nome:(f.ondeCustom||''),
+    hours:horasTxt?Number(horasTxt):null,
+    diary_date:diary,date_precision:f.precisao,
+    review:(($('#zerado-review')||{}).value||'')
+  }));
+  if(!salvo)return;
+  fecharSheet();
+  if(S.palco&&S.palco.game_key===g.game_key)renderPalco();
+  render();
+  toast('Zerado: '+g.title,{rotulo:'Desfazer',fn:async()=>{
+    if(anterior)await salvarEntrada(anterior);
+    else await apagarEntrada(g.game_key);
+    if(S.palco&&S.palco.game_key===g.game_key)renderPalco();
+    render();toast('Desfeito');
+  }});
+}
+
 function fecharPalcoSemLimpar(){const p=$('#palco');if(p)p.remove();}
 async function mudarStatus(status){
   const g=S.palco;const e=entradaDe(g.game_key);
+  if(status==='zerado'){abrirFolhaZerado(g);return;}
   await salvarEntrada(Object.assign({},g,e||{},{status}));
   renderPalco();render();toast(STATUS[status]+': '+g.title);
 }
