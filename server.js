@@ -23,6 +23,7 @@ const MIME = {
 };
 
 const cache = new Map();
+const emVoo = new Map(); // dedupe: mesma URL em voo = uma chamada só
 // Base HowLongToBeat embutida (dataset público, mar/2026): tempos dos jogos do
 // dono por game_key + catálogo enxuto pra qualquer jogo. A página viva do HLTB
 // atualiza por id quando responde; a busca programática deles recusa (403).
@@ -34,23 +35,29 @@ for (const linha of DADOS.catalogo || []) {
   const arr = catalogoPorNome.get(linha[0]) || [];
   arr.push(linha); catalogoPorNome.set(linha[0], arr);
 }
-async function buscarJson(url, ttlMs) {
+async function buscarJson(url, ttlMs, timeoutMs = 4500) {
   const hit = cache.get(url);
   if (hit && Date.now() - hit.t < ttlMs) return hit.v;
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 9000);
-  try {
-    const r = await fetch(url, {
-      signal: ctrl.signal,
-      headers: { 'User-Agent': 'beaten/1.0 (diario pessoal de jogos)', 'Accept': 'application/json' }
-    });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const v = await r.json();
-    cache.set(url, { t: Date.now(), v });
-    if (cache.size > 400) cache.delete(cache.keys().next().value);
-    return v;
-  } finally { clearTimeout(timer); }
+  if (emVoo.has(url)) return emVoo.get(url);
+  const promessa = (async () => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const r = await fetch(url, {
+        signal: ctrl.signal,
+        headers: { 'User-Agent': 'beaten/1.0 (diario pessoal de jogos)', 'Accept': 'application/json' }
+      });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const v = await r.json();
+      cache.set(url, { t: Date.now(), v });
+      if (cache.size > 600) cache.delete(cache.keys().next().value);
+      return v;
+    } finally { clearTimeout(timer); emVoo.delete(url); }
+  })();
+  emVoo.set(url, promessa);
+  return promessa;
 }
+const emCache = url => { const h = cache.get(url); return h ? h.v : null; };
 
 function capaSteam(id) {
   return `https://cdn.cloudflare.steamstatic.com/steam/apps/${id}/library_600x900.jpg`;
@@ -82,8 +89,8 @@ async function apiSearch(q) {
 }
 
 async function apiGame(id) {
-  const url = 'https://store.steampowered.com/api/appdetails?appids=' + id + '&cc=BR&l=brazilian';
-  const data = await buscarJson(url, 6 * 60 * 60 * 1000);
+  const url = 'https://store.steampowered.com/api/appdetails?appids=' + id + '&cc=BR&l=brazilian&filters=basic,categories,genres,platforms,dlc,price_overview,release_date';
+  const data = await buscarJson(url, 6 * 60 * 60 * 1000, 4000);
   const rec = data[String(id)];
   if (!rec || !rec.success || !rec.data) return null;
   const d = rec.data;
@@ -103,9 +110,9 @@ async function apiGame(id) {
   if (catIds.has(24) || catIds.has(37)) modes.push('Tela dividida');
   let dlcs = [];
   if (Array.isArray(d.dlc) && d.dlc.length) {
-    const nomes = await Promise.all(d.dlc.slice(0, 16).map(async dlcId => {
+    const nomes = await Promise.all(d.dlc.slice(0, 12).map(async dlcId => {
       try {
-        const dd = await buscarJson('https://store.steampowered.com/api/appdetails?appids=' + dlcId + '&cc=BR&l=brazilian', 6 * 60 * 60 * 1000);
+        const dd = await buscarJson('https://store.steampowered.com/api/appdetails?appids=' + dlcId + '&cc=BR&l=brazilian&filters=basic', 6 * 60 * 60 * 1000, 2500);
         const r = dd[String(dlcId)];
         return r && r.success && r.data ? r.data.name : null;
       } catch { return null; }
@@ -139,7 +146,7 @@ async function paginaHltb(id) {
   const hit = cache.get(chave);
   if (hit && Date.now() - hit.t < 7 * 24 * 3600 * 1000) return hit.v;
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 9000);
+  const timer = setTimeout(() => ctrl.abort(), 6000);
   try {
     const r = await fetch('https://howlongtobeat.com/game/' + id, {
       signal: ctrl.signal, headers: { 'User-Agent': 'Mozilla/5.0' }
@@ -160,7 +167,18 @@ async function paginaHltb(id) {
     return v;
   } catch { return null; } finally { clearTimeout(timer); }
 }
-async function apiHltb(q, gameKey, ano) {
+// Página viva só em segundo plano: aquece o cache sem segurar a resposta.
+function aquecerHltb(id) {
+  if (!id) return;
+  const hit = cache.get('hltb-pagina:' + id);
+  if (hit && Date.now() - hit.t < 7 * 24 * 3600 * 1000) return;
+  paginaHltb(id).catch(() => {});
+}
+function vivaEmCache(id) {
+  const hit = id ? cache.get('hltb-pagina:' + id) : null;
+  return hit && Date.now() - hit.t < 7 * 24 * 3600 * 1000 ? hit.v : null;
+}
+function estimativaBase(q, gameKey, ano) {
   const doDono = gameKey && DADOS.porChave ? DADOS.porChave[gameKey] : null;
   let base = null;
   if (doDono) {
@@ -182,7 +200,8 @@ async function apiHltb(q, gameKey, ano) {
     }
   }
   if (!base) return { found: false };
-  const viva = base.id ? await paginaHltb(base.id) : null;
+  aquecerHltb(base.id);
+  const viva = vivaEmCache(base.id);
   const main = (viva && viva.main) || base.main;
   if (!main && !(viva && viva.dlcs.length) && !base.dlcs.length) return { found: false };
   return {
@@ -193,9 +212,33 @@ async function apiHltb(q, gameKey, ano) {
   };
 }
 
-function json(res, code, obj) {
+// Uma chamada só pra página do jogo: estimativa/DLC/modos da base na hora +
+// detalhes Steam só se já estiverem em cache ou chegarem em 150ms (senão o
+// cliente busca depois sem travar as seções).
+async function apiPalco(q, gameKey, ano, steamId) {
+  const estimativa = estimativaBase(q, gameKey, ano);
+  let jogo = null;
+  if (steamId) {
+    const promessa = apiGame(steamId).catch(() => null);
+    jogo = await Promise.race([promessa, new Promise(r => setTimeout(() => r(null), 150))]);
+  }
+  return { estimativa, jogo };
+}
+// Lote pros zerados/favoritos: base embutida, resposta imediata, sem rede.
+function apiEstimativasLote(keys) {
+  const out = {};
+  for (const key of keys.slice(0, 250)) {
+    const d = DADOS.porChave ? DADOS.porChave[key] : null;
+    if (d) { aquecerHltb(d.hltb); out[key] = { main: d.h[0], extra: d.h[1], comp: d.h[2], dlcs: d.dlcs || [], modos: d.modos || [] }; }
+    else out[key] = null;
+  }
+  return { estimativas: out };
+}
+
+function json(res, code, obj, cacheSeg) {
   const body = JSON.stringify(obj);
-  res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': cacheSeg ? 'public, max-age=' + cacheSeg + ', stale-while-revalidate=86400' : 'no-store' });
   res.end(body);
 }
 
@@ -211,13 +254,22 @@ const server = http.createServer(async (req, res) => {
     if (u.pathname === '/api/hltb') {
       const q = (u.searchParams.get('q') || '').trim();
       if (q.length < 2) return json(res, 200, { found: false });
-      return json(res, 200, await apiHltb(q, u.searchParams.get('key') || '', Number(u.searchParams.get('ano')) || null));
+      return json(res, 200, estimativaBase(q, u.searchParams.get('key') || '', Number(u.searchParams.get('ano')) || null), 600);
+    }
+    if (u.pathname === '/api/palco') {
+      const q = (u.searchParams.get('q') || '').trim();
+      const steamId = (u.searchParams.get('id') || '').replace(/\D/g, '');
+      return json(res, 200, await apiPalco(q, u.searchParams.get('key') || '', Number(u.searchParams.get('ano')) || null, steamId), 300);
+    }
+    if (u.pathname === '/api/estimativas') {
+      const keys = (u.searchParams.get('keys') || '').split(',').map(k => k.trim()).filter(Boolean);
+      return json(res, 200, apiEstimativasLote(keys), 600);
     }
     if (u.pathname === '/api/game') {
       const id = (u.searchParams.get('id') || '').replace(/\D/g, '');
       if (!id) return json(res, 400, { error: 'id obrigatorio' });
       const g = await apiGame(id);
-      return g ? json(res, 200, g) : json(res, 404, { error: 'nao encontrado' });
+      return g ? json(res, 200, g, 600) : json(res, 404, { error: 'nao encontrado' });
     }
     let file = u.pathname === '/' ? '/index.html' : u.pathname;
     file = path.normalize(decodeURIComponent(file)).replace(/^(\.\.[/\\])+/, '');

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -74,6 +74,9 @@ img{display:block;max-width:100%}
 .hltb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .hltb .h{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
 .hltb .v{font-size:17px;font-weight:800;color:var(--amber)}.hltb .l{font-size:11px;color:var(--dim);margin-top:2px;line-height:1.3}
+.skel{border-radius:12px;background:linear-gradient(100deg,var(--surface) 40%,var(--surface2) 50%,var(--surface) 60%);background-size:200% 100%;animation:skel 1.1s linear infinite}
+@keyframes skel{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
 .extra-row{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 10px 9px 14px;margin-bottom:8px}
 .extra-row .t{flex:1;min-width:0;font-size:14px;font-weight:500}
 .seg{display:flex;background:var(--surface2);border-radius:10px;padding:3px;gap:2px;flex:none}
@@ -485,7 +488,7 @@ function cartao(g,opts){
   if(opts.match)extra+='<span class="match">'+opts.match+'% match</span>';
   if(e&&e.favorite)extra+='<span class="heart">♥</span>';
   const meta=nota!=null?'<span class="star">★</span> '+fmtNota(nota)+(ano?' · '+ano:''):(ano?String(ano):'');
-  return '<div class="cell"><button class="covercard press" onclick="abrirPalco(\''+esc(g.game_key)+'\')">'+
+  return '<div class="cell"><button class="covercard press" onpointerdown="prefetchPalco(\''+esc(g.game_key)+'\')" onmouseenter="prefetchPalco(\''+esc(g.game_key)+'\')" onclick="abrirPalco(\''+esc(g.game_key)+'\')">'+
     capaHtml(g,extra,{prioridade:opts.prioridade})+
     '<span class="ctitle">'+esc(g.title)+'</span>'+
     '<span class="cmeta">'+meta+'</span>'+
@@ -557,7 +560,7 @@ function viewInicio(){
     if(jogando.length){
       const heroi=jogando[0];
       h+='<h2 class="sec-title">Jogando agora</h2>';
-      h+='<button class="hero press rise" onclick="abrirPalco(\''+esc(heroi.game_key)+'\')">'+
+      h+='<button class="hero press rise" onpointerdown="prefetchPalco(\''+esc(heroi.game_key)+'\')" onclick="abrirPalco(\''+esc(heroi.game_key)+'\')">'+
         (heroi.backdrop_url||heroi.cover_url?'<img src="'+esc(heroi.backdrop_url||heroi.cover_url)+'" alt="" onerror="this.remove()">':'<div style="height:176px"></div>')+
         '<span class="grad"></span><span class="info"><span class="cont">▶ Continuar</span>'+
         '<div class="t">'+esc(heroi.title)+'</div>'+
@@ -572,7 +575,7 @@ function viewInicio(){
     if(backlog.length){
       const dica=backlog[Math.floor(Math.random()*Math.min(backlog.length,5))];
       h+='<h2 class="sec-title">Do seu backlog</h2>'+
-        '<button class="rowline press" onclick="abrirPalco(\''+esc(dica.game_key)+'\')">'+
+        '<button class="rowline press" onpointerdown="prefetchPalco(\''+esc(dica.game_key)+'\')" onclick="abrirPalco(\''+esc(dica.game_key)+'\')">'+
         (dica.cover_url?'<img src="'+esc(dica.cover_url)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'<span style="width:54px;height:72px;border-radius:8px;background:var(--surface2);flex:none"></span>')+
         '<span style="flex:1;min-width:0"><b style="font-size:15px">'+esc(dica.title)+'</b>'+
         '<div class="muted small">'+(dica.status==='quero'?'Tá na sua lista de quero jogar. Que tal hoje?':'Esperando na fila. Que tal hoje?')+'</div></span>'+
@@ -1071,24 +1074,74 @@ function estimativaDe(g){
     return {main:manual.hours_main,extra:manual.hours_extra,comp:manual.hours_comp,fonte:'você informou'};
   return S.estimativas[g.game_key]||null;
 }
+let cacheEstMemo=null;const estEmVoo={};
+function cacheEstimativas(){
+  if(cacheEstMemo)return cacheEstMemo;
+  try{cacheEstMemo=JSON.parse(localStorage.getItem('beaten-hltb-v2')||'{}');}catch(e){cacheEstMemo={};}
+  return cacheEstMemo;
+}
+function guardarEstimativa(key,v){
+  S.estimativas[key]=v;
+  const cache=cacheEstimativas();cache[key]={t:Date.now(),v};
+  try{localStorage.setItem('beaten-hltb-v2',JSON.stringify(cache));}catch(e){}
+}
+function carregarCacheEstimativas(){
+  const cache=cacheEstimativas();
+  for(const k in cache)if(S.estimativas[k]===undefined&&Date.now()-cache[k].t<7*864e5)S.estimativas[k]=cache[k].v;
+}
+function valorEstimativa(d){
+  return d&&(d.found||(d.dlcs&&d.dlcs.length))?{main:d.main,extra:d.extra,comp:d.comp,dlcs:d.dlcs||[],modos:d.modos||[],fonte:'HowLongToBeat'}:null;
+}
 async function buscarEstimativa(g){
-  if(!g||S.estimativas[g.game_key]!==undefined)return S.estimativas[g.game_key];
-  try{
-    const cache=JSON.parse(localStorage.getItem('beaten-hltb-v2')||'{}');
-    if(cache[g.game_key]&&Date.now()-cache[g.game_key].t<7*864e5){S.estimativas[g.game_key]=cache[g.game_key].v;return cache[g.game_key].v;}
-  }catch(e){}
-  try{
-    const r=await fetch('/api/hltb?q='+encodeURIComponent(g.title)+'&key='+encodeURIComponent(g.game_key)+'&ano='+(g.release_year||''));
-    const d=r.ok?await r.json():null;
-    const v=d&&(d.found||(d.dlcs&&d.dlcs.length))?{main:d.main,extra:d.extra,comp:d.comp,dlcs:d.dlcs||[],modos:d.modos||[],fonte:'HowLongToBeat'}:null;
-    S.estimativas[g.game_key]=v;
+  if(!g)return null;
+  if(S.estimativas[g.game_key]!==undefined)return S.estimativas[g.game_key];
+  if(estEmVoo[g.game_key])return estEmVoo[g.game_key];
+  estEmVoo[g.game_key]=(async()=>{
     try{
-      const cache=JSON.parse(localStorage.getItem('beaten-hltb-v2')||'{}');
-      cache[g.game_key]={t:Date.now(),v};
-      localStorage.setItem('beaten-hltb-v2',JSON.stringify(cache));
-    }catch(e){}
-    return v;
-  }catch(e){S.estimativas[g.game_key]=null;return null;}
+      const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),4000);
+      const r=await fetch('/api/hltb?q='+encodeURIComponent(g.title)+'&key='+encodeURIComponent(g.game_key)+'&ano='+(g.release_year||''),{signal:ctrl.signal});
+      clearTimeout(timer);
+      const v=valorEstimativa(r.ok?await r.json():null);
+      guardarEstimativa(g.game_key,v);return v;
+    }catch(e){return null;} /* erro de rede nao vira "sem estimativa" definitivo */
+    finally{delete estEmVoo[g.game_key];}
+  })();
+  return estEmVoo[g.game_key];
+}
+/* lote: uma chamada so pra muitos jogos (base do servidor, imediata) */
+async function buscarEstimativasLote(jogos){
+  const faltam=jogos.filter(g=>g&&S.estimativas[g.game_key]===undefined&&!estEmVoo[g.game_key]);
+  if(!faltam.length)return;
+  try{
+    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),5000);
+    const r=await fetch('/api/estimativas?keys='+faltam.map(g=>encodeURIComponent(g.game_key)).join(','),{signal:ctrl.signal});
+    clearTimeout(timer);
+    if(r.ok){
+      const d=await r.json();
+      faltam.forEach(g=>{
+        const v=(d.estimativas||{})[g.game_key];
+        if(v)guardarEstimativa(g.game_key,Object.assign({fonte:'HowLongToBeat'},v));
+      });
+    }
+  }catch(e){}
+  /* quem nao esta na base do dono busca pelo titulo, tudo em paralelo */
+  await Promise.all(faltam.filter(g=>S.estimativas[g.game_key]===undefined).map(g=>buscarEstimativa(g)));
+}
+const prefetchFeito=new Set();
+function prefetchPalco(gameKey){
+  if(prefetchFeito.has(gameKey))return;prefetchFeito.add(gameKey);
+  const g=entradaDe(gameKey)||(typeof catalogoPorChave!=='undefined'?catalogoPorChave[gameKey]:null)||
+    S.recs.find(r=>r.game_key===gameKey)||Object.values(S.topicosCache).flat().find(r=>r.game_key===gameKey);
+  if(!g)return;
+  buscarEstimativa(g);
+  if(g.steam_id&&!(g.genres&&g.genres.length))
+    detalhesJogo(g).then(d=>{if(d&&d!==g)catalogoPorChave[gameKey]=d;});
+}
+function prefetchPrioritarios(){
+  const alvos=[...S.favorites.filter(Boolean),...S.entries.filter(e=>e.status==='jogando'||e.favorite)];
+  const vistos=new Set();const jogos=[];
+  alvos.forEach(g=>{const e=entradaDe(g.game_key)||g;if(!vistos.has(e.game_key)){vistos.add(e.game_key);jogos.push(e);}});
+  if(jogos.length)buscarEstimativasLote(jogos);
 }
 let estimativasPerfilBuscando=false,estimativasPerfilPronto=false;
 function textoHorasPerfil(zerados,estZerados,horasManuais){
@@ -1109,17 +1162,11 @@ function atualizarHorasPerfil(){
 }
 async function buscarEstimativasPerfil(){
   if(estimativasPerfilBuscando||estimativasPerfilPronto)return; estimativasPerfilBuscando=true;
-  /* cache local entra de uma vez, sem rede e sem re-render */
-  try{
-    const cache=JSON.parse(localStorage.getItem('beaten-hltb-v2')||'{}');
-    for(const k in cache){if(S.estimativas[k]===undefined&&Date.now()-cache[k].t<7*864e5)S.estimativas[k]=cache[k].v;}
-  }catch(e){}
+  carregarCacheEstimativas();
   atualizarHorasPerfil();
   const zerados=S.entries.filter(e=>e.status==='zerado'&&!(Number(e.hours)>0)&&S.estimativas[e.game_key]===undefined&&!estimativaDe(e));
-  for(let i=0;i<zerados.length;i+=6){
-    await Promise.all(zerados.slice(i,i+6).map(e=>buscarEstimativa(e)));
-    atualizarHorasPerfil(); /* só o cartão de horas, página e capas intactas */
-  }
+  await buscarEstimativasLote(zerados); /* uma chamada so, base imediata */
+  atualizarHorasPerfil(); /* só o cartão de horas, página e capas intactas */
   estimativasPerfilBuscando=false;estimativasPerfilPronto=true;
   atualizarHorasPerfil();
 }
@@ -1213,9 +1260,30 @@ async function abrirPalco(gameKey){
   }
   if(!g)return;
   S.palco=g;renderPalco();
-  buscarEstimativa(g).then(()=>{if(S.palco&&S.palco.game_key===gameKey)renderPalco();});
-  const detalhado=await detalhesJogo(g);
-  if(detalhado&&detalhado!==g){catalogoPorChave[gameKey]=detalhado;if(S.palco&&S.palco.game_key===gameKey){S.palco=Object.assign({},detalhado,entradaDe(gameKey)||{});renderPalco();}}
+  const precisaEst=S.estimativas[gameKey]===undefined;
+  const precisaDet=Boolean(g.steam_id&&!(g.genres&&g.genres.length));
+  if(!precisaEst&&!precisaDet)return;
+  /* uma chamada combinada: estimativa/DLC/modos da base na hora + detalhes se vierem */
+  try{
+    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),4500);
+    const r=await fetch('/api/palco?q='+encodeURIComponent(g.title)+'&key='+encodeURIComponent(gameKey)+
+      '&ano='+(g.release_year||'')+'&id='+(g.steam_id||''),{signal:ctrl.signal});
+    clearTimeout(timer);
+    if(r.ok){
+      const d=await r.json();
+      if(precisaEst)guardarEstimativa(gameKey,valorEstimativa(d.estimativa));
+      if(d.jogo){catalogoPorChave[gameKey]=d.jogo;
+        if(S.palco&&S.palco.game_key===gameKey)S.palco=Object.assign({},d.jogo,entradaDe(gameKey)||{});}
+      if(S.palco&&S.palco.game_key===gameKey)renderPalco();
+      if(d.jogo||!precisaDet)return;
+    }
+  }catch(e){}
+  /* reserva: paralelo, sem travar as secoes */
+  if(precisaEst)buscarEstimativa(g).then(()=>{if(S.palco&&S.palco.game_key===gameKey)renderPalco();});
+  if(precisaDet){
+    const detalhado=await detalhesJogo(g);
+    if(detalhado&&detalhado!==g){catalogoPorChave[gameKey]=detalhado;if(S.palco&&S.palco.game_key===gameKey){S.palco=Object.assign({},detalhado,entradaDe(gameKey)||{});renderPalco();}}
+  }
 }
 let palcoAberto=false;
 function fecharPalco(){
@@ -1303,7 +1371,7 @@ function secaoHorasHtml(g){
       '<p class="muted tiny" style="margin-top:8px">Estimativa de jogadores'+(est.fonte?' · '+esc(est.fonte):'')+'. Seu ritmo pode variar. '+
       '<button class="linkdiscreto press" onclick="abrirEstimativaManual()">Corrigir</button></p>';
   }else if(S.estimativas[g.game_key]===undefined){
-    h+='<p class="muted small">Buscando estimativa de horas…</p>';
+    h+='<div class="hltb" aria-hidden="true"><div class="skel" style="height:64px"></div><div class="skel" style="height:64px"></div><div class="skel" style="height:64px"></div></div>';
   }else{
     h+='<p class="muted small">Sem estimativa conhecida pra esse jogo.</p>';
   }
@@ -1355,7 +1423,7 @@ function secaoExtrasHtml(g){
       return '<div class="extra-row"><span class="t">'+esc(nome)+'</span><span class="seg">'+seg+'</span></div>';
     }).join('');
   }else if(S.estimativas[g.game_key]===undefined){
-    h+='<p class="muted small">Buscando DLCs e modos…</p>';
+    h+='<div class="skel" style="height:44px;margin-top:10px" aria-hidden="true"></div>';
   }else{
     h+='<p class="muted small">Nenhuma DLC conhecida pra esse jogo.</p>';
   }
@@ -1469,6 +1537,7 @@ async function alternarItemLista(listId){
 
 /* ---------- início ---------- */
 async function iniciar(){
+  carregarCacheEstimativas();
   S.frase=FRASES[Math.floor(Math.random()*FRASES.length)];
   render();
   if(sb){
@@ -1478,7 +1547,7 @@ async function iniciar(){
       const antes=S.user&&S.user.id;
       S.user=sessao?sessao.user:null;
       if(S.user&&S.user.id!==antes){
-        await carregarConta();await sincronizarLocal();aplicarAcento();render();embaralharRecs();
+        await carregarConta();await sincronizarLocal();aplicarAcento();render();prefetchPrioritarios();embaralharRecs();
       }else if(!S.user&&antes){carregarLocal();render();}
     });
   }
@@ -1486,6 +1555,7 @@ async function iniciar(){
   else carregarLocal();
   aplicarAcento();
   S.carregando=false;render();
+  prefetchPrioritarios();
   S.recsCarregando=true;render();
   S.recs=await recomendacoes();S.recsCarregando=false;
   if(S.rota==='inicio')render();
