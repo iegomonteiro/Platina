@@ -34,6 +34,28 @@ try { DADOS = JSON.parse(fs.readFileSync(path.join(DIR, 'dados-jogos.json'), 'ut
 // traduzida quando a DLC não está na Steam (ex.: Valhalla, AWE).
 let DLCS = {};
 try { DLCS = JSON.parse(fs.readFileSync(path.join(DIR, 'dlc-detalhes.json'), 'utf8')); } catch {}
+// Notas Metacritic pesquisadas pros jogos do dono (Steam/Wikidata/Metacritic).
+let META = { porChave: {} };
+try { META = JSON.parse(fs.readFileSync(path.join(DIR, 'metacritic.json'), 'utf8')); } catch {}
+// Sinopses de história em pt-BR pesquisadas pros jogos do dono.
+let SINOPSES = { porChave: {} };
+try { SINOPSES = JSON.parse(fs.readFileSync(path.join(DIR, 'sinopses.json'), 'utf8')); } catch {}
+// Tradução automática com cache pro catálogo fora da base (MyMemory, sem chave).
+async function traduzirPt(texto) {
+  const t = String(texto || '').replace(/<[^>]*>/g, '').trim().slice(0, 900);
+  if (!t) return '';
+  // já parece português? mantém
+  if (/[ãõçáéíóúâêô]/.test(t) && !/\b(the|and|with|your|you|game|play)\b/i.test(t)) return t;
+  const chave = 'traducao:' + t.slice(0, 120);
+  const hit = cache.get(chave);
+  if (hit && Date.now() - hit.t < 30 * 24 * 3600 * 1000) return hit.v;
+  try {
+    const d = await buscarJson('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(t) + '&langpair=en|pt-BR', 30 * 24 * 3600 * 1000, 4000);
+    const v = d && d.responseData && d.responseData.translatedText;
+    if (v && !/MYMEMORY WARNING|INVALID/i.test(v)) { cache.set(chave, { t: Date.now(), v }); return v; }
+  } catch {}
+  return t;
+}
 const normTitulo = t => String(t || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const catalogoPorNome = new Map();
 for (const linha of DADOS.catalogo || []) {
@@ -94,7 +116,7 @@ async function apiSearch(q) {
 }
 
 async function apiGame(id) {
-  const url = 'https://store.steampowered.com/api/appdetails?appids=' + id + '&cc=BR&l=brazilian&filters=basic,categories,genres,platforms,dlc,price_overview,release_date,screenshots';
+  const url = 'https://store.steampowered.com/api/appdetails?appids=' + id + '&cc=BR&l=brazilian&filters=basic,categories,genres,platforms,dlc,price_overview,release_date,screenshots,metacritic';
   const data = await buscarJson(url, 6 * 60 * 60 * 1000, 4000);
   const rec = data[String(id)];
   if (!rec || !rec.success || !rec.data) return null;
@@ -138,7 +160,8 @@ async function apiGame(id) {
     platforms: plataformas,
     developer: (d.developers || [])[0] || '',
     description: (d.short_description || '').replace(/<[^>]*>/g, ''),
-    coming_soon: Boolean(d.release_date && d.release_date.coming_soon)
+    coming_soon: Boolean(d.release_date && d.release_date.coming_soon),
+    metacritic: d.metacritic && d.metacritic.score ? { nota: d.metacritic.score, url: d.metacritic.url || null } : null
   };
 }
 
@@ -229,12 +252,19 @@ function estimativaBase(q, gameKey, ano) {
 // cliente busca depois sem travar as seções).
 async function apiPalco(q, gameKey, ano, steamId) {
   const estimativa = estimativaBase(q, gameKey, ano);
+  let metacritic = (gameKey && META.porChave && META.porChave[gameKey]) || null;
   let jogo = null;
   if (steamId) {
     const promessa = apiGame(steamId).catch(() => null);
     jogo = await Promise.race([promessa, new Promise(r => setTimeout(() => r(null), 150))]);
   }
-  return { estimativa, jogo };
+  if (!metacritic && jogo && jogo.metacritic) metacritic = jogo.metacritic;
+  let sinopse = (gameKey && SINOPSES.porChave && SINOPSES.porChave[gameKey]) || null;
+  if (!sinopse && jogo && jogo.description) {
+    // tradução em segundo plano se demorar: não trava o palco
+    sinopse = await Promise.race([traduzirPt(jogo.description), new Promise(r => setTimeout(() => r(null), 1200))]);
+  }
+  return { estimativa, jogo, metacritic, sinopse };
 }
 // Lote pros zerados/favoritos: base embutida, resposta imediata, sem rede.
 function apiEstimativasLote(keys) {

@@ -1913,25 +1913,25 @@
      "titulo": "Metal Gear",
      "ano": 1987,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/bd/Metal_Gear_cover.jpg"
     },
     {
      "titulo": "Metal Gear 2: Solid Snake",
      "ano": 1990,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/1/14/Metal_Gear_2_Boxart.JPG"
     },
     {
      "titulo": "Metal Gear Solid",
      "ano": 1998,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/3/33/Metal_Gear_Solid_cover_art.png"
     },
     {
      "titulo": "Metal Gear Solid 2: Sons of Liberty",
      "ano": 2001,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/6/6a/Metalgear2boxart.jpg"
     },
     {
      "titulo": "Metal Gear Solid 3: Snake Eater",
@@ -1949,7 +1949,7 @@
      "titulo": "Metal Gear Solid: Peace Walker",
      "ano": 2010,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/86/Metal_Gear_Solid_Peace_Walker_Cover_Art.jpg"
     },
     {
      "titulo": "Metal Gear Rising: Revengeance",
@@ -1973,7 +1973,7 @@
      "titulo": "Metal Gear Solid Δ: Snake Eater",
      "ano": 2025,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/0/08/MetalGearSolidDelta.jpg"
     }
    ]
   },
@@ -1996,7 +1996,7 @@
      "titulo": "God of War: Chains of Olympus",
      "ano": 2008,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/3/3a/God_of_War_Chains_of_Olympus_NA_version_front_cover.jpg"
     },
     {
      "titulo": "God of War III",
@@ -2008,13 +2008,13 @@
      "titulo": "God of War: Ghost of Sparta",
      "ano": 2010,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/26/GOW_Ghost_of_Sparta_boxart.jpg"
     },
     {
      "titulo": "God of War: Ascension",
      "ano": 2013,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/ba/God_of_War_Ascension.jpg"
     },
     {
      "titulo": "God of War",
@@ -2037,25 +2037,25 @@
      "titulo": "Resident Evil",
      "ano": 1996,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/a6/Resident_Evil_1_cover.png"
     },
     {
      "titulo": "Resident Evil 2",
      "ano": 1998,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/4/40/NTSC_Resident_Evil_2_Cover.png"
     },
     {
      "titulo": "Resident Evil 3: Nemesis",
      "ano": 1999,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/a5/Resident_Evil_3_Cover.jpg"
     },
     {
      "titulo": "Resident Evil Code: Veronica",
      "ano": 2000,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/4/44/RECV_boxart.jpg"
     },
     {
      "titulo": "Resident Evil (Remake)",
@@ -2073,7 +2073,7 @@
      "titulo": "Resident Evil 4",
      "ano": 2005,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/d/d9/Resi4-gc-cover.jpg"
     },
     {
      "titulo": "Resident Evil 5",
@@ -2280,13 +2280,13 @@
      "titulo": "Grand Theft Auto",
      "ano": 1997,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/e/e7/GTA_-_Box_Front.jpg"
     },
     {
      "titulo": "Grand Theft Auto 2",
      "ano": 1999,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/2e/GTA2_Box_art.jpg"
     },
     {
      "titulo": "Grand Theft Auto III",
@@ -2310,13 +2310,13 @@
      "titulo": "Grand Theft Auto: Liberty City Stories",
      "ano": 2005,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/e/ea/Grand_Theft_Auto_Liberty_City_Stories_box.jpg"
     },
     {
      "titulo": "Grand Theft Auto: Vice City Stories",
      "ano": 2006,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/3/3e/GTA_Vice_City_Stories_PSP_boxart.jpg"
     },
     {
      "titulo": "Grand Theft Auto IV",
@@ -2328,7 +2328,7 @@
      "titulo": "Grand Theft Auto: Chinatown Wars",
      "ano": 2009,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/7/75/ChinatownWars.jpg"
     },
     {
      "titulo": "Grand Theft Auto V",
@@ -2340,7 +2340,7 @@
      "titulo": "Grand Theft Auto VI",
      "ano": 2026,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/4/46/Grand_Theft_Auto_VI.png"
     }
    ]
   },
@@ -2369,7 +2369,7 @@
      "titulo": "Uncharted: Golden Abyss",
      "ano": 2011,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/8f/Uncharted_Golden_Abyss.png"
     },
     {
      "titulo": "Uncharted 4: A Thief's End",
@@ -2381,7 +2381,7 @@
      "titulo": "Uncharted: The Lost Legacy",
      "ano": 2017,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/85/Uncharted_The_Lost_Legacy_box_artwork_%28fair_use%29.jpg"
     }
    ]
   },
@@ -2456,7 +2456,7 @@
      "titulo": "Call of Duty 3",
      "ano": 2006,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/5/51/Call_of_Duty_3_Game_Cover.jpg"
     },
     {
      "titulo": "Call of Duty 4: Modern Warfare",
@@ -2528,13 +2528,13 @@
      "titulo": "Call of Duty: Black Ops 4",
      "ano": 2018,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/1/1c/Call_of_Duty_Black_Ops_4_official_box_art.jpg"
     },
     {
      "titulo": "Call of Duty: Modern Warfare",
      "ano": 2019,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/1/1f/Call_of_Duty_Modern_Warfare_%282019%29_cover.jpg"
     },
     {
      "titulo": "Call of Duty: Black Ops Cold War",
@@ -2546,7 +2546,7 @@
      "titulo": "Call of Duty: Vanguard",
      "ano": 2021,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/0/06/Call_of_Duty_Vanguard_cover_art.jpg"
     },
     {
      "titulo": "Call of Duty: Modern Warfare II",
@@ -2558,7 +2558,7 @@
      "titulo": "Call of Duty: Modern Warfare III",
      "ano": 2023,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/f/f6/MWIII_Cover_Art.png"
     },
     {
      "titulo": "Call of Duty: Black Ops 6",
@@ -2570,7 +2570,7 @@
      "titulo": "Call of Duty: Black Ops 7",
      "ano": 2025,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/a3/Call_of_Duty_Black_Ops_7_Key_Art.png"
     }
    ]
   },
@@ -2581,31 +2581,31 @@
      "titulo": "Battlefield 1942",
      "ano": 2002,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/27/Battlefield_1942_Box_Art.jpg"
     },
     {
      "titulo": "Battlefield Vietnam",
      "ano": 2004,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/29/Battlefield_Vietnam_Coverart.png"
     },
     {
      "titulo": "Battlefield 2",
      "ano": 2005,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/6/62/Battlefield2Cover.jpg"
     },
     {
      "titulo": "Battlefield: Bad Company",
      "ano": 2008,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/6/62/Battlefield_Bad_Company_Game_Cover.png"
     },
     {
      "titulo": "Battlefield: Bad Company 2",
      "ano": 2010,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/b3/Battlefield_Bad_Company_2_cover.jpg"
     },
     {
      "titulo": "Battlefield 3",
@@ -2623,19 +2623,19 @@
      "titulo": "Battlefield Hardline",
      "ano": 2015,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/aa/Battlefield_Hardline.jpg"
     },
     {
      "titulo": "Battlefield 1",
      "ano": 2016,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/f/fc/Battlefield_1_cover_art.jpg"
     },
     {
      "titulo": "Battlefield V",
      "ano": 2018,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/f/f0/Battlefield_V_standard_edition_box_art.jpg"
     },
     {
      "titulo": "Battlefield 2042",
@@ -2647,7 +2647,7 @@
      "titulo": "Battlefield 6",
      "ano": 2025,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/87/Battlefield_6_cover_art.jpg"
     }
    ]
   },
@@ -2775,7 +2775,7 @@
      "titulo": "LEGO Star Wars II: The Original Trilogy",
      "ano": 2006,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/7/79/Lego_star_wars_II-box_art.png"
     },
     {
      "titulo": "LEGO Star Wars: The Complete Saga",
@@ -2787,7 +2787,7 @@
      "titulo": "LEGO Star Wars III: The Clone Wars",
      "ano": 2011,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/4/46/Lego_Star_Wars_III_-_The_Clone_Wars_Coverart.png"
     },
     {
      "titulo": "LEGO Star Wars: The Force Awakens",
@@ -2816,7 +2816,7 @@
      "titulo": "Star Wars: Battlefront",
      "ano": 2004,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/5/5b/Star_wars_battlefront_cover_art.jpg"
     },
     {
      "titulo": "Star Wars Episode III: Revenge of the Sith",
@@ -2840,19 +2840,19 @@
      "titulo": "Star Wars: The Force Unleashed II",
      "ano": 2010,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/7/76/Force_UNleashed_2.jpg"
     },
     {
      "titulo": "Star Wars Battlefront",
      "ano": 2015,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/22/Star_Wars_Battlefront_2015_box.jpg"
     },
     {
      "titulo": "Star Wars Battlefront II",
      "ano": 2017,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/23/SWBF2_box.jpeg"
     },
     {
      "titulo": "Star Wars Jedi: Fallen Order",
@@ -2876,7 +2876,7 @@
      "titulo": "Star Wars Outlaws",
      "ano": 2024,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/6/60/Star_Wars_Outlaws_2023.jpeg"
     }
    ]
   },
@@ -2887,25 +2887,25 @@
      "titulo": "Mortal Kombat",
      "ano": 1992,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/3/33/Mortal_Kombat_cover.JPG"
     },
     {
      "titulo": "Mortal Kombat II",
      "ano": 1993,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/d/df/Mortal_Kombat_II_boxart.png"
     },
     {
      "titulo": "Mortal Kombat 3",
      "ano": 1995,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/9/9e/Mortal_Kombat_3_cover.JPG"
     },
     {
      "titulo": "Mortal Kombat 4",
      "ano": 1997,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/c/c2/Mortal_Kombat_4_cover.jpg"
     },
     {
      "titulo": "Mortal Kombat: Deadly Alliance",
@@ -2935,7 +2935,7 @@
      "titulo": "Mortal Kombat vs. DC Universe",
      "ano": 2008,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/6/6b/Mortal_Kombat_vs._DC_Universe_Coverart.png"
     },
     {
      "titulo": "Mortal Kombat",
@@ -3000,7 +3000,7 @@
      "titulo": "Guitar Hero World Tour",
      "ano": 2008,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/4/4c/Guitar_Hero_World_Tour.jpg"
     },
     {
      "titulo": "Guitar Hero: Metallica",
@@ -3030,7 +3030,7 @@
      "titulo": "Guitar Hero Live",
      "ano": 2015,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/1/18/GHLiveboxart.png"
     }
    ]
   },
@@ -3041,31 +3041,31 @@
      "titulo": "Medal of Honor",
      "ano": 1999,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/e/e9/Medal_of_Honor_%281999_video_game%29.png"
     },
     {
      "titulo": "Medal of Honor: Underground",
      "ano": 2000,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/5/58/Medal_of_Honor_-_Underground_Coverart.png"
     },
     {
      "titulo": "Medal of Honor: Allied Assault",
      "ano": 2002,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/d/d9/Medal_of_Honor_-_Allied_Assault_Coverart.png"
     },
     {
      "titulo": "Medal of Honor: Frontline",
      "ano": 2002,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/8c/Medal_of_Honor_Frontline_cover.jpg"
     },
     {
      "titulo": "Medal of Honor: Rising Sun",
      "ano": 2003,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/d/d9/MOHRSbox.jpg"
     },
     {
      "titulo": "Medal of Honor: European Assault",
@@ -3083,19 +3083,19 @@
      "titulo": "Medal of Honor: Airborne",
      "ano": 2007,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/f/fa/MoH_Airborne_cover_PC_DVD.jpg"
     },
     {
      "titulo": "Medal of Honor",
      "ano": 2010,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/ba/Medal_of_Honor_2010_Box_art.jpg"
     },
     {
      "titulo": "Medal of Honor: Warfighter",
      "ano": 2012,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/e/e2/Warfighter.jpg"
     }
    ]
   },
@@ -3106,49 +3106,49 @@
      "titulo": "The Need for Speed",
      "ano": 1994,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/85/The_NFS_Video_cover.jpg"
     },
     {
      "titulo": "Need for Speed II",
      "ano": 1997,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/7/7b/NFS_II_%28PC%2C_US%29_cover_art.jpg"
     },
     {
      "titulo": "Need for Speed III: Hot Pursuit",
      "ano": 1998,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/a6/NFS_III_Hot_Pursuit_%28PC%2C_US%29_cover_art.jpg"
     },
     {
      "titulo": "Need for Speed: High Stakes",
      "ano": 1999,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/e/e2/NFS_High_Stakes_box.jpg"
     },
     {
      "titulo": "Need for Speed: Porsche Unleashed",
      "ano": 2000,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/af/Need_for_Speed_-_Porsche_Unleashed_Coverart.png"
     },
     {
      "titulo": "Need for Speed: Hot Pursuit 2",
      "ano": 2002,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/3/30/NFS_Hot_Pursuit_2_box_art.jpg"
     },
     {
      "titulo": "Need for Speed: Underground",
      "ano": 2003,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/5/52/Need_for_Speed_Underground_cover.jpg"
     },
     {
      "titulo": "Need for Speed: Underground 2",
      "ano": 2004,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/1/10/Nfsu2-win-cover.jpg"
     },
     {
      "titulo": "Need for Speed: Most Wanted",
@@ -3166,19 +3166,19 @@
      "titulo": "Need for Speed: ProStreet",
      "ano": 2007,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/1/16/NFS_ProStreet_cover.png"
     },
     {
      "titulo": "Need for Speed: Undercover",
      "ano": 2008,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/d/d2/Need_for_Speed_Undercover_cover.jpg"
     },
     {
      "titulo": "Need for Speed: Shift",
      "ano": 2009,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/0/00/Need_for_Speed_Shift.jpg"
     },
     {
      "titulo": "Need for Speed: Hot Pursuit",
@@ -3190,31 +3190,31 @@
      "titulo": "Need for Speed: The Run",
      "ano": 2011,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/7/7c/Needforspeedtheruncover.jpg"
     },
     {
      "titulo": "Need for Speed: Most Wanted",
      "ano": 2012,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/b0/Nfs-most-wanted-2012-gen-packart.jpg"
     },
     {
      "titulo": "Need for Speed Rivals",
      "ano": 2013,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/e/e5/Need_for_Speed_Rivals_cover.jpg"
     },
     {
      "titulo": "Need for Speed",
      "ano": 2015,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/a9/Need_for_Speed_2015.jpg"
     },
     {
      "titulo": "Need for Speed Payback",
      "ano": 2017,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/6/64/Need_for_Speed_Payback_standard_edition_cover_art.jpg"
     },
     {
      "titulo": "Need for Speed Heat",
@@ -3237,13 +3237,13 @@
      "titulo": "Burnout",
      "ano": 2001,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/d/dd/Burnout_%28video_game%29.jpg"
     },
     {
      "titulo": "Burnout 2: Point of Impact",
      "ano": 2002,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/2a/Burnout_2_-_Point_of_Impact.jpg"
     },
     {
      "titulo": "Burnout 3: Takedown",
@@ -3278,19 +3278,19 @@
      "titulo": "FIFA 10",
      "ano": 2009,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/24/FIFA_10_Cover.jpg"
     },
     {
      "titulo": "FIFA 11",
      "ano": 2010,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/f/f5/Fifa11_Game_Cover.jpg"
     },
     {
      "titulo": "FIFA 12",
      "ano": 2011,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/8f/FIFA_12_cover.jpg"
     },
     {
      "titulo": "FIFA 13",
@@ -3308,43 +3308,43 @@
      "titulo": "FIFA 15",
      "ano": 2014,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/23/FIFA_15_Cover_Art.jpg"
     },
     {
      "titulo": "FIFA 16",
      "ano": 2015,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/27/FIFA_16_cover.jpg"
     },
     {
      "titulo": "FIFA 17",
      "ano": 2016,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/0/08/FIFA_17_cover.jpeg"
     },
     {
      "titulo": "FIFA 18",
      "ano": 2017,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/d/d4/FIFA18cover.png"
     },
     {
      "titulo": "FIFA 19",
      "ano": 2018,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/7/71/FIFA_19_cover.jpg"
     },
     {
      "titulo": "FIFA 20",
      "ano": 2019,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/21/FIFA_20_Standard_Edition_Cover.jpg"
     },
     {
      "titulo": "FIFA 21",
      "ano": 2020,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/bb/FIFA_21_Standard_Edition_Cover.jpg"
     },
     {
      "titulo": "FIFA 22",
@@ -3368,13 +3368,13 @@
      "titulo": "EA Sports FC 25",
      "ano": 2024,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/0/09/EA_FC_25_Cover.jpg"
     },
     {
      "titulo": "EA Sports FC 26",
      "ano": 2025,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/2f/FC_26_Cover.png"
     }
    ]
   },
@@ -3385,7 +3385,7 @@
      "titulo": "Prince of Persia",
      "ano": 1989,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/80/Prince_of_Persia_1989_cover.jpg"
     },
     {
      "titulo": "Prince of Persia: The Sands of Time",
@@ -3415,13 +3415,13 @@
      "titulo": "Prince of Persia: The Forgotten Sands",
      "ano": 2010,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/b4/Prince_Of_Persia_Forgotten_Sands_Box_Artwork.jpg"
     },
     {
      "titulo": "Prince of Persia: The Lost Crown",
      "ano": 2024,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/a0/Prince_of_Persia_The_Lost_Crown_cover_art.jpg"
     }
    ]
   },
@@ -3432,37 +3432,37 @@
      "titulo": "Tomb Raider",
      "ano": 1996,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/6/69/Tomb_Raider_%281996%29.png"
     },
     {
      "titulo": "Tomb Raider II",
      "ano": 1997,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/d/d4/Tomb_Raider_II.png"
     },
     {
      "titulo": "Tomb Raider III",
      "ano": 1998,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/c/c8/Tomb_Raider_III.png"
     },
     {
      "titulo": "Tomb Raider: The Last Revelation",
      "ano": 1999,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/aa/Tomb_Raider_-_The_Last_Revelation.png"
     },
     {
      "titulo": "Tomb Raider Chronicles",
      "ano": 2000,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/3/3f/Tomb_Raider_-_Chronicles.png"
     },
     {
      "titulo": "Tomb Raider: The Angel of Darkness",
      "ano": 2003,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/3/37/Tomb_Raider_-_The_Angel_of_Darkness.png"
     },
     {
      "titulo": "Tomb Raider: Legend",
@@ -3521,7 +3521,7 @@
      "titulo": "Watch Dogs: Legion",
      "ano": 2020,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/d/dc/Watch_Dogs_Legion_cover_art.webp"
     }
    ]
   },
@@ -3677,7 +3677,7 @@
      "titulo": "Wolfenstein",
      "ano": 2009,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/e/ee/Wolfenstein_%282009_video_game%29.jpg"
     },
     {
      "titulo": "Wolfenstein: The New Order",
@@ -3730,7 +3730,7 @@
      "titulo": "Crysis 3",
      "ano": 2013,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/20/Crysis_3_cover.jpg"
     }
    ]
   },
@@ -3764,25 +3764,25 @@
      "titulo": "inFAMOUS 2",
      "ano": 2011,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/d/db/Infamous_2.png"
     },
     {
      "titulo": "inFAMOUS: Festival of Blood",
      "ano": 2011,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/5/5e/Infamous_-_Festival_of_Blood_Promo_Poster.jpg"
     },
     {
      "titulo": "inFAMOUS Second Son",
      "ano": 2014,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/3/34/Infamous_second_son_boxart.jpg"
     },
     {
      "titulo": "inFAMOUS First Light",
      "ano": 2014,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/1/15/Infamous_First_Light_cover_art.jpg"
     }
    ]
   },
@@ -3834,7 +3834,7 @@
      "titulo": "Life Is Strange: Double Exposure",
      "ano": 2024,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/0/0a/Life_Is_Strange_Double_Exposure.jpg"
     }
    ]
   },
@@ -3845,7 +3845,7 @@
      "titulo": "The Lord of the Rings: The Two Towers",
      "ano": 2002,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/2c/Twotowersbox1.jpg"
     },
     {
      "titulo": "The Lord of the Rings: The Return of the King",
@@ -3857,13 +3857,13 @@
      "titulo": "The Lord of the Rings: The Third Age",
      "ano": 2004,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/9/95/Thirdagebox.jpg"
     },
     {
      "titulo": "The Lord of the Rings: War in the North",
      "ano": 2011,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/c/c2/LOTR_War_in_the_North.png"
     },
     {
      "titulo": "Middle-earth: Shadow of Mordor",
@@ -3886,13 +3886,13 @@
      "titulo": "Spider-Man",
      "ano": 2000,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/8d/Spider-Man_2000_game_cover.jpg"
     },
     {
      "titulo": "Spider-Man 2",
      "ano": 2004,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/9/94/Spider-Man_2_Game_Cover.jpg"
     },
     {
      "titulo": "Ultimate Spider-Man",
@@ -3916,25 +3916,25 @@
      "titulo": "Spider-Man: Shattered Dimensions",
      "ano": 2010,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/b1/Spider-Man_Shattered_Dimensions_cover.jpg"
     },
     {
      "titulo": "Spider-Man: Edge of Time",
      "ano": 2011,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/d/df/Spider-Man_Edge_of_Time.jpg"
     },
     {
      "titulo": "The Amazing Spider-Man",
      "ano": 2012,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/f/f2/The_Amazing_Spider-Man_%282012_video_game%29_cover.jpg"
     },
     {
      "titulo": "The Amazing Spider-Man 2",
      "ano": 2014,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/5/53/The_Amazing_Spider-Man_2_%282014_video_game%29_cover.png"
     },
     {
      "titulo": "Marvel's Spider-Man",
@@ -3969,7 +3969,7 @@
      "titulo": "X-Men Legends",
      "ano": 2004,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/c/c3/X-Men_Legends_Coverart.png"
     },
     {
      "titulo": "X-Men Legends II: Rise of Apocalypse",
@@ -4016,7 +4016,7 @@
      "titulo": "Marvel Ultimate Alliance 3: The Black Order",
      "ano": 2019,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/6/6c/Marvelultimate3.jpg"
     }
    ]
   },
@@ -4027,7 +4027,7 @@
      "titulo": "Marvel vs. Capcom: Clash of Super Heroes",
      "ano": 1998,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/b7/MvC_Cover_Art.png"
     },
     {
      "titulo": "Marvel vs. Capcom 2: New Age of Heroes",
@@ -4079,7 +4079,7 @@
      "titulo": "Naruto: Ultimate Ninja",
      "ano": 2003,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/82/Naruto_Ultimate_Ninja_cover_art.jpg"
     },
     {
      "titulo": "Naruto: Ultimate Ninja 2",
@@ -4109,19 +4109,19 @@
      "titulo": "Naruto: Ultimate Ninja Storm",
      "ano": 2008,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/4/44/Naruto-_Ultimate_NS1_box_art.jpg"
     },
     {
      "titulo": "Naruto Shippuden: Ultimate Ninja Storm 2",
      "ano": 2010,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/1/1a/Naruto_Shippuden_UNS_2_Box_Art.jpg"
     },
     {
      "titulo": "Naruto Shippuden: Ultimate Ninja Storm 3",
      "ano": 2013,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/5/57/Naruto_Shippuden_UNS_3_box_art.png"
     },
     {
      "titulo": "Naruto Shippuden: Ultimate Ninja Storm 4",
@@ -4133,7 +4133,7 @@
      "titulo": "Naruto x Boruto: Ultimate Ninja Storm Connections",
      "ano": 2023,
      "chave": null,
-     "capa": ""
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1020790/library_600x900.jpg"
     }
    ]
   },
@@ -4144,19 +4144,19 @@
      "titulo": "Dragon Ball Z: Budokai",
      "ano": 2002,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/c/cb/Dbzbox.jpg"
     },
     {
      "titulo": "Dragon Ball Z: Budokai Tenkaichi",
      "ano": 2005,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/9/9a/DBZ_Budokai_Tenkaichi.jpg"
     },
     {
      "titulo": "Dragon Ball Z: Budokai Tenkaichi 2",
      "ano": 2006,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/d/df/DBZ_Budokai_Tenkaichi_2_Cover.jpg"
     },
     {
      "titulo": "Dragon Ball Z: Budokai Tenkaichi 3",
@@ -4215,19 +4215,19 @@
      "titulo": "One Piece: Pirate Warriors",
      "ano": 2012,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/80/One_Piece_Pirate_Warriors_Cover.jpg"
     },
     {
      "titulo": "One Piece: Pirate Warriors 2",
      "ano": 2013,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/d/d7/OnePiecePirateWarriors2.jpg"
     },
     {
      "titulo": "One Piece: Pirate Warriors 3",
      "ano": 2015,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/f/f8/One_Piece_Pirate_Warriors_3_PS4_Cover.png"
     },
     {
      "titulo": "One Piece: World Seeker",
@@ -4256,7 +4256,7 @@
      "titulo": "GoldenEye 007",
      "ano": 1997,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/1/13/GoldenEye_007_N64_cover.jpg"
     },
     {
      "titulo": "James Bond 007: Nightfire",
@@ -4268,7 +4268,7 @@
      "titulo": "James Bond 007: Everything or Nothing",
      "ano": 2004,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/f/f8/Everything_or_Nothing.jpg"
     },
     {
      "titulo": "James Bond 007: From Russia with Love",
@@ -4286,13 +4286,13 @@
      "titulo": "James Bond 007: Blood Stone",
      "ano": 2010,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/3/36/Blood_Stone_cover.jpg"
     },
     {
      "titulo": "007 Legends",
      "ano": 2012,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/5/58/007Legends.jpg"
     },
     {
      "titulo": "007 First Light",
@@ -4309,19 +4309,19 @@
      "titulo": "Metal Slug",
      "ano": 1996,
      "chave": null,
-     "capa": ""
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/366250/library_600x900.jpg"
     },
     {
      "titulo": "Metal Slug 2",
      "ano": 1998,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/4/4f/Metal_Slug_2_arcade_flyer.jpg"
     },
     {
      "titulo": "Metal Slug X",
      "ano": 1999,
      "chave": null,
-     "capa": ""
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/312610/library_600x900.jpg"
     },
     {
      "titulo": "Metal Slug 3",
@@ -4333,19 +4333,19 @@
      "titulo": "Metal Slug 4",
      "ano": 2002,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/e/ea/Metal_Slug_4_arcade_flyer.jpg"
     },
     {
      "titulo": "Metal Slug 5",
      "ano": 2003,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/1/15/Metal_Slug_5_arcade_flyer.jpg"
     },
     {
      "titulo": "Metal Slug 6",
      "ano": 2006,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/e/ec/MetalSlug6.jpg"
     },
     {
      "titulo": "Metal Slug Anthology",
@@ -4357,7 +4357,7 @@
      "titulo": "Metal Slug 7",
      "ano": 2008,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/9/9a/Metal_Slug_7_Coverart.png"
     }
    ]
   },
@@ -4368,37 +4368,37 @@
      "titulo": "WWE SmackDown vs. Raw",
      "ano": 2004,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/c/c2/Smackdown_vs_Raw_Boxart.jpg"
     },
     {
      "titulo": "WWE SmackDown vs. Raw 2006",
      "ano": 2005,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/8e/SmackDown%21vsRAW2006.jpg"
     },
     {
      "titulo": "WWE SmackDown vs. Raw 2007",
      "ano": 2006,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/6/62/WWE_SmackDown_vs._Raw_2007.jpg"
     },
     {
      "titulo": "WWE SmackDown vs. Raw 2008",
      "ano": 2007,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/b4/SmackDown%21vsRAW2008.jpg"
     },
     {
      "titulo": "WWE SmackDown vs. Raw 2009",
      "ano": 2008,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/be/SmackDownvsRaw09.jpg"
     },
     {
      "titulo": "WWE SmackDown vs. Raw 2010",
      "ano": 2009,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/a9/SmackDown_vs._Raw_2010.jpg"
     },
     {
      "titulo": "WWE SmackDown vs. Raw 2011",
@@ -4410,19 +4410,19 @@
      "titulo": "WWE 12",
      "ano": 2011,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/0/00/WWE_%2712_box_art.jpg"
     },
     {
      "titulo": "WWE 13",
      "ano": 2012,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/6/62/WWE_%2713_box_art.png"
     },
     {
      "titulo": "WWE 2K14",
      "ano": 2013,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/e/ec/WWE_2K14_cover.jpg"
     },
     {
      "titulo": "WWE 2K22",
@@ -4440,13 +4440,13 @@
      "titulo": "WWE 2K24",
      "ano": 2024,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/c/c5/WWE_2K24_Standard_Cover.png"
     },
     {
      "titulo": "WWE 2K25",
      "ano": 2025,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/5/53/WWE_2k25_cover.jpg"
     }
    ]
   },
@@ -4457,7 +4457,7 @@
      "titulo": "Mercenaries: Playground of Destruction",
      "ano": 2005,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/4/4f/Mercenaries_-_Playground_of_Destruction_Coverart.png"
     },
     {
      "titulo": "Mercenaries 2: World in Flames",
@@ -4474,7 +4474,7 @@
      "titulo": "The Suffering",
      "ano": 2004,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/c/c6/The_Suffering_coverart.jpg"
     },
     {
      "titulo": "The Suffering: Ties That Bind",
@@ -4491,7 +4491,7 @@
      "titulo": "Def Jam Vendetta",
      "ano": 2003,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/f/f7/Def_Jam_Vendetta_-_Front_Cover_-_NTSC_-_Gamecube.jpg"
     },
     {
      "titulo": "Def Jam: Fight for NY",
@@ -4503,7 +4503,7 @@
      "titulo": "Def Jam: Icon",
      "ano": 2007,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/f/f5/Def_Jam_Icon_Game_Cover.jpeg"
     }
    ]
   },
@@ -4514,7 +4514,7 @@
      "titulo": "Ace Combat 04: Shattered Skies",
      "ano": 2001,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/5/51/Ac04box.jpg"
     },
     {
      "titulo": "Ace Combat 5: The Unsung War",
@@ -4526,19 +4526,19 @@
      "titulo": "Ace Combat Zero: The Belkan War",
      "ano": 2006,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/d/df/USAbox-acz.jpg"
     },
     {
      "titulo": "Ace Combat 6: Fires of Liberation",
      "ano": 2007,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/1/16/Ace_Combat_6_Fires_of_Liberation_Game_Cover.jpg"
     },
     {
      "titulo": "Ace Combat: Assault Horizon",
      "ano": 2011,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/3/3d/Ace_Combat_Assault_Horizon.png"
     },
     {
      "titulo": "Ace Combat 7: Skies Unknown",
@@ -4555,13 +4555,13 @@
      "titulo": "The Sims",
      "ano": 2000,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/22/The_Sims_Coverart.png"
     },
     {
      "titulo": "The Sims 2",
      "ano": 2004,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/bd/The_sims_2.jpg"
     },
     {
      "titulo": "The Sims 2: Castaway",
@@ -4596,7 +4596,7 @@
      "titulo": "The Matrix: Path of Neo",
      "ano": 2005,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/bf/Pathofneobox.jpg"
     }
    ]
   },
@@ -4607,7 +4607,7 @@
      "titulo": "Pirates of the Caribbean",
      "ano": 2003,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/9/93/Pirates_of_the_Caribbean_2003_game_cover.jpg"
     },
     {
      "titulo": "Pirates of the Caribbean: At World's End",
@@ -4636,7 +4636,7 @@
      "titulo": "Mighty Morphin Power Rangers: Rita's Rewind",
      "ano": 2024,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/2c/Rita%27s_Rewind_Game_Cover.jpg"
     }
    ]
   },
@@ -4647,49 +4647,49 @@
      "titulo": "Harry Potter and the Philosopher's Stone",
      "ano": 2001,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/5/55/HarryPotterPhilosophersStoneGameEuroArtwork.jpg"
     },
     {
      "titulo": "Harry Potter and the Chamber of Secrets",
      "ano": 2002,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/9/9c/Harry_Potter_and_the_Chamber_of_Secrets_Coverart.png"
     },
     {
      "titulo": "Harry Potter and the Prisoner of Azkaban",
      "ano": 2004,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/6/6e/HP_prisoner_of_azkaban.png"
     },
     {
      "titulo": "Harry Potter and the Goblet of Fire",
      "ano": 2005,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/d/d3/HP_goblet_of_fire.png"
     },
     {
      "titulo": "Harry Potter and the Order of the Phoenix",
      "ano": 2007,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/c/cd/Harry_Potter_and_the_Order_of_the_Phoenix_Coverart.jpg"
     },
     {
      "titulo": "Harry Potter and the Half-Blood Prince",
      "ano": 2009,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/6/68/Harry_Potter_and_the_Half-Blood_Prince_%28video_game%29.jpg"
     },
     {
      "titulo": "Harry Potter and the Deathly Hallows – Part 1",
      "ano": 2010,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/9/97/Harry_potter_and_the_deathly_hallows_part_1_game_final_cover.jpg"
     },
     {
      "titulo": "Harry Potter and the Deathly Hallows – Part 2",
      "ano": 2011,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/7/74/DeathlyHallowsGame2cover.jpg"
     },
     {
      "titulo": "Hogwarts Legacy",
@@ -4724,13 +4724,13 @@
      "titulo": "Aliens: Fireteam Elite",
      "ano": 2021,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/5/55/Aliens_Fireteam_cover_art.jpg"
     },
     {
      "titulo": "Alien: Rogue Incursion",
      "ano": 2024,
      "chave": null,
-     "capa": ""
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1850050/library_600x900.jpg"
     }
    ]
   },
@@ -4753,7 +4753,7 @@
      "titulo": "South Park: Snow Day!",
      "ano": 2024,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/5/55/South_Park%2C_Snow_Day%21_cover.jpg"
     }
    ]
   },
@@ -4770,19 +4770,19 @@
      "titulo": "Bayonetta 2",
      "ano": 2014,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/b1/Bayonetta_2_box_artwork.png"
     },
     {
      "titulo": "Bayonetta 3",
      "ano": 2022,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/f/fe/Bayonetta_3_cover.webp"
     },
     {
      "titulo": "Bayonetta Origins: Cereza and the Lost Demon",
      "ano": 2023,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/b5/Bayonetta_Origins_Cereza_and_the_Lost_Demon_cover_art.jpg"
     }
    ]
   },
@@ -4793,7 +4793,7 @@
      "titulo": "American McGee's Alice",
      "ano": 2000,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/a9/American_McGee_Alice_cover.png"
     },
     {
      "titulo": "Alice: Madness Returns",
@@ -4810,7 +4810,7 @@
      "titulo": "ICO",
      "ano": 2001,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/4/40/Ico_cover_-_EU%2BJP.jpg"
     },
     {
      "titulo": "Shadow of the Colossus",
@@ -4822,7 +4822,7 @@
      "titulo": "The Last Guardian",
      "ano": 2016,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/25/The_Last_Guardian_cover_art.jpg"
     }
    ]
   },
@@ -4839,7 +4839,7 @@
      "titulo": "Ghostbusters: Spirits Unleashed",
      "ano": 2022,
      "chave": null,
-     "capa": ""
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/2383990/library_600x900.jpg"
     }
    ]
   },
@@ -4850,7 +4850,7 @@
      "titulo": "Area 51",
      "ano": 1995,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/d/dc/Area_51_arcade_flyer.jpg"
     },
     {
      "titulo": "Area 51",
@@ -4862,7 +4862,7 @@
      "titulo": "BlackSite: Area 51",
      "ano": 2007,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/0/03/BlackSite_Area_51_cover.jpg"
     }
    ]
   },
@@ -4873,7 +4873,7 @@
      "titulo": "Mad Max",
      "ano": 1990,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/0/03/Mad_Max_Coverart.png"
     },
     {
      "titulo": "Mad Max",
@@ -4890,13 +4890,13 @@
      "titulo": "Hulk",
      "ano": 2003,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/80/Hulk_Coverart.png"
     },
     {
      "titulo": "The Incredible Hulk: Ultimate Destruction",
      "ano": 2004,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/b5/The_Incredible_Hulk_-_Ultimate_Destruction_%28game_box_art%29.jpg"
     },
     {
      "titulo": "The Incredible Hulk",
@@ -4913,7 +4913,7 @@
      "titulo": "The Punisher",
      "ano": 1993,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/a9/Punisher_game_flyer.png"
     },
     {
      "titulo": "The Punisher",
@@ -4936,7 +4936,7 @@
      "titulo": "DC's Justice League: Cosmic Chaos",
      "ano": 2023,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/bb/Justice_League_Cosmic_Chaos_cover.jpg"
     }
    ]
   },
@@ -4953,7 +4953,7 @@
      "titulo": "Zatch Bell! Mamodo Fury",
      "ano": 2005,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/b8/Zatch_Bell_Mamodo_Fury.png"
     }
    ]
   },
@@ -4970,25 +4970,25 @@
      "titulo": "MX vs. ATV Unleashed",
      "ano": 2005,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/4/49/MX_vs._ATV_Unleashed.jpg"
     },
     {
      "titulo": "MX vs. ATV Reflex",
      "ano": 2009,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/6/6f/MX_vs._ATV_Reflex_Cover.jpg"
     },
     {
      "titulo": "MX vs. ATV Alive",
      "ano": 2011,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/9/94/MX_vs_ATV_Alive_cover.jpg"
     },
     {
      "titulo": "MX vs. ATV Legends",
      "ano": 2022,
      "chave": null,
-     "capa": ""
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1205970/library_600x900.jpg"
     }
    ]
   },
@@ -4999,7 +4999,7 @@
      "titulo": "Urban Chaos",
      "ano": 1999,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/5/5b/Urban_Chaos_Coverart.png"
     },
     {
      "titulo": "Urban Chaos: Riot Response",
@@ -5022,7 +5022,7 @@
      "titulo": "Madagascar: Escape 2 Africa",
      "ano": 2008,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/d/d4/Madagascar_Escape_2_Africa_%28video_game%29_cover.jpg"
     },
     {
      "titulo": "Madagascar 3: The Video Game",
@@ -5063,7 +5063,7 @@
      "titulo": "Mafia: The Old Country",
      "ano": 2025,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/af/Mafia_The_Old_Country_cover_art.jpg"
     }
    ]
   },
@@ -5074,7 +5074,7 @@
      "titulo": "G.I. Joe",
      "ano": 1991,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/27/G.I._Joe_NES_Cover.jpg"
     },
     {
      "titulo": "G.I. Joe: The Rise of Cobra",
@@ -5086,7 +5086,7 @@
      "titulo": "G.I. Joe: Operation Blackout",
      "ano": 2020,
      "chave": null,
-     "capa": ""
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/89/GI_Joe_Operation_Blackout_game_cover.png"
     }
    ]
   }

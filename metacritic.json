@@ -1,0 +1,946 @@
+{
+ "porChave": {
+  "steam:3280350": {
+   "nota": 89,
+   "url": "https://www.metacritic.com/game/death-stranding-2-on-the-beach/",
+   "plataforma": "PS5"
+  },
+  "steam:2050650": {
+   "nota": 91,
+   "url": "https://www.metacritic.com/game/pc/resident-evil-4/",
+   "plataforma": "PC"
+  },
+  "manual:downhill-domination": {
+   "nota": 79,
+   "url": "https://www.metacritic.com/game/downhill-domination/",
+   "plataforma": "PS2"
+  },
+  "steam:2746680": {
+   "nota": 75,
+   "url": "https://www.metacritic.com/game/darkwatch-2005/",
+   "plataforma": "Xbox"
+  },
+  "manual:metal-slug-anthology": {
+   "nota": 73,
+   "url": "https://www.metacritic.com/game/metal-slug-anthology/",
+   "plataforma": "Wii"
+  },
+  "manual:the-punisher": {
+   "nota": 69,
+   "url": "https://www.metacritic.com/game/the-punisher/",
+   "plataforma": "Xbox"
+  },
+  "manual:wwe-smackdown-vs-raw-2011": {
+   "nota": 75,
+   "url": "https://www.metacritic.com/game/wwe-smackdown-vs-raw-2011/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:burnout-revenge": {
+   "nota": 89,
+   "url": "https://www.metacritic.com/game/burnout-revenge/",
+   "plataforma": "Xbox"
+  },
+  "manual:need-for-speed-most-wanted": {
+   "nota": 83,
+   "url": "https://www.metacritic.com/game/need-for-speed-most-wanted-2005/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:the-lord-of-the-rings-the-return-of-the-king": {
+   "nota": 85,
+   "url": "https://www.metacritic.com/game/the-lord-of-the-rings-the-return-of-the-king/",
+   "plataforma": "PS2"
+  },
+  "manual:black": {
+   "nota": 77,
+   "url": "https://www.metacritic.com/game/black/",
+   "plataforma": "Xbox"
+  },
+  "manual:ultimate-spider-man": {
+   "nota": 77,
+   "url": "https://www.metacritic.com/game/ultimate-spider-man/",
+   "plataforma": "Xbox"
+  },
+  "manual:lego-star-wars-the-video-game": {
+   "nota": 78,
+   "url": "https://www.metacritic.com/game/lego-star-wars/",
+   "plataforma": "PS2"
+  },
+  "steam:13600": {
+   "nota": 89,
+   "url": "https://www.metacritic.com/game/pc/prince-of-persia-the-sands-of-time/",
+   "plataforma": "PC"
+  },
+  "steam:202970": {
+   "nota": 74,
+   "url": "https://www.metacritic.com/game/pc/call-of-duty-black-ops-ii/",
+   "plataforma": "PC"
+  },
+  "manual:uncharted-3-drake-s-deception": {
+   "nota": 92,
+   "url": "https://www.metacritic.com/game/uncharted-3-drakes-deception/",
+   "plataforma": "PS3"
+  },
+  "manual:uncharted-2-among-thieves": {
+   "nota": 96,
+   "url": "https://www.metacritic.com/game/uncharted-2-among-thieves/",
+   "plataforma": "PS3"
+  },
+  "manual:god-of-war-ii": {
+   "nota": 93,
+   "url": "https://www.metacritic.com/game/god-of-war-ii/",
+   "plataforma": "PS2"
+  },
+  "manual:devil-may-cry-3-dante-s-awakening": {
+   "nota": 84,
+   "url": "https://www.metacritic.com/game/devil-may-cry-3-dantes-awakening/",
+   "plataforma": "PS2"
+  },
+  "steam:12200": {
+   "nota": 72,
+   "url": "https://www.metacritic.com/game/pc/bully-scholarship-edition/",
+   "plataforma": "PC"
+  },
+  "steam:2531310": {
+   "nota": 93,
+   "url": "https://www.metacritic.com/game/the-last-of-us-part-ii/",
+   "plataforma": "PS4"
+  },
+  "steam:1888930": {
+   "nota": 95,
+   "url": "https://www.metacritic.com/game/the-last-of-us/",
+   "plataforma": "PS3"
+  },
+  "manual:star-wars-the-force-unleashed": {
+   "nota": 73,
+   "url": "https://www.metacritic.com/game/star-wars-the-force-unleashed/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:shadow-of-the-colossus": {
+   "nota": 91,
+   "url": "https://www.metacritic.com/game/shadow-of-the-colossus/",
+   "plataforma": "PS2"
+  },
+  "manual:dragon-ball-z-budokai-tenkaichi-3": {
+   "nota": 72,
+   "url": "https://www.metacritic.com/game/dragon-ball-z-budokai-tenkaichi-3/",
+   "plataforma": "Wii"
+  },
+  "manual:metal-gear-solid-3-snake-eater": {
+   "nota": 91,
+   "url": "https://www.metacritic.com/game/metal-gear-solid-3-snake-eater/",
+   "plataforma": "PS2"
+  },
+  "steam:242050": {
+   "nota": 88,
+   "url": "https://www.metacritic.com/game/assassins-creed-iv-black-flag/",
+   "plataforma": "PS3"
+  },
+  "steam:220240": {
+   "nota": 88,
+   "url": "https://www.metacritic.com/game/pc/far-cry-3/",
+   "plataforma": "PC"
+  },
+  "manual:gun": {
+   "nota": 79,
+   "url": "https://www.metacritic.com/game/gun/",
+   "plataforma": "Xbox"
+  },
+  "manual:guitar-hero-iii-legends-of-rock": {
+   "nota": 85,
+   "url": "https://www.metacritic.com/game/guitar-hero-iii-legends-of-rock/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:guitar-hero-encore-rocks-the-80s": {
+   "nota": 69,
+   "url": "https://www.metacritic.com/game/guitar-hero-encore-rocks-the-80s/",
+   "plataforma": "PS2"
+  },
+  "manual:guitar-hero-ii": {
+   "nota": 92,
+   "url": "https://www.metacritic.com/game/guitar-hero-ii/",
+   "plataforma": "PS2"
+  },
+  "manual:guitar-hero": {
+   "nota": 91,
+   "url": "https://www.metacritic.com/game/guitar-hero/",
+   "plataforma": "PS2"
+  },
+  "manual:medal-of-honor-european-assault": {
+   "nota": 72,
+   "url": "https://www.metacritic.com/game/medal-of-honor-european-assault/",
+   "plataforma": "Xbox"
+  },
+  "steam:1593500": {
+   "nota": 93,
+   "url": "https://www.metacritic.com/game/pc/god-of-war/",
+   "plataforma": "PC"
+  },
+  "steam:1426210": {
+   "nota": 89,
+   "url": "https://www.metacritic.com/game/pc/it-takes-two/",
+   "plataforma": "PC"
+  },
+  "steam:3764200": {
+   "nota": 92,
+   "url": "https://www.metacritic.com/game/pc/resident-evil-requiem/",
+   "plataforma": "PC"
+  },
+  "steam:1238860": {
+   "nota": 81,
+   "url": "https://www.metacritic.com/game/battlefield-4/",
+   "plataforma": "PC"
+  },
+  "manual:peter-jackson-s-king-kong-the-official-game-of-the-movie": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/peter-jacksons-king-kong-the-official-game-of-th/",
+   "plataforma": "Xbox 360"
+  },
+  "steam:200260": {
+   "nota": 91,
+   "url": "https://www.metacritic.com/game/pc/batman-arkham-city/",
+   "plataforma": "PC"
+  },
+  "manual:mortal-kombat-shaolin-monks": {
+   "nota": 77,
+   "url": "https://www.metacritic.com/game/mortal-kombat-shaolin-monks/",
+   "plataforma": "PS2"
+  },
+  "manual:god-of-war-2005": {
+   "nota": 94,
+   "url": "https://www.metacritic.com/game/god-of-war-2005/",
+   "plataforma": "PS2"
+  },
+  "manual:urban-chaos-riot-response": {
+   "nota": 73,
+   "url": "https://www.metacritic.com/game/urban-chaos-riot-response/",
+   "plataforma": "PS2"
+  },
+  "manual:red-dead-revolver": {
+   "nota": 74,
+   "url": "https://www.metacritic.com/game/red-dead-revolver/",
+   "plataforma": "Xbox"
+  },
+  "manual:guitar-hero-aerosmith": {
+   "nota": 70,
+   "url": "https://www.metacritic.com/game/guitar-hero-aerosmith/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:guitar-hero-5": {
+   "nota": 85,
+   "url": "https://www.metacritic.com/game/guitar-hero-5/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:medal-of-honor-vanguard": {
+   "nota": 63,
+   "url": "https://www.metacritic.com/game/medal-of-honor-vanguard/",
+   "plataforma": "PS2"
+  },
+  "steam:1196590": {
+   "nota": 83,
+   "url": "https://www.metacritic.com/game/pc/resident-evil-village/",
+   "plataforma": "PC"
+  },
+  "steam:3768760": {
+   "nota": 84,
+   "url": "https://www.metacritic.com/game/pc/007-first-light/",
+   "plataforma": "PC"
+  },
+  "steam:21690": {
+   "nota": 86,
+   "url": "https://www.metacritic.com/game/pc/resident-evil-5/",
+   "plataforma": "PC"
+  },
+  "manual:ghost-rider": {
+   "nota": 54,
+   "url": "https://www.metacritic.com/game/ghost-rider/",
+   "plataforma": "PS2"
+  },
+  "manual:burnout-3-takedown": {
+   "nota": 94,
+   "url": "https://www.metacritic.com/game/burnout-3-takedown/",
+   "plataforma": "Xbox"
+  },
+  "steam:1030830": {
+   "nota": 74,
+   "url": "https://www.metacritic.com/game/mafia-ii/",
+   "plataforma": "Xbox 360"
+  },
+  "steam:35140": {
+   "nota": 91,
+   "url": "https://www.metacritic.com/game/pc/batman-arkham-asylum/",
+   "plataforma": "PC"
+  },
+  "manual:uncharted-drake-s-fortune": {
+   "nota": 88,
+   "url": "https://www.metacritic.com/game/uncharted-drakes-fortune/",
+   "plataforma": "PS3"
+  },
+  "manual:x-men-origins-wolverine": {
+   "nota": 75,
+   "url": "https://www.metacritic.com/game/x-men-origins-wolverine/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:guitar-hero-metallica": {
+   "nota": 84,
+   "url": "https://www.metacritic.com/game/guitar-hero-metallica/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:guitar-hero-warriors-of-rock": {
+   "nota": 72,
+   "url": "https://www.metacritic.com/game/guitar-hero-warriors-of-rock/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:mortal-kombat-armageddon": {
+   "nota": 75,
+   "url": "https://www.metacritic.com/game/mortal-kombat-armageddon/",
+   "plataforma": "PS2"
+  },
+  "manual:devil-may-cry-2": {
+   "nota": 68,
+   "url": "https://www.metacritic.com/game/devil-may-cry-2/",
+   "plataforma": "PS2"
+  },
+  "steam:4423180": {
+   "nota": 72,
+   "url": "https://www.metacritic.com/game/area-51-2005/",
+   "plataforma": "Xbox"
+  },
+  "manual:guitar-hero-smash-hits": {
+   "nota": 71,
+   "url": "https://www.metacritic.com/game/guitar-hero-smash-hits/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:mercenaries-2-world-in-flames": {
+   "nota": 72,
+   "url": "https://www.metacritic.com/game/mercenaries-2-world-in-flames/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:x-men-origins-wolverine-uncaged-edition": {
+   "nota": 75,
+   "url": "https://www.metacritic.com/game/x-men-origins-wolverine/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:james-bond-007-quantum-of-solace": {
+   "nota": 65,
+   "url": "https://www.metacritic.com/game/quantum-of-solace/",
+   "plataforma": "Xbox 360"
+  },
+  "steam:1449280": {
+   "nota": 78,
+   "url": "https://www.metacritic.com/game/ghostbusters-the-video-game/",
+   "plataforma": "PS3"
+  },
+  "manual:need-for-speed-carbon": {
+   "nota": 77,
+   "url": "https://www.metacritic.com/game/need-for-speed-carbon/",
+   "plataforma": "Xbox 360"
+  },
+  "steam:1715130": {
+   "nota": 91,
+   "url": "https://www.metacritic.com/game/crysis/",
+   "plataforma": "PC"
+  },
+  "manual:marvel-vs-capcom-3-fate-of-two-worlds": {
+   "nota": 85,
+   "url": "https://www.metacritic.com/game/marvel-vs-capcom-3-fate-of-two-worlds/",
+   "plataforma": "Xbox 360"
+  },
+  "steam:357190": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/ultimate-marvel-vs-capcom-3/",
+   "plataforma": "PS Vita"
+  },
+  "steam:10150": {
+   "nota": 79,
+   "url": "https://www.metacritic.com/game/pc/prototype/",
+   "plataforma": "PC"
+  },
+  "steam:19680": {
+   "nota": 75,
+   "url": "https://www.metacritic.com/game/pc/alice-madness-returns/",
+   "plataforma": "PC"
+  },
+  "manual:infamous": {
+   "nota": 85,
+   "url": "https://www.metacritic.com/game/infamous/",
+   "plataforma": "PS3"
+  },
+  "steam:268050": {
+   "nota": 68,
+   "url": "https://www.metacritic.com/game/pc/the-evil-within/",
+   "plataforma": "PC"
+  },
+  "manual:mortal-kombat": {
+   "nota": 86,
+   "url": "https://www.metacritic.com/game/mortal-kombat-2011/",
+   "plataforma": "Xbox 360"
+  },
+  "steam:242700": {
+   "nota": 79,
+   "url": "https://www.metacritic.com/game/pc/injustice-gods-among-us---ultimate-edition/",
+   "plataforma": "PC"
+  },
+  "steam:1238820": {
+   "nota": 89,
+   "url": "https://www.metacritic.com/game/pc/battlefield-3/",
+   "plataforma": "PC"
+  },
+  "steam:311340": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/pc/metal-gear-solid-v-ground-zeroes/",
+   "plataforma": "PC"
+  },
+  "steam:21000": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/pc/lego-batman-the-videogame/",
+   "plataforma": "PC"
+  },
+  "steam:209000": {
+   "nota": 74,
+   "url": "https://www.metacritic.com/game/pc/batman-arkham-origins/",
+   "plataforma": "PC"
+  },
+  "manual:god-of-war-iii": {
+   "nota": 92,
+   "url": "https://www.metacritic.com/game/god-of-war-iii/",
+   "plataforma": "PS3"
+  },
+  "steam:241930": {
+   "nota": 84,
+   "url": "https://www.metacritic.com/game/pc/middle-earth-shadow-of-mordor/",
+   "plataforma": "PC"
+  },
+  "steam:32440": {
+   "nota": 77,
+   "url": "https://www.metacritic.com/game/pc/lego-star-wars/",
+   "plataforma": "PC"
+  },
+  "steam:42680": {
+   "nota": 88,
+   "url": "https://www.metacritic.com/game/call-of-duty-modern-warfare-3/",
+   "plataforma": "Xbox 360"
+  },
+  "steam:298110": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/pc/far-cry-4/",
+   "plataforma": "PC"
+  },
+  "steam:243470": {
+   "nota": 77,
+   "url": "https://www.metacritic.com/game/pc/watch-dogs/",
+   "plataforma": "PC"
+  },
+  "steam:7940": {
+   "nota": 92,
+   "url": "https://www.metacritic.com/game/pc/call-of-duty-4-modern-warfare/",
+   "plataforma": "PC"
+  },
+  "steam:287700": {
+   "nota": 91,
+   "url": "https://www.metacritic.com/game/pc/metal-gear-solid-v-the-phantom-pain/",
+   "plataforma": "PC"
+  },
+  "steam:911400": {
+   "nota": 84,
+   "url": "https://www.metacritic.com/game/assassins-creed-iii/",
+   "plataforma": "Xbox 360"
+  },
+  "steam:10180": {
+   "nota": 86,
+   "url": "https://www.metacritic.com/game/pc/call-of-duty-modern-warfare-2/",
+   "plataforma": "PC"
+  },
+  "steam:1265920": {
+   "nota": 85,
+   "url": "https://www.metacritic.com/game/life-is-strange/",
+   "plataforma": "PS4"
+  },
+  "steam:203160": {
+   "nota": 86,
+   "url": "https://www.metacritic.com/game/pc/tomb-raider/",
+   "plataforma": "PC"
+  },
+  "steam:1547000": {
+   "nota": 95,
+   "url": "https://www.metacritic.com/game/grand-theft-auto-san-andreas/",
+   "plataforma": "PS2"
+  },
+  "steam:3240220": {
+   "nota": 97,
+   "url": "https://www.metacritic.com/game/grand-theft-auto-v/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:fifa-soccer-13": {
+   "nota": 90,
+   "url": "https://www.metacritic.com/game/fifa-soccer-13/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:zathura": {
+   "nota": 43,
+   "url": "https://www.metacritic.com/game/zathura/",
+   "plataforma": "PS2"
+  },
+  "steam:1172380": {
+   "nota": 81,
+   "url": "https://www.metacritic.com/game/pc/star-wars-jedi-fallen-order/",
+   "plataforma": "PC"
+  },
+  "manual:jumper-griffin-s-story": {
+   "nota": 29,
+   "url": "https://www.metacritic.com/game/jumper-griffins-story/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:fifa-14": {
+   "nota": 84,
+   "url": "https://www.metacritic.com/game/fifa-14/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:x-men-the-official-game": {
+   "nota": 52,
+   "url": "https://www.metacritic.com/game/x-men-the-official-game/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:sega-genesis-collection": {
+   "nota": 82,
+   "url": "https://www.metacritic.com/game/sega-genesis-collection/",
+   "plataforma": "PS2"
+  },
+  "manual:one-piece-pirates-carnival": {
+   "nota": 47,
+   "url": "https://www.metacritic.com/game/one-piece-pirates-carnival/",
+   "plataforma": "PS2"
+  },
+  "manual:g-i-joe-the-rise-of-cobra": {
+   "nota": 42,
+   "url": "https://www.metacritic.com/game/g-i-joe-the-rise-of-cobra/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:mx-unleashed": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/mx-unleashed/",
+   "plataforma": "PS2"
+  },
+  "manual:tna-impact": {
+   "nota": 62,
+   "url": "https://www.metacritic.com/game/tna-impact/",
+   "plataforma": "Xbox 360"
+  },
+  "steam:7010": {
+   "nota": 76,
+   "url": "https://www.metacritic.com/game/pc/project-snowblind/",
+   "plataforma": "PC"
+  },
+  "manual:the-suffering-ties-that-bind": {
+   "nota": 75,
+   "url": "https://www.metacritic.com/game/the-suffering-ties-that-bind/",
+   "plataforma": "PS2"
+  },
+  "manual:spider-man-web-of-shadows-amazing-allies-edition": {
+   "nota": 68,
+   "url": "https://www.metacritic.com/game/spider-man-web-of-shadows/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:zatch-bell-mamodo-battles": {
+   "nota": 56,
+   "url": "https://www.metacritic.com/game/zatch-bell-mamodo-battles/",
+   "plataforma": "PS2"
+  },
+  "manual:x2-wolverine-s-revenge": {
+   "nota": 58,
+   "url": "https://www.metacritic.com/game/x2-wolverines-revenge/",
+   "plataforma": "Xbox"
+  },
+  "manual:one-piece-grand-adventure": {
+   "nota": 66,
+   "url": "https://www.metacritic.com/game/one-piece-grand-adventure/",
+   "plataforma": "PS2"
+  },
+  "manual:van-helsing": {
+   "nota": 64,
+   "url": "https://www.metacritic.com/game/van-helsing/",
+   "plataforma": "PS2"
+  },
+  "manual:power-rangers-super-legends": {
+   "nota": 44,
+   "url": "https://www.metacritic.com/game/power-rangers-super-legends-15th-anniversary/",
+   "plataforma": "DS"
+  },
+  "manual:marvel-ultimate-alliance": {
+   "nota": 82,
+   "url": "https://www.metacritic.com/game/marvel-ultimate-alliance/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:jackass-the-game": {
+   "nota": 58,
+   "url": "https://www.metacritic.com/game/jackass-the-game/",
+   "plataforma": "PS2"
+  },
+  "manual:james-bond-007-from-russia-with-love": {
+   "nota": 71,
+   "url": "https://www.metacritic.com/game/from-russia-with-love/",
+   "plataforma": "Xbox"
+  },
+  "manual:star-wars-the-clone-wars": {
+   "nota": 73,
+   "url": "https://www.metacritic.com/game/star-wars-the-clone-wars/",
+   "plataforma": "GameCube"
+  },
+  "manual:justice-league-heroes": {
+   "nota": 68,
+   "url": "https://www.metacritic.com/game/justice-league-heroes/",
+   "plataforma": "PS2"
+  },
+  "manual:spider-man-3": {
+   "nota": 63,
+   "url": "https://www.metacritic.com/game/spider-man-3/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:burnout-dominator": {
+   "nota": 76,
+   "url": "https://www.metacritic.com/game/burnout-dominator/",
+   "plataforma": "PS2"
+  },
+  "manual:total-overdose-a-gunslinger-s-tale-in-mexico": {
+   "nota": 71,
+   "url": "https://www.metacritic.com/game/total-overdose-a-gunslingers-tale-in-mexico/",
+   "plataforma": "PS2"
+  },
+  "manual:ace-combat-5-the-unsung-war": {
+   "nota": 84,
+   "url": "https://www.metacritic.com/game/ace-combat-5-the-unsung-war/",
+   "plataforma": "PS2"
+  },
+  "manual:x-men-legends-ii-rise-of-apocalypse": {
+   "nota": 84,
+   "url": "https://www.metacritic.com/game/x-men-legends-ii-rise-of-apocalypse/",
+   "plataforma": "Xbox"
+  },
+  "manual:call-of-duty-finest-hour": {
+   "nota": 73,
+   "url": "https://www.metacritic.com/game/call-of-duty-finest-hour/",
+   "plataforma": "Xbox"
+  },
+  "manual:pirates-of-the-caribbean-at-world-s-end": {
+   "nota": 58,
+   "url": "https://www.metacritic.com/game/disney-pirates-of-the-caribbean-at-worlds-end/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:call-of-duty-2-big-red-one": {
+   "nota": 78,
+   "url": "https://www.metacritic.com/game/call-of-duty-2-big-red-one/",
+   "plataforma": "Xbox"
+  },
+  "manual:batman-begins": {
+   "nota": 65,
+   "url": "https://www.metacritic.com/game/batman-begins/",
+   "plataforma": "Xbox"
+  },
+  "manual:the-sims-2-castaway": {
+   "nota": 73,
+   "url": "https://www.metacritic.com/game/the-sims-2-castaway/",
+   "plataforma": "Wii"
+  },
+  "manual:naruto-ultimate-ninja-2": {
+   "nota": 73,
+   "url": "https://www.metacritic.com/game/naruto-ultimate-ninja-2/",
+   "plataforma": "PS2"
+  },
+  "manual:the-incredible-hulk": {
+   "nota": 55,
+   "url": "https://www.metacritic.com/game/the-incredible-hulk-2008/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:james-bond-007-nightfire": {
+   "nota": 78,
+   "url": "https://www.metacritic.com/game/james-bond-007-nightfire/",
+   "plataforma": "Xbox"
+  },
+  "manual:mortal-kombat-deadly-alliance": {
+   "nota": 79,
+   "url": "https://www.metacritic.com/game/mortal-kombat-deadly-alliance/",
+   "plataforma": "PS2"
+  },
+  "manual:enter-the-matrix": {
+   "nota": 65,
+   "url": "https://www.metacritic.com/game/enter-the-matrix/",
+   "plataforma": "Xbox"
+  },
+  "manual:mortal-kombat-deception": {
+   "nota": 81,
+   "url": "https://www.metacritic.com/game/mortal-kombat-deception/",
+   "plataforma": "Xbox"
+  },
+  "manual:def-jam-fight-for-ny": {
+   "nota": 83,
+   "url": "https://www.metacritic.com/game/def-jam-fight-for-ny/",
+   "plataforma": "PS2"
+  },
+  "manual:naruto-ultimate-ninja-3": {
+   "nota": 75,
+   "url": "https://www.metacritic.com/game/naruto-ultimate-ninja-3/",
+   "plataforma": "PS2"
+  },
+  "manual:star-wars-episode-iii-revenge-of-the-sith": {
+   "nota": 61,
+   "url": "https://www.metacritic.com/game/star-wars-episode-iii-revenge-of-the-sith/",
+   "plataforma": "Xbox"
+  },
+  "manual:marvel-ultimate-alliance-2": {
+   "nota": 73,
+   "url": "https://www.metacritic.com/game/marvel-ultimate-alliance-2/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:madagascar": {
+   "nota": 71,
+   "url": "https://www.metacritic.com/game/madagascar/",
+   "plataforma": "Xbox"
+  },
+  "manual:marvel-vs-capcom-2-new-age-of-heroes": {
+   "nota": 90,
+   "url": "https://www.metacritic.com/game/marvel-vs-capcom-2/",
+   "plataforma": "Dreamcast"
+  },
+  "steam:13530": {
+   "nota": 85,
+   "url": "https://www.metacritic.com/game/pc/prince-of-persia-the-two-thrones/",
+   "plataforma": "PC"
+  },
+  "steam:13500": {
+   "nota": 83,
+   "url": "https://www.metacritic.com/game/pc/prince-of-persia-warrior-within/",
+   "plataforma": "PC"
+  },
+  "manual:star-wars-battlefront-ii": {
+   "nota": 83,
+   "url": "https://www.metacritic.com/game/star-wars-battlefront-ii-2005/",
+   "plataforma": "Xbox"
+  },
+  "manual:devil-may-cry": {
+   "nota": 94,
+   "url": "https://www.metacritic.com/game/devil-may-cry/",
+   "plataforma": "PS2"
+  },
+  "steam:4384550": {
+   "nota": 82,
+   "url": "https://www.metacritic.com/game/call-of-duty-black-ops-6/",
+   "plataforma": "PS5"
+  },
+  "steam:1985810": {
+   "nota": 76,
+   "url": "https://www.metacritic.com/game/call-of-duty-black-ops-cold-war/",
+   "plataforma": "PS5"
+  },
+  "steam:311210": {
+   "nota": 73,
+   "url": "https://www.metacritic.com/game/pc/call-of-duty-black-ops-iii/",
+   "plataforma": "PC"
+  },
+  "steam:42700": {
+   "nota": 81,
+   "url": "https://www.metacritic.com/game/pc/call-of-duty-black-ops/",
+   "plataforma": "PC"
+  },
+  "steam:3669870": {
+   "nota": 83,
+   "url": "https://www.metacritic.com/game/control-resonant/",
+   "plataforma": "PS5"
+  },
+  "steam:870780": {
+   "nota": 85,
+   "url": "https://www.metacritic.com/game/pc/control/",
+   "plataforma": "PC"
+  },
+  "steam:2322010": {
+   "nota": 90,
+   "url": "https://www.metacritic.com/game/pc/god-of-war-ragnarok/",
+   "plataforma": "PC"
+  },
+  "steam:222480": {
+   "nota": 77,
+   "url": "https://www.metacritic.com/game/pc/resident-evil-revelations/",
+   "plataforma": "PC"
+  },
+  "steam:202170": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/pc/sleeping-dogs/",
+   "plataforma": "PC"
+  },
+  "steam:3321460": {
+   "nota": 77,
+   "url": "https://www.metacritic.com/game/crimson-desert/",
+   "plataforma": "PC"
+  },
+  "steam:287290": {
+   "nota": 75,
+   "url": "https://www.metacritic.com/game/resident-evil-revelations-2/",
+   "plataforma": "PS4"
+  },
+  "steam:329050": {
+   "nota": 84,
+   "url": "https://www.metacritic.com/game/devil-may-cry-4/",
+   "plataforma": "PS3"
+  },
+  "steam:304240": {
+   "nota": 82,
+   "url": "https://www.metacritic.com/game/pc/resident-evil-hd-remaster/",
+   "plataforma": "PC"
+  },
+  "steam:208650": {
+   "nota": 87,
+   "url": "https://www.metacritic.com/game/batman-arkham-knight/",
+   "plataforma": "PS4"
+  },
+  "steam:108710": {
+   "nota": 83,
+   "url": "https://www.metacritic.com/game/pc/alan-wake/",
+   "plataforma": "PC"
+  },
+  "steam:631510": {
+   "nota": 77,
+   "url": "https://www.metacritic.com/game/devil-may-cry-hd-collection/",
+   "plataforma": "Xbox 360"
+  },
+  "steam:1790600": {
+   "nota": 83,
+   "url": "https://www.metacritic.com/game/pc/dragon-ball-sparking!-zero/",
+   "plataforma": "PC"
+  },
+  "steam:201810": {
+   "nota": 81,
+   "url": "https://www.metacritic.com/game/pc/wolfenstein-the-new-order/",
+   "plataforma": "PC"
+  },
+  "steam:221040": {
+   "nota": 69,
+   "url": "https://www.metacritic.com/game/pc/resident-evil-6/",
+   "plataforma": "PC"
+  },
+  "steam:292030": {
+   "nota": 93,
+   "url": "https://www.metacritic.com/game/pc/the-witcher-3-wild-hunt/",
+   "plataforma": "PC"
+  },
+  "steam:234140": {
+   "nota": 73,
+   "url": "https://www.metacritic.com/game/pc/mad-max/",
+   "plataforma": "PC"
+  },
+  "steam:990080": {
+   "nota": 83,
+   "url": "https://www.metacritic.com/game/pc/hogwarts-legacy/",
+   "plataforma": "PC"
+  },
+  "manual:alan-wake-ii": {
+   "nota": 89,
+   "url": "https://www.metacritic.com/game/alan-wake-ii/",
+   "plataforma": "PS5"
+  },
+  "manual:deadpool": {
+   "nota": 62,
+   "url": "https://www.metacritic.com/game/deadpool/",
+   "plataforma": "Xbox 360"
+  },
+  "manual:the-last-of-us-left-behind": {
+   "nota": 88,
+   "url": "https://www.metacritic.com/game/the-last-of-us-left-behind/",
+   "plataforma": "PS3"
+  },
+  "steam:238010": {
+   "nota": 91,
+   "url": "https://www.metacritic.com/game/pc/deus-ex-human-revolution---directors-cut/",
+   "plataforma": "PC"
+  },
+  "steam:110800": {
+   "nota": 83,
+   "url": "https://www.metacritic.com/game/pc/la-noire-the-complete-edition/",
+   "plataforma": "PC"
+  },
+  "steam:220440": {
+   "nota": 85,
+   "url": "https://www.metacritic.com/game/pc/dmc-devil-may-cry/",
+   "plataforma": "PC"
+  },
+  "manual:metal-gear-solid-4-guns-of-the-patriots": {
+   "nota": 94,
+   "url": "https://www.metacritic.com/game/metal-gear-solid-4-guns-of-the-patriots/",
+   "plataforma": "PS3"
+  },
+  "steam:214490": {
+   "nota": 81,
+   "url": "https://www.metacritic.com/game/pc/alien-isolation/",
+   "plataforma": "PC"
+  },
+  "steam:960910": {
+   "nota": 75,
+   "url": "https://www.metacritic.com/game/pc/heavy-rain/",
+   "plataforma": "PC"
+  },
+  "steam:8850": {
+   "nota": 88,
+   "url": "https://www.metacritic.com/game/pc/bioshock-2/",
+   "plataforma": "PC"
+  },
+  "steam:460790": {
+   "nota": 90,
+   "url": "https://www.metacritic.com/game/pc/bayonetta/",
+   "plataforma": "PC"
+  },
+  "steam:201870": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/pc/assassins-creed-revelations/",
+   "plataforma": "PC"
+  },
+  "steam:213670": {
+   "nota": 85,
+   "url": "https://www.metacritic.com/game/south-park-the-stick-of-truth/",
+   "plataforma": "PC"
+  },
+  "steam:48190": {
+   "nota": 88,
+   "url": "https://www.metacritic.com/game/pc/assassins-creed-brotherhood/",
+   "plataforma": "PC"
+  },
+  "steam:235460": {
+   "nota": 83,
+   "url": "https://www.metacritic.com/game/pc/metal-gear-rising-revengeance/",
+   "plataforma": "PC"
+  },
+  "manual:assassin-s-creed": {
+   "nota": 81,
+   "url": "https://www.metacritic.com/game/assassins-creed-2007/",
+   "plataforma": "Xbox 360"
+  },
+  "steam:2668510": {
+   "nota": 95,
+   "url": "https://www.metacritic.com/game/red-dead-redemption/",
+   "plataforma": "Xbox 360"
+  },
+  "steam:8870": {
+   "nota": 94,
+   "url": "https://www.metacritic.com/game/pc/bioshock-infinite/",
+   "plataforma": "PC"
+  },
+  "steam:33230": {
+   "nota": 86,
+   "url": "https://www.metacritic.com/game/pc/assassins-creed-ii/",
+   "plataforma": "PC"
+  },
+  "steam:1903340": {
+   "nota": 91,
+   "url": "https://www.metacritic.com/game/pc/clair-obscur-expedition-33/",
+   "plataforma": "PC"
+  },
+  "steam:2416450": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/pc/mouse-pi-for-hire/",
+   "plataforma": "PC"
+  },
+  "steam:3357650": {
+   "nota": 85,
+   "url": "https://www.metacritic.com/game/pragmata/",
+   "plataforma": "PS5"
+  }
+ },
+ "fonte": "Metacritic via Steam appdetails (data.metacritic, plataforma PC) para os jogos Steam com nota; demais via Wikidata (P12054 Metacritic game ID / P444 review score do Metacritic) conferidos na pagina do jogo no metacritic.com (titulo, ano e plataforma do Metascore principal)",
+ "gerado": "2026-12-27"
+}

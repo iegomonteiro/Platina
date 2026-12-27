@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -243,6 +243,7 @@ button.platbadge{cursor:pointer}button.platbadge:active{transform:scale(.96)}
 .pcspec:last-child{border-bottom:0}
 .pcspec .k{width:112px;flex:none;font-size:12px;color:var(--dim);font-weight:600}
 .pcspec .v{flex:1;min-width:0;font-size:14px;font-weight:500}
+.metabadge{display:inline-flex;align-items:center;gap:7px;margin-top:9px;height:28px;padding:0 10px 0 4px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--soft);font-size:12px;font-weight:600;text-decoration:none}.metabadge .nota{min-width:24px;height:20px;padding:0 5px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800}.metabadge .nota.verde{background:#2e9e4f}.metabadge .nota.amarelo{background:#d9a514;color:#1c1602}.metabadge .nota.vermelho{background:#d64541}.metabadge:active{transform:scale(.97)}
 .platbadge.minha{border-color:rgba(245,184,61,.6);color:var(--amber);background:rgba(245,184,61,.1)}
 .franqstrip{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px 10px 10px;margin-top:16px}
 .franqstrip img{width:34px;height:46px;object-fit:cover;border-radius:7px;flex:none;background:var(--surface2)}
@@ -313,7 +314,7 @@ const S={
   rota:'inicio', user:null, carregando:true,
   entries:[], sessions:[], lists:[], listItems:[], favorites:[null,null,null,null],
   profile:{display_name:'',username:'',bio:'',avatar_url:'',banner_url:'',accent:'',plataformas:[],pc_config:{}},
-  extras:[], estimativas:{}, dismissed:[], frase:null, recs:[], recsCarregando:false,
+  extras:[], estimativas:{}, metacritic:{}, sinopses:{}, dismissed:[], frase:null, recs:[], recsCarregando:false,
   buscaBiblio:'', filtroStatus:'todos', biblioLimite:60, filtroGenero:'', ordena:'recentes', soFav:false,
   topicoAberto:'chorar', topicosCache:{}, editandoFav:false, retroAberta:false,
   palco:null, sheet:null, toastTimer:null
@@ -500,7 +501,7 @@ async function recomendacoes(){
 /* ---------- componentes ---------- */
 function capaLeve(url,largura){
   // Capa Steam é grande pra grade (600x900); serve versão leve via wsrv, original é a reserva no onerror. Wikimedia já vem pequena.
-  if(/steamstatic\.com/.test(url)&&!/^data:/.test(url)){
+  if(/(steamstatic\.com|upload\.wikimedia\.org)/.test(url)&&!/^data:/.test(url)){
     const limpa=url.replace(/^https?:\/\//,'').split('?')[0];
     return 'https://wsrv.nl/?url=ssl:'+limpa+'&w='+largura+'&h='+Math.round(largura*4/3)+'&fit=cover&output=webp';
   }
@@ -520,7 +521,7 @@ function capaHtml(g,extra,opts){
   const srcset=leve!==g.cover_url?' srcset="'+esc(capaLeve(g.cover_url,180))+' 180w, '+esc(leve)+' 240w, '+esc(capaLeve(g.cover_url,360))+' 360w" sizes="(min-width:640px) 160px, 33vw"':'';
   const prio=opts.prioridade?' fetchpriority="high" loading="eager"':' loading="lazy"';
   // Sem título atrás da capa: o fallback só aparece se a imagem falhar de verdade.
-  return '<span class="cover"><img src="'+esc(leve)+'"'+srcset+' alt="" data-titulo="'+esc(g.title)+'"'+prio+' decoding="async"'+
+  return '<span class="cover"><img width="240" height="320" src="'+esc(leve)+'"'+srcset+' alt="" data-titulo="'+esc(g.title)+'"'+prio+' decoding="async"'+
     ' onload="this.classList.add(\'ok\')"'+
     ' onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(g.cover_url)+'\' }'+
     (reserva?'else if(!this.dataset.r2){this.dataset.r2=1;this.src=\''+reserva+'\'}':'')+
@@ -542,7 +543,7 @@ function cartao(g,opts){
     (opts.selo&&e?'<span class="selo '+e.status+'">'+STATUS[e.status]+'</span>':'')+
     '</button>'+(opts.motivo?'<div class="motivo">'+esc(opts.motivo)+'</div>':'')+'</div>';
 }
-function grade4(jogos,opts){return '<div class="grid4">'+jogos.map(g=>cartao(g,opts)).join('')+'</div>';}
+function grade4(jogos,opts){opts=opts||{};return '<div class="grid4">'+jogos.map((g,i)=>cartao(g,Object.assign({},opts,{prioridade:opts.prioridade||i<4}))).join('')+'</div>';}
 function estrelas(nota,aoTocar){
   let h='<span class="stars" aria-label="Nota '+(nota!=null?fmtNota(nota)+' de 10':'sem nota')+'">';
   for(let i=1;i<=5;i++){
@@ -608,7 +609,7 @@ function viewInicio(){
       const heroi=jogando[0];
       h+='<h2 class="sec-title">Jogando agora</h2>';
       h+='<button class="hero press rise" onpointerdown="prefetchPalco(\''+esc(heroi.game_key)+'\')" onclick="abrirPalco(\''+esc(heroi.game_key)+'\')">'+
-        (heroi.backdrop_url&&heroi.backdrop_url!==heroi.cover_url?'<img src="'+esc(heroi.backdrop_url)+'" alt="" onerror="this.remove()">':'<div style="height:176px;background:linear-gradient(160deg,#26262f,#121218)"></div>')+
+        ((heroi.backdrop_url||heroi.cover_url)?'<img src="'+esc(capaLeve(heroi.backdrop_url&&heroi.backdrop_url!==heroi.cover_url?heroi.backdrop_url:heroi.cover_url,720))+'" alt="" fetchpriority="high" loading="eager" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\''+esc(heroi.cover_url||heroi.backdrop_url||'')+'\'}else this.remove()">':'<div style="height:176px;background:linear-gradient(160deg,#26262f,#121218)"></div>')+
         '<span class="grad"></span><span class="info"><span class="cont">▶ Continuar</span>'+
         '<div class="t">'+esc(heroi.title)+'</div>'+
         '<div class="s">'+esc([heroi.hours!=null?fmtHoras(heroi.hours)+' jogadas':'',heroi.played_where].filter(Boolean).join(' · ')||'Boa sessão')+'</div></span></button>';
@@ -1203,6 +1204,32 @@ function carregarCacheEstimativas(){
 function valorEstimativa(d){
   return d&&(d.found||(d.dlcs&&d.dlcs.length))?{main:d.main,extra:d.extra,comp:d.comp,dlcs:d.dlcs||[],modos:d.modos||[],fonte:'HowLongToBeat'}:null;
 }
+function guardarMetacritic(key,v){if(!key)return;S.metacritic[key]=v||null;
+  try{const c=JSON.parse(localStorage.getItem('beaten-metacritic-v1')||'{}');c[key]={t:Date.now(),v:v||null};localStorage.setItem('beaten-metacritic-v1',JSON.stringify(c));}catch(e){}}
+function carregarCacheMetacritic(){try{const c=JSON.parse(localStorage.getItem('beaten-metacritic-v1')||'{}');
+  for(const k in c)if(S.metacritic[k]===undefined&&Date.now()-c[k].t<30*864e5)S.metacritic[k]=c[k].v;}catch(e){}}
+function metacriticHtml(g){
+  let m=S.metacritic[g.game_key]||(g&&g.metacritic); if(typeof m==='number')m={nota:m};
+  if(!m||!m.nota)return '';
+  const nota=Number(m.nota); if(!nota)return '';
+  const faixa=nota>=75?'verde':nota>=50?'amarelo':'vermelho';
+  const dentro='<span class="nota '+faixa+'">'+nota+'</span>Metacritic'+(m.plataforma?' · '+esc(m.plataforma):'');
+  return '<div>'+(m.url?'<a class="metabadge press" href="'+esc(m.url)+'" target="_blank" rel="noopener" title="Ver no Metacritic">'+dentro+'</a>'
+    :'<span class="metabadge">'+dentro+'</span>')+'</div>';
+}
+function guardarSinopse(key,v){if(!key||!v)return;S.sinopses[key]=v;
+  try{const c=JSON.parse(localStorage.getItem('beaten-sinopses-v1')||'{}');c[key]={t:Date.now(),v};localStorage.setItem('beaten-sinopses-v1',JSON.stringify(c));}catch(e){}}
+function carregarCacheSinopses(){try{const c=JSON.parse(localStorage.getItem('beaten-sinopses-v1')||'{}');
+  for(const k in c)if(S.sinopses[k]===undefined&&Date.now()-c[k].t<30*864e5)S.sinopses[k]=c[k].v;}catch(e){}}
+let sinopseExpandida=false;
+function secaoSinopseHtml(g){
+  const texto=S.sinopses[g.game_key]||'';
+  if(!texto)return '';
+  const longo=texto.length>340;
+  const mostra=longo&&!sinopseExpandida?texto.slice(0,340).replace(/\s+\S*$/,'')+'…':texto;
+  return '<h2 class="sec-title">Sinopse</h2><p style="font-size:15px;line-height:1.55;color:var(--soft)">'+esc(mostra)+'</p>'+
+    (longo?'<button class="linkdiscreto press" style="margin-top:6px" onclick="sinopseExpandida=!sinopseExpandida;renderPalco()">'+(sinopseExpandida?'Mostrar menos':'Ler mais')+'</button>':'');
+}
 async function buscarEstimativa(g){
   if(!g)return null;
   if(S.estimativas[g.game_key]!==undefined)return S.estimativas[g.game_key];
@@ -1371,9 +1398,12 @@ async function abrirPalco(gameKey){
   }
   if(!g)return;
   S.palco=g;renderPalco();
+  carregarCacheMetacritic();carregarCacheSinopses();sinopseExpandida=false;
   const precisaEst=S.estimativas[gameKey]===undefined;
+  const precisaMeta=S.metacritic[gameKey]===undefined&&!g.metacritic;
+  const precisaSin=!S.sinopses[gameKey];
   const precisaDet=Boolean(g.steam_id&&!(g.genres&&g.genres.length));
-  if(!precisaEst&&!precisaDet)return;
+  if(!precisaEst&&!precisaDet&&!precisaMeta&&!precisaSin)return;
   /* uma chamada combinada: estimativa/DLC/modos da base na hora + detalhes se vierem */
   try{
     const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),4500);
@@ -1383,10 +1413,14 @@ async function abrirPalco(gameKey){
     if(r.ok){
       const d=await r.json();
       if(precisaEst)guardarEstimativa(gameKey,valorEstimativa(d.estimativa));
+      guardarMetacritic(gameKey,d.metacritic||(d.jogo&&d.jogo.metacritic)||null);
+      if(d.sinopse)guardarSinopse(gameKey,d.sinopse);
       if(d.jogo){catalogoPorChave[gameKey]=d.jogo;
-        if(S.palco&&S.palco.game_key===gameKey)S.palco=Object.assign({},d.jogo,entradaDe(gameKey)||{});}
+        if(S.palco&&S.palco.game_key===gameKey){const ent=entradaDe(gameKey)||{};S.palco=Object.assign({},d.jogo,ent);
+          if(d.jogo.backdrop_url&&(!ent.backdrop_url||ent.backdrop_url===ent.cover_url))S.palco.backdrop_url=d.jogo.backdrop_url;
+          if(d.jogo.description&&!ent.description)S.palco.description=d.jogo.description;}}
       if(S.palco&&S.palco.game_key===gameKey)renderPalco();
-      if(d.jogo||!precisaDet)return;
+      if((d.jogo||!precisaDet)&&S.metacritic[gameKey]!==undefined)return;
     }
   }catch(e){}
   /* reserva: paralelo, sem travar as secoes */
@@ -1398,6 +1432,7 @@ async function abrirPalco(gameKey){
 }
 let palcoAberto=false;
 function fecharPalco(){
+  palcoChaveAnterior=null;
   S.palco=null;const p=$('#palco');if(p)p.remove();
   if(palcoAberto){palcoAberto=false;destravarCorpo();}
 }
@@ -1453,12 +1488,14 @@ function progressoFranquia(f){
   });
   return {total,zerados,tenho};
 }
+function prefetchCapasFranquia(id){const f=FRANQ&&FRANQ.franquias?FRANQ.franquias[id]:null;if(!f)return;
+  f.jogos.slice(0,12).forEach(j=>{const c=j.capa;if(c){const i=new Image();i.src=capaLeve(c,240);}});}
 function faixaFranquiaHtml(g){
   const fr=franquiaDoJogo(g);
   if(!fr)return '';
   const p=progressoFranquia(fr.f);
   const capa=(fr.f.jogos.find(j=>j.capa)||{}).capa||'';
-  return '<button class="franqstrip press" onclick="abrirFranquia(\''+fr.id+'\')">'+
+  return '<button class="franqstrip press" onpointerdown="prefetchCapasFranquia(\''+fr.id+'\')" onclick="abrirFranquia(\''+fr.id+'\')">'+
     (capa?'<img src="'+esc(capaLeve(capa,120))+'" alt="" loading="lazy" onerror="this.remove()">':'')+
     '<span class="t"><span class="rot">Parte da franquia</span><div class="nome">'+esc(fr.f.nome)+'</div>'+
     '<div class="meta">'+p.zerados+' de '+p.total+' zerados por você</div></span><span class="muted">›</span></button>';
@@ -1473,12 +1510,12 @@ function abrirFranquia(id){
     '<div style="display:flex;align-items:center;gap:12px;margin-top:14px"><div class="progress" style="flex:1"><i style="width:'+(p.total?Math.round(p.zerados/p.total*100):0)+'%"></i></div>'+
     '<span class="small muted">'+p.zerados+' de '+p.total+' zerados</span></div>'+
     '<div class="grid3" style="margin-top:20px">';
-  h+=f.jogos.map(j=>{
+  h+=f.jogos.map((j,idxJ)=>{
     const e=j.chave?entradaDe(j.chave):S.entries.find(x=>slug(x.title)===slug(j.titulo));
     const chave=j.chave||(e?e.game_key:'manual:'+slug(j.titulo));
     const selo=e?'<span class="selo '+e.status+'">'+STATUS[e.status]+(e.rating!=null?' · '+fmtNota(e.rating):'')+'</span>':'';
     return '<div class="cell"><button class="covercard press" onclick="fecharSheet();abrirPalco(\''+esc(chave)+'\')">'+
-      capaHtml({title:j.titulo,cover_url:(e&&e.cover_url)||j.capa||''})+
+      capaHtml({title:j.titulo,cover_url:(e&&e.cover_url)||j.capa||''},'',{prioridade:idxJ<9})+
       '<span class="ctitle">'+esc(j.titulo)+'</span><span class="cmeta">'+(j.ano||'')+'</span></button>'+selo+'</div>';
   }).join('');
   h+='</div>';
@@ -1512,9 +1549,14 @@ function franquiasDaBibliotecaHtml(){
       '<div class="progress" style="margin-top:7px"><i style="width:'+(p.total?Math.round(p.zerados/p.total*100):0)+'%"></i></div></span><span class="muted">›</span></button>';
   }).join('');
 }
+let palcoChaveAnterior=null;
 function renderPalco(){
   if(!FRANQ)carregarFranquias().then(()=>{if(S.palco)renderPalco();});
-  const palcoAntes=$('#palco');const scrollPalco=palcoAntes?palcoAntes.scrollTop:0;
+  const palcoAntes=$('#palco');
+  /* jogo novo abre de cima; re-render do mesmo jogo preserva a posicao */
+  const mesmoJogo=S.palco&&palcoChaveAnterior===S.palco.game_key;
+  const scrollPalco=mesmoJogo&&palcoAntes?palcoAntes.scrollTop:0;
+  palcoChaveAnterior=S.palco?S.palco.game_key:null;
   fecharPalcoSemLimpar();
   const g=S.palco;if(!g)return;
   const e=entradaDe(g.game_key);
@@ -1524,13 +1566,14 @@ function renderPalco(){
   const mesmaVibe=S.entries.filter(x=>x.game_key!==g.game_key&&(x.genres||[]).some(gen=>(dados.genres||[]).includes(gen))).slice(0,4);
   const div=document.createElement('div');div.className='palco';div.id='palco';
   div.innerHTML=
-    '<div class="band">'+(dados.backdrop_url&&dados.backdrop_url!==dados.cover_url?'<img src="'+esc(dados.backdrop_url)+'" alt="" onerror="this.remove()">':'')+
+    '<div class="band">'+((dados.backdrop_url||dados.cover_url)?'<img src="'+esc(capaLeve(dados.backdrop_url&&dados.backdrop_url!==dados.cover_url?dados.backdrop_url:dados.cover_url,720))+'" alt="" fetchpriority="high" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\''+esc(dados.cover_url||dados.backdrop_url||'')+'\'}else this.remove()">':'')+
       '<span class="grad"></span><div class="grab" aria-hidden="true" style="position:absolute;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:40px;height:4px;border-radius:99px;background:rgba(255,255,255,.45);z-index:3"></div><button class="close press" onclick="fecharPalco()" aria-label="Voltar">✕</button></div>'+
     '<div class="in"><div class="toprow">'+
       '<span class="pcover">'+(dados.cover_url?'<img src="'+esc(capaLeve(dados.cover_url,360))+'" alt="" fetchpriority="high" decoding="async" onload="this.classList.add(\'ok\')" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\''+esc(dados.cover_url)+'\'}"else this.remove()">':'<span class="fallback">'+esc(dados.title)+'</span>')+'</span>'+
       '<span style="flex:1;min-width:0;padding-bottom:4px"><h1>'+esc(dados.title)+'</h1>'+
       '<div class="muted small" style="margin-top:6px">'+esc([dados.release_year,(dados.genres||[]).join(', ')].filter(Boolean).join(' · '))+'</div>'+
       ((dados.platforms||[]).length||dados.developer?'<div class="muted small">'+esc([dados.developer,(dados.platforms||[]).join(' · ')].filter(Boolean).join(' · '))+'</div>':'')+
+      metacriticHtml(dados)+
       '</span></div>'+
     '<div class="actgrid">'+
       '<button class="actbtn amber press" onclick="abrirRegistrar(S.palco)">'+ICONE.lapis+'Registrar</button>'+
@@ -1548,7 +1591,7 @@ function renderPalco(){
       '<div class="stat3"><div><div class="l">Tempo jogado</div><div class="v">'+fmtHoras(e?e.hours:null)+'</div></div>'+
       '<div><div class="l">Onde jogou</div><div class="v">'+esc(e&&e.played_where?e.played_where:'—')+'</div></div>'+
       '<div><div class="l">Quando</div><div class="v">'+esc(e?dataLabel(e):'—')+'</div></div></div></div>'+
-    (dados.description?'<p style="margin-top:18px;font-size:14px;color:var(--soft)">'+esc(dados.description)+'</p>':'')+
+    secaoSinopseHtml(dados)+
     faixaFranquiaHtml(dados)+secaoPlataformasJogoHtml(dados)+secaoHorasHtml(dados)+
     secaoExtrasHtml(dados)+
     (e&&e.review?'<h2 class="sec-title">Sua review</h2><div class="card"><p style="font-size:14px">'+esc(e.review)+'</p></div>':'')+
