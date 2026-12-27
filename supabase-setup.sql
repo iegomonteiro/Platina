@@ -126,3 +126,4 @@ grant select, insert, update, delete on public.beaten_extras to authenticated;
 
 -- 27/12/2026: plataformas do perfil (símbolos abaixo da bio)
 alter table public.beaten_profile add column if not exists plataformas text[] not null default '{}';
+alter table public.beaten_profile add column if not exists pc_config jsonb not null default '{}'::jsonb;

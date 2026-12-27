@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -238,6 +238,11 @@ textarea.input{padding:12px 14px;min-height:84px;resize:vertical}
 .platgrupo{font-size:12px;color:var(--dim);font-weight:700;margin:14px 0 8px}
 .platchips{display:flex;flex-wrap:wrap;gap:6px}
 .platchips .chip svg{width:15px;height:15px;flex:none}
+button.platbadge{cursor:pointer}button.platbadge:active{transform:scale(.96)}
+.pcspec{display:flex;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);align-items:baseline}
+.pcspec:last-child{border-bottom:0}
+.pcspec .k{width:112px;flex:none;font-size:12px;color:var(--dim);font-weight:600}
+.pcspec .v{flex:1;min-width:0;font-size:14px;font-weight:500}
 </style>
 </head>
 <body>
@@ -285,7 +290,7 @@ try{ if(window.supabase) sb=window.supabase.createClient(CONFIG.SUPABASE_URL,CON
 const S={
   rota:'inicio', user:null, carregando:true,
   entries:[], sessions:[], lists:[], listItems:[], favorites:[null,null,null,null],
-  profile:{display_name:'',username:'',bio:'',avatar_url:'',banner_url:'',accent:'',plataformas:[]},
+  profile:{display_name:'',username:'',bio:'',avatar_url:'',banner_url:'',accent:'',plataformas:[],pc_config:{}},
   extras:[], estimativas:{}, dismissed:[], frase:null, recs:[], recsCarregando:false,
   buscaBiblio:'', filtroStatus:'todos', biblioLimite:60, filtroGenero:'', ordena:'recentes', soFav:false,
   topicoAberto:'chorar', topicosCache:{}, editandoFav:false, retroAberta:false,
@@ -678,7 +683,7 @@ async function carregarTopico(id){
 /* plataformas do perfil: símbolos desenhados aqui, por família */
 const PLATAFORMAS=[
  ['PlayStation',[['ps5','PS5','ps'],['ps4','PS4','ps'],['ps3','PS3','ps'],['ps2','PS2','ps'],['ps1','PS1','ps'],['psvita','PS Vita','ps'],['psp','PSP','ps'],['psportal','PS Portal','ps'],['psvr2','PS VR2','ps']]],
- ['PC',[['pc','PC','pc'],['steamdeck','Steam Deck','deck'],['rogally','ROG Ally','deck'],['notebook','Notebook','pc']]],
+ ['PC',[['pc','PC gamer','pc'],['steamdeck','Steam Deck','deck'],['rogally','ROG Ally','deck'],['notebook','Notebook','pc']]],
  ['Xbox',[['xboxseries','Xbox Series','xbox'],['xboxone','Xbox One','xbox'],['xbox360','Xbox 360','xbox'],['xboxclassico','Xbox clássico','xbox']]],
  ['Nintendo',[['switch2','Switch 2','nintendo'],['switch','Switch','nintendo'],['wiiu','Wii U','nintendo'],['wii','Wii','nintendo'],['3ds','3DS','nintendo'],['ds','DS','nintendo'],['gamecube','GameCube','nintendo'],['n64','N64','nintendo'],['snes','SNES','nintendo'],['nes','NES','nintendo'],['gameboy','Game Boy','nintendo']]],
  ['Outras',[['celular','Celular','celular'],['quest','Meta Quest','vr'],['arcade','Arcade','arcade'],['emulador','Emulador','pc']]]
@@ -702,7 +707,18 @@ function plataformasPerfil(){
   const l=Array.isArray(S.profile.plataformas)?S.profile.plataformas:[];
   const ids=l.filter(id=>PLAT_MAP[id]);
   if(!ids.length)return '';
-  return '<div class="platrow">'+ids.map(id=>'<span class="platbadge">'+iconePlataforma(PLAT_MAP[id].fam)+esc(PLAT_MAP[id].nome)+'</span>').join('')+'</div>';
+  return '<div class="platrow">'+ids.map(id=>id==='pc'
+    ?'<button class="platbadge press" onclick="abrirConfigPC()" aria-label="Ver configurações do PC">'+iconePlataforma('pc')+'PC gamer<span style="color:var(--dim)">›</span></button>'
+    :'<span class="platbadge">'+iconePlataforma(PLAT_MAP[id].fam)+esc(PLAT_MAP[id].nome)+'</span>').join('')+'</div>';
+}
+
+const PC_CAMPOS=[['cpu','Processador'],['gpu','Placa de vídeo'],['ram','Memória'],['armazenamento','Armazenamento'],['placa_mae','Placa-mãe'],['fonte','Fonte'],['gabinete','Gabinete'],['monitor','Monitor'],['perifericos','Periféricos']];
+const PC_PADRAO={cpu:'Intel i5-12400F',gpu:'ASUS Dual RX 9060 XT 16GB',ram:'2x Kingston Fury Beast 16GB DDR4 3200 CL16 (32GB)',armazenamento:'2x Kingston NV3 1TB',placa_mae:'ASUS Prime H610M-A D4',fonte:'Corsair CX650',gabinete:'Pichau HX350',monitor:'LG Ultragear 180Hz + SuperFrame Ace Pro',perifericos:''};
+function configPC(){return Object.assign({},PC_PADRAO,S.profile.pc_config||{});}
+function abrirConfigPC(){
+  const c=configPC();
+  const linhas=PC_CAMPOS.filter(([k])=>c[k]).map(([k,rot])=>'<div class="pcspec"><span class="k">'+rot+'</span><span class="v">'+esc(c[k])+'</span></div>').join('');
+  abrirSheet(topoSheet('PC gamer')+'<div>'+linhas+'</div>');
 }
 function viewPerfil(){
   const zerados=S.entries.filter(e=>e.status==='zerado');
@@ -1077,6 +1093,10 @@ function abrirEditarPerfil(){
       PLATAFORMAS.map(([grupo,lista])=>'<p class="platgrupo">'+grupo+'</p><div class="platchips">'+
         lista.map(([id,nome,fam])=>'<button type="button" class="chip press plat-opt'+((pfPlataformas||[]).includes(id)?' on':'')+'" data-plat="'+id+'" onclick="alternarPlataforma(this)">'+iconePlataforma(fam)+nome+'</button>').join('')+'</div>').join('')+
       '</div></div>'+
+    '<div id="pf-pc-config" style="display:'+((pfPlataformas||[]).includes('pc')?'block':'none')+'">'+
+      '<p class="platgrupo" style="margin-top:18px">Configurações do PC gamer</p>'+
+      PC_CAMPOS.map(([k,rot])=>'<label class="field" style="margin-top:10px">'+rot+'<input id="pf-pc-'+k+'" class="input" value="'+esc(configPC()[k]||'')+'" placeholder="'+rot+'"></label>').join('')+
+      '</div>'+
     '<label class="field">Foto de perfil<input id="pf-avatar-file" class="input" type="file" accept="image/*" onchange="fotoPerfilUpload(this,\'avatar\')"></label>'+
     '<label class="field">ou foto por URL<input id="pf-avatar" class="input" value="'+esc((S.profile.avatar_url||'').startsWith('data:')?'':S.profile.avatar_url||'')+'" placeholder="https://…"></label>'+
     '<label class="field">Papel de parede<input id="pf-banner-file" class="input" type="file" accept="image/*" onchange="fotoPerfilUpload(this,\'banner\')"></label>'+
@@ -1095,6 +1115,7 @@ function alternarPlataforma(btn){
   const id=btn.dataset.plat, i=pfPlataformas.indexOf(id);
   if(i>=0){pfPlataformas.splice(i,1);btn.classList.remove('on');}
   else{pfPlataformas.push(id);btn.classList.add('on');}
+  if(id==='pc'){const box=$('#pf-pc-config');if(box)box.style.display=pfPlataformas.includes('pc')?'block':'none';}
 }
 function fotoPerfilUpload(input,qual){
   const file=input.files&&input.files[0]; if(!file)return;
@@ -1122,9 +1143,11 @@ async function salvarPerfil(){
   S.profile.avatar_url=fotoPendente.avatar!==undefined?fotoPendente.avatar:($('#pf-avatar').value.trim()||((S.profile.avatar_url||'').startsWith('data:')?S.profile.avatar_url:''));
   S.profile.banner_url=fotoPendente.banner!==undefined?fotoPendente.banner:($('#pf-banner').value.trim()||((S.profile.banner_url||'').startsWith('data:')?S.profile.banner_url:''));
   fotoPendente={};
+  const cfg={};PC_CAMPOS.forEach(([k])=>{const el=$('#pf-pc-'+k);cfg[k]=el?el.value.trim():(configPC()[k]||'');});
+  S.profile.pc_config=cfg;
   aplicarAcento();
   if(S.user){
-    const {error}=await sb.from('beaten_profile').upsert({user_id:S.user.id,display_name:S.profile.display_name,username:S.profile.username,bio:S.profile.bio,avatar_url:S.profile.avatar_url,banner_url:S.profile.banner_url,accent:S.profile.accent||'',plataformas:S.profile.plataformas||[],updated_at:new Date().toISOString()},{onConflict:'user_id'});
+    const {error}=await sb.from('beaten_profile').upsert({user_id:S.user.id,display_name:S.profile.display_name,username:S.profile.username,bio:S.profile.bio,avatar_url:S.profile.avatar_url,banner_url:S.profile.banner_url,accent:S.profile.accent||'',plataformas:S.profile.plataformas||[],pc_config:S.profile.pc_config||{},updated_at:new Date().toISOString()},{onConflict:'user_id'});
     if(error){toast('Não consegui salvar o perfil');return;}
   }else salvarLocal();
   fecharSheet();render();toast('Perfil salvo');
