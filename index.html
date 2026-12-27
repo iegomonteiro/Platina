@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -496,10 +496,18 @@ async function recomendacoes(){
         release_year:ano,genres:[],platforms:[],developer:'',description:'',coming_soon:false,
         metacritic:Number(d.metacriticScore)});
     }
-    const embaralhado=embaralha(pool).sort((a,b)=>(b.metacritic+Math.random()*14)-(a.metacritic+Math.random()*14));
-    return embaralhado.slice(0,8).map(g=>Object.assign({},g,{
-      match:Math.min(98,Math.round(62+(g.metacritic-70)*1.1+Math.random()*6)),
-      motivo:topGenero?('Bem avaliado, na linha do que você ama em '+topGenero.toLowerCase()):'Bem avaliado e fora da sua estante'
+    const amados=S.entries.filter(e=>e.favorite||e.rating>=8.5);
+    const gosto={};amados.forEach(e=>tagsDe(e).forEach(t=>gosto[t]=(gosto[t]||0)+1));
+    const recentesHome=new Set(typeof antiRep==='function'?antiRep('home'):[]);
+    const pontuado=pool.map(g=>{const ts=[...tagsDe(g)].filter(t=>gosto[t]);
+      const pts=ts.reduce((a,t)=>a+Math.min(gosto[t],6),0);
+      return {g,pts,ts,p:pts*2+(g.metacritic-75)*.35+Math.random()*5-(recentesHome.has(g.game_key)?8:0)};})
+      .sort((a,b)=>b.p-a.p);
+    const escolhidos=pontuado.slice(0,8);
+    if(typeof registrarVibe==='function')registrarVibe('home',escolhidos.map(x=>x.g.game_key));
+    return escolhidos.map(({g,pts,ts})=>Object.assign({},g,{
+      match:Math.min(98,Math.round(66+Math.min(pts,10)*2.4+(g.metacritic-75)*.5)),
+      motivo:ts.length?('Na linha do que você ama: '+ts.slice(0,2).map(t=>ROTULO_TAG[t]||t).join(' · ')):'Bem avaliado e fora da sua estante'
     }));
   }catch(e){
     // reserva: curadoria de bem avaliados resolvida no catálogo, embaralhada
@@ -594,7 +602,7 @@ function cartao(g,opts){
     '<span class="ctitle">'+esc(g.title)+'</span>'+
     '<span class="cmeta">'+meta+'</span>'+
     (opts.selo&&e?'<span class="selo '+e.status+'">'+STATUS[e.status]+'</span>':'')+
-    '</button>'+(opts.motivo?'<div class="motivo">'+esc(opts.motivo)+'</div>':'')+'</div>';
+    '</button>'+((opts.motivo===true?g.motivoVibe:opts.motivo)?'<div class="motivo">'+esc(opts.motivo===true?g.motivoVibe:opts.motivo)+'</div>':'')+'</div>';
 }
 function grade4(jogos,opts){opts=opts||{};return '<div class="grid4">'+jogos.map((g,i)=>cartao(g,Object.assign({},opts,{prioridade:opts.prioridade||i<4}))).join('')+'</div>';}
 function estrelas(nota,aoTocar){
@@ -1411,7 +1419,9 @@ async function buscarProxima(){
   let candidatos=meus.filter(e=>climaBate(e)&&cabeNoTempo(estimativaDe(e)))
     .map(e=>Object.assign({},e,{motivoProxima:(e.status==='jogando'?'Você já está jogando':e.status==='quero'?'Do seu quero jogar':'Do seu backlog')+
       (estimativaDe(e)&&estimativaDe(e).main?' · ~'+fmtHoras(Math.round(estimativaDe(e).main))+' de história':'')+' · já é seu, custo zero'}));
-  candidatos=embaralha(candidatos);
+  const recentesProx=new Set(typeof antiRep==='function'?antiRep('proxima'):[]);
+  candidatos=candidatos.map(g=>({g,p:(g.favorite?2:0)+(g.rating?g.rating*.3:0)+Math.random()*4-(recentesProx.has(g.game_key)?6:0)}))
+    .sort((a,b)=>b.p-a.p).map(x=>x.g);
   if(proxima.fonte!=='meu'){
     try{
       const r=await fetch('https://www.cheapshark.com/api/1.0/deals?pageSize=40&sortBy=Deal%20Rating&desc=1'+(proxima.fonte==='gratis'?'&upperPrice=15':''));
@@ -1436,6 +1446,7 @@ async function buscarProxima(){
     }catch(e){}
   }
   proxima.resultados=candidatos.slice(0,6);
+  if(typeof registrarVibe==='function')registrarVibe('proxima',proxima.resultados.map(g=>g.game_key));
   proxima.buscando=false;renderProxima();
 }
 </script>
@@ -1605,6 +1616,133 @@ function franquiasDaBibliotecaHtml(){
       '<div class="progress" style="margin-top:7px"><i style="width:'+(p.total?Math.round(p.zerados/p.total*100):0)+'%"></i></div></span><span class="muted">›</span></button>';
   }).join('');
 }
+
+/* ---------- recomendação por similaridade real (Na mesma vibe / home) ---------- */
+const TEMAS_VIBE=[
+ [/sleeping dogs|grand theft auto|gta|mafia|saints row|watch dogs|yakuza|like a dragon|judgment|true crime|mercenaries|the godfather|scarface/,['crime','mundo-aberto','cidade'],'crime em mundo aberto'],
+ [/resident evil|dead space|the evil within|silent hill|alone in the dark|the suffering|alien: isolation|amnesia|outlast|fatal frame|dino crisis|parasite eve/,['terror','sobrevivencia','exploracao'],'terror de sobrevivência'],
+ [/bioshock|dishonored|prey|deus ex|system shock|half-life|portal|wolfenstein|doom|quake|crysis|f\.e\.a\.r|metro/,['fps','historia','distopia'],'FPS de história'],
+ [/metal gear|splinter cell|hitman|thief|dishonored|deus ex|assassin/,['furtivo','historia'],'furtividade'],
+ [/devil may cry|bayonetta|god of war|ninja gaiden|darksiders|castlevania: lords|dante/,['hack-slash','acao','chefes'],'ação hack and slash'],
+ [/dark souls|elden ring|bloodborne|sekiro|lies of p|nioh|demons souls|hollow knight|blasphemous/,['soulslike','desafio','chefes'],'desafio e chefes'],
+ [/hollow knight|metroid|castlevania|ori and|dead cells|blasphemous|guacamelee/,['metroidvania','plataforma','exploracao'],'metroidvania'],
+ [/the witcher|red dead|skyrim|fallout|cyberpunk|horizon|ghost of tsushima|assassin|far cry|mad max|death stranding|uncharted|tomb raider|the last of us|god of war|spider-man|batman: arkham|infamous|prototype/,['mundo-aberto','aventura','historia'],'aventura em mundo aberto'],
+ [/batman|spider-man|hulk|injustice|x-men|marvel|deadpool|wolverine|punisher|justice league|liga da justica/,['super-heroi','acao'],'super-heróis'],
+ [/call of duty|battlefield|medal of honor|halo|gears of war|killzone|resistance|ace combat|james bond|007|area 51|black/,['tiro','guerra','campanha'],'tiro e campanha'],
+ [/final fantasy|persona|dragon quest|chrono|kingdom hearts|tales of|nier|yakuza: like|like a dragon|pokemon|digimon|naruto|dragon ball|one piece/,['jrpg','historia','turnos'],'JRPG'],
+ [/mass effect|dragon age|baldur|divinity|disco elysium|fallout|the outer worlds|starfield|knights of the old republic|kotor/,['rpg','escolhas','historia'],'RPG de escolhas'],
+ [/zelda|okami|shadow of the colossus|ico|the last guardian|journey|abzu|gris|celeste|ori/,['aventura','emocional','exploracao'],'aventura emocional'],
+ [/life is strange|the walking dead|detroit|heavy rain|beyond: two souls|until dawn|firewatch|what remains/,['narrativa','escolhas'],'história e escolhas'],
+ [/need for speed|burnout|forza|gran turismo|midnight club|mx vs atv|dirt|f1 /,['corrida','velocidade'],'corrida'],
+ [/mortal kombat|street fighter|tekken|injustice|marvel vs|dragon ball fighter|def jam|wwe|ufc|naruto.*storm/,['luta','versus'],'luta'],
+ [/fifa|pes |efootball|nba|tony hawk|skate|guitar hero|rock band|just dance/,['esporte','musica'],'esporte e ritmo'],
+ [/lego|ratchet|jak and daxter|sly cooper|crash|spyro|sonic|mario|kirby|donkey kong|rayman|alice/,['plataforma','familia','aventura'],'plataforma e aventura'],
+ [/the sims|simcity|cities|rollercoaster|planet zoo|stardew|animal crossing|harvest moon|minecraft|terraria|valheim|rust|ark:/,['simulacao','construcao','relaxar'],'simulação e construção'],
+ [/hades|dead cells|rogue|slay the spire|binding of isaac|risk of rain|vampire survivors/,['roguelike','acao','repeticao'],'roguelike'],
+ [/civilization|age of empires|total war|starcraft|warcraft|xcom|crusader kings|europa universalis/,['estrategia','gestao'],'estratégia'],
+ [/portal|the witness|talos|baba is you|inside|limbo|little nightmares|tetris|puzzle/,['puzzle','atmosfera'],'puzzle e atmosfera'],
+ [/harry potter|hogwarts|lord of the rings|terra-media|shadow of mordor|shadow of war|the hobbit|piratas do caribe|pirates of the caribbean|prince of persia/,['fantasia','aventura','historia'],'fantasia e aventura'],
+ [/star wars|mass effect|dead space|alien|halo|destiny|warhammer|doom|crysis|death stranding|cyberpunk/,['ficcao','espaco','acao'],'ficção científica'],
+ [/red dead|call of juarez|gun\b|desperados|wild west/,['faroeste','mundo-aberto'],'faroeste'],
+ [/alan wake|control|quantum break|max payne|heavy rain|silent hill|the evil within|deadly premonition/,['terror','misterio','historia'],'mistério e terror'],
+ [/south park|grand theft|bully|postal|goat simulator|untitled goose/,['humor','mundo-aberto'],'humor'],
+];
+const GENERO_TAG={'ação':'acao','aventura':'aventura','rpg':'rpg','estratégia':'estrategia','simulação':'simulacao','corrida':'corrida','esporte':'esporte','indie':'indie','casual':'casual','terror':'terror','tiro':'tiro','plataforma':'plataforma','luta':'luta','puzzle':'puzzle','mundo aberto':'mundo-aberto','multijogador':'multiplayer','cooperativo':'cooperativo'};
+function tagsDe(g){
+  const tags=new Set();const titulo=(g.title||'').toLowerCase();
+  for(const [re,ts] of TEMAS_VIBE)if(re.test(titulo))ts.forEach(t=>tags.add(t));
+  (g.genres||[]).forEach(gen=>{const t=GENERO_TAG[String(gen).toLowerCase()];if(t)tags.add(t);});
+  const texto=((g.description||'')+' '+(S.sinopses[g.game_key]||'')).toLowerCase();
+  if(/mundo aberto|open world/.test(texto))tags.add('mundo-aberto');
+  if(/terror|horror|zumbi|zombie/.test(texto))tags.add('terror');
+  if(/crime|máfia|mafia|gangue|policial/.test(texto))tags.add('crime');
+  if(/furtiv|stealth|infiltr/.test(texto))tags.add('furtivo');
+  if(/cooperativ|co-op/.test(texto))tags.add('cooperativo');
+  if(/multijogador|multiplayer|online/.test(texto))tags.add('multiplayer');
+  return tags;
+}
+const ROTULO_TAG={crime:'crime em mundo aberto','mundo-aberto':'mundo aberto',terror:'terror de sobrevivência',sobrevivencia:'sobrevivência',fps:'FPS de história',distopia:'distopia',furtivo:'furtividade','hack-slash':'hack and slash',soulslike:'desafio soulslike',metroidvania:'metroidvania',aventura:'aventura','super-heroi':'super-heróis',tiro:'tiro',guerra:'guerra',jrpg:'JRPG',rpg:'RPG',escolhas:'escolhas',emocional:'aventura emocional',narrativa:'história',corrida:'corrida',luta:'luta',esporte:'esporte',plataforma:'plataforma',simulacao:'simulação',roguelike:'roguelike',estrategia:'estratégia',puzzle:'puzzle',fantasia:'fantasia',ficcao:'ficção científica',faroeste:'faroeste',misterio:'mistério',humor:'humor',historia:'história forte',acao:'ação',exploracao:'exploração',chefes:'chefes memoráveis',cidade:'cidade viva',campanha:'campanha',turnos:'combate por turnos',construcao:'construção',relaxar:'relaxar',atmosfera:'atmosfera',espaco:'espaço',cooperativo:'cooperativo',multiplayer:'multiplayer',indie:'indie',casual:'casual',familia:'pra família',velocidade:'velocidade',versus:'versus',musica:'música',gestao:'gestão',repeticao:'cada tentativa conta',desafio:'desafio'};
+const POOL_CURADO=[
+ ['Yakuza 0',638970,2015],['Yakuza Kiwami',834530,2016],['Like a Dragon: Infinite Wealth',2072450,2024],
+ ['Saints Row IV',206420,2013],['Mafia: Definitive Edition',1030840,2020],['Grand Theft Auto V',271590,2015],
+ ['Watch Dogs 2',447040,2016],['Dishonored',205100,2012],['Prey',480490,2017],['Deus Ex: Human Revolution',238010,2011],
+ ['Half-Life 2',220,2004],['Dead Space',1693980,2023],['The Evil Within',268050,2014],['Silent Hill 2',2124490,2024],
+ ['Alan Wake',108710,2012],['Control Ultimate Edition',870780,2020],['Hades',1145360,2020],['Hollow Knight',367520,2017],
+ ['Celeste',504230,2018],['Stardew Valley',413150,2016],['Portal 2',620,2011],['The Witcher 3: Wild Hunt',292030,2015],
+ ['Red Dead Redemption 2',1174180,2019],['Cyberpunk 2077',1091500,2020],['Baldur’s Gate 3',1086940,2023],
+ ['Persona 5 Royal',1687950,2022],['Sekiro: Shadows Die Twice',814380,2019],['Elden Ring',1245620,2022],
+ ['Disco Elysium',632470,2019],['Outer Wilds',753640,2019],['It Takes Two',1426210,2021],
+ ['Resident Evil 2',883710,2019],['Resident Evil Village',1196590,2021],['BioShock Remastered',409710,2016],
+ ['BioShock Infinite',8870,2013],['Sleeping Dogs: Definitive Edition',307690,2014],
+ ['Batman: Arkham City',200260,2011],['Marvel’s Spider-Man Remastered',1817070,2022],
+ ['God of War',1593500,2022],['Horizon Zero Dawn',1151640,2020],['Ghost of Tsushima',2215430,2024],
+ ['DOOM Eternal',782330,2020],['Wolfenstein: The New Order',201810,2014],['Metro Exodus',412020,2019],
+ ['Dying Light',239140,2015],['Left 4 Dead 2',550,2009],['Deep Rock Galactic',548430,2020],
+ ['Terraria',105600,2011],['Vampire Survivors',1794680,2022],['Slay the Spire',646570,2019],
+].map(([title,id,ano])=>({game_key:'steam:'+id,steam_id:id,title,release_year:ano,
+  cover_url:'https://cdn.cloudflare.steamstatic.com/steam/apps/'+id+'/library_600x900.jpg',
+  backdrop_url:'https://cdn.cloudflare.steamstatic.com/steam/apps/'+id+'/header.jpg',genres:[],platforms:['PC'],developer:'',description:''}));
+function poolCandidatos(){
+  const mapa=new Map();
+  const por=(g)=>{if(!g||!g.title)return;const k=g.game_key||('manual:'+slug(g.title));
+    const atual=mapa.get(k)||{};mapa.set(k,Object.assign({},atual,g,{game_key:k,
+      cover_url:g.cover_url||atual.cover_url||'',release_year:g.release_year||atual.release_year||null}));};
+  POOL_CURADO.forEach(por);
+  if(FRANQ&&FRANQ.franquias)for(const [fid,f] of Object.entries(FRANQ.franquias))
+    f.jogos.forEach(j=>por({game_key:j.chave||('manual:'+slug(j.titulo)),title:j.titulo,cover_url:j.capa||'',release_year:j.ano||null,franquiaVibe:fid,genres:[],platforms:[],developer:'',description:''}));
+  S.entries.forEach(por);
+  return [...mapa.values()];
+}
+function antiRep(chave){try{return (JSON.parse(localStorage.getItem('beaten-vibe-v1')||'{}')[chave]||[]);}catch(e){return[];}}
+function registrarVibe(chave,keys){try{const d=JSON.parse(localStorage.getItem('beaten-vibe-v1')||'{}');
+  d[chave]=[...keys,...(d[chave]||[])].slice(0,16);localStorage.setItem('beaten-vibe-v1',JSON.stringify(d));}catch(e){}}
+function pontuarSimilar(base,cand){
+  const tb=tagsDe(base),tc=tagsDe(cand);let pts=0;const motivos=[];
+  const fortes=['crime','terror','soulslike','metroidvania','furtivo','hack-slash','jrpg','roguelike','super-heroi','faroeste','distopia','misterio','corrida','luta','puzzle','estrategia'];
+  for(const t of tc)if(tb.has(t)){pts+=fortes.includes(t)?4:2;if(ROTULO_TAG[t])motivos.push(ROTULO_TAG[t]);}
+  const fb=franquiaDoJogo(base),fc=cand.franquiaVibe||(franquiaDoJogo(cand)||{}).id;
+  if(fb&&fc&&fb.id===fc){pts+=3;motivos.unshift('mesma franquia');}
+  if(base.developer&&cand.developer&&base.developer.toLowerCase()===cand.developer.toLowerCase()){pts+=4;motivos.unshift('mesma desenvolvedora');}
+  if(base.release_year&&cand.release_year){const d=Math.abs(base.release_year-cand.release_year);pts+=d<=2?2:d<=5?1.2:d<=10?.5:0;}
+  const pb=new Set((infoJogoBase(base)||{}).plataformas||[]),pc=new Set((infoJogoBase(cand)||{}).plataformas||[]);
+  if([...pc].some(p=>pb.has(p)))pts+=1;
+  const eb=estimativaDe(base),ec=estimativaDe(cand);
+  if(eb&&ec&&eb.main&&ec.main){const r=Math.min(eb.main,ec.main)/Math.max(eb.main,ec.main);pts+=r*1.5;}
+  const mb=(estimativaDe(base)||{}).modos||base.modes||[],mc=(estimativaDe(cand)||{}).modos||cand.modes||[];
+  if(mc.some(m=>mb.includes(m)))pts+=.8;
+  return {pts,motivo:[...new Set(motivos)].slice(0,2).join(' · ')};
+}
+let vibeCache={chave:null,lista:[]};
+function mesmaVibeDe(dados,mesmoJogo){
+  if(mesmoJogo&&vibeCache.chave===dados.game_key)return vibeCache.lista;
+  const recentes=new Set(antiRep(dados.game_key));
+  const anoAtual=new Date().getFullYear();
+  const pontuados=poolCandidatos()
+    .filter(c=>c.game_key!==dados.game_key&&slug(c.title)!==slug(dados.title)&&!S.dismissed.includes(c.game_key)
+      &&(!c.release_year||c.release_year<=anoAtual))
+    .map(c=>{const e=entradaDe(c.game_key)||S.entries.find(x=>slug(x.title)===slug(c.title));
+      const {pts,motivo}=pontuarSimilar(dados,Object.assign({},c,e||{}));
+      let p=pts+Math.random()*2.2;
+      if(recentes.has(c.game_key))p-=7;
+      if(e&&(e.status==='zerado'||e.favorite))p-=9;
+      else if(e&&e.status==='abandonado')p-=5;
+      else if(e)p+=.6;
+      return {g:Object.assign({},c,e||{},{motivoVibe:motivo}),p,pts,e};})
+    .filter(x=>x.pts>=4)
+    .sort((a,b)=>b.p-a.p);
+  const lista=[];const franquiasUsadas=new Set();
+  for(const x of pontuados){
+    if(lista.length>=4)break;
+    const f=x.g.franquiaVibe||(franquiaDoJogo(x.g)||{}).id;
+    if(f&&franquiasUsadas.has(f)&&pontuados.length>8)continue;
+    if(f)franquiasUsadas.add(f);
+    lista.push(x.g);
+  }
+  vibeCache={chave:dados.game_key,lista};
+  if(lista.length)registrarVibe(dados.game_key,lista.map(g=>g.game_key));
+  return lista;
+}
+
 let palcoChaveAnterior=null;
 function renderPalco(){
   if(!FRANQ)carregarFranquias().then(()=>{if(S.palco)renderPalco();});
@@ -1619,7 +1757,7 @@ function renderPalco(){
   const dados=Object.assign({},g,e||{});
   const sessoes=S.sessions.filter(s=>(e&&s.entry_id===e.id)||s.entry_key===g.game_key);
   const nasListas=S.lists.filter(l=>S.listItems.some(i=>i.list_id===l.id&&i.game_key===g.game_key));
-  const mesmaVibe=S.entries.filter(x=>x.game_key!==g.game_key&&(x.genres||[]).some(gen=>(dados.genres||[]).includes(gen))).slice(0,4);
+  const mesmaVibe=mesmaVibeDe(dados,mesmoJogo);
   const div=document.createElement('div');div.className='palco';div.id='palco';
   div.innerHTML=
     bandaHtml(dados)+
@@ -1660,7 +1798,7 @@ function renderPalco(){
       '<div style="display:flex;gap:8px;margin-top:10px"><input id="sessao-horas" class="input input-sm" style="flex:1" inputmode="decimal" placeholder="Horas (ex.: 2,5)">'+
       '<button class="btn btn-sm btn-amber press" onclick="adicionarSessao()">Registrar sessão</button></div></div>'+
     (nasListas.length?'<h2 class="sec-title">Nas suas listas</h2><div class="chips">'+nasListas.map(l=>'<span class="chip">'+esc(l.name)+'</span>').join('')+'</div>':'')+
-    (mesmaVibe.length?'<h2 class="sec-title">Na mesma vibe</h2>'+grade4(mesmaVibe):'')+
+    (mesmaVibe.length?'<h2 class="sec-title">Na mesma vibe</h2>'+grade4(mesmaVibe,{motivo:true}):'')+
     (e?'<div style="margin-top:32px;text-align:center"><button style="color:var(--red);font-weight:600" onclick="confirmarTirar()">Tirar da biblioteca</button></div>':'')+
     credito()+'</div>';
   document.body.appendChild(div);
