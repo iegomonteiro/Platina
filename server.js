@@ -94,7 +94,7 @@ async function apiSearch(q) {
 }
 
 async function apiGame(id) {
-  const url = 'https://store.steampowered.com/api/appdetails?appids=' + id + '&cc=BR&l=brazilian&filters=basic,categories,genres,platforms,dlc,price_overview,release_date';
+  const url = 'https://store.steampowered.com/api/appdetails?appids=' + id + '&cc=BR&l=brazilian&filters=basic,categories,genres,platforms,dlc,price_overview,release_date,screenshots';
   const data = await buscarJson(url, 6 * 60 * 60 * 1000, 4000);
   const rec = data[String(id)];
   if (!rec || !rec.success || !rec.data) return null;
@@ -132,7 +132,7 @@ async function apiGame(id) {
     steam_id: Number(id),
     title: d.name || '',
     cover_url: capaSteam(id),
-    backdrop_url: d.header_image || fundoSteam(id),
+    backdrop_url: (d.screenshots && d.screenshots[0] && d.screenshots[0].path_full) || d.header_image || fundoSteam(id),
     release_year: ano ? Number(ano) : null,
     genres: (d.genres || []).map(g => g.description).filter(Boolean),
     platforms: plataformas,

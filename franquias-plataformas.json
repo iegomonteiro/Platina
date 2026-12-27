@@ -1,0 +1,5094 @@
+{
+ "porChave": {
+  "steam:3280350": {
+   "plataformas": [
+    "ps5",
+    "pc",
+    "steamdeck"
+   ],
+   "franquia": "death-stranding"
+  },
+  "steam:2050650": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "switch2",
+    "celular"
+   ],
+   "franquia": "resident-evil"
+  },
+  "manual:bomba-patch": {
+   "plataformas": [
+    "ps2",
+    "pc"
+   ],
+   "franquia": null
+  },
+  "manual:downhill-domination": {
+   "plataformas": [
+    "ps2"
+   ],
+   "franquia": null
+  },
+  "steam:2746680": {
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico"
+   ],
+   "franquia": null
+  },
+  "manual:metal-slug-anthology": {
+   "plataformas": [
+    "ps4",
+    "ps2",
+    "psp",
+    "wii"
+   ],
+   "franquia": "metal-slug"
+  },
+  "manual:the-punisher": {
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico"
+   ],
+   "franquia": "the-punisher"
+  },
+  "manual:wwe-smackdown-vs-raw-2011": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psp",
+    "xbox360",
+    "wii"
+   ],
+   "franquia": "wwe"
+  },
+  "manual:burnout-revenge": {
+   "plataformas": [
+    "ps2",
+    "xboxone",
+    "xbox360",
+    "xboxclassico"
+   ],
+   "franquia": "burnout"
+  },
+  "manual:need-for-speed-most-wanted": {
+   "plataformas": [
+    "ps2",
+    "psp",
+    "pc",
+    "xbox360",
+    "xboxclassico",
+    "ds",
+    "gamecube",
+    "gameboy"
+   ],
+   "franquia": "need-for-speed"
+  },
+  "manual:naruto-shippuden-ultimate-ninja-5": {
+   "plataformas": [
+    "ps2"
+   ],
+   "franquia": "naruto"
+  },
+  "manual:the-lord-of-the-rings-the-return-of-the-king": {
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico",
+    "gamecube",
+    "gameboy"
+   ],
+   "franquia": "terra-media"
+  },
+  "manual:black": {
+   "plataformas": [
+    "ps2",
+    "xboxone",
+    "xboxclassico"
+   ],
+   "franquia": null
+  },
+  "manual:ultimate-spider-man": {
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico",
+    "ds",
+    "gamecube",
+    "gameboy"
+   ],
+   "franquia": "spider-man"
+  },
+  "manual:lego-star-wars-the-video-game": {
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico",
+    "gamecube",
+    "gameboy"
+   ],
+   "franquia": "lego-star-wars"
+  },
+  "steam:13600": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "pc",
+    "xboxclassico",
+    "gamecube",
+    "gameboy",
+    "celular"
+   ],
+   "franquia": "prince-of-persia"
+  },
+  "steam:202970": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "wiiu"
+   ],
+   "franquia": "call-of-duty"
+  },
+  "manual:uncharted-3-drake-s-deception": {
+   "plataformas": [
+    "ps4",
+    "ps3"
+   ],
+   "franquia": "uncharted"
+  },
+  "manual:uncharted-2-among-thieves": {
+   "plataformas": [
+    "ps4",
+    "ps3"
+   ],
+   "franquia": "uncharted"
+  },
+  "manual:god-of-war-ii": {
+   "plataformas": [
+    "ps3",
+    "ps2"
+   ],
+   "franquia": "god-of-war"
+  },
+  "manual:devil-may-cry-3-dante-s-awakening": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "ps2",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "switch"
+   ],
+   "franquia": "devil-may-cry"
+  },
+  "steam:12200": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "ps2",
+    "pc",
+    "xbox360",
+    "wii",
+    "celular"
+   ],
+   "franquia": null
+  },
+  "steam:2531310": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "steamdeck"
+   ],
+   "franquia": "the-last-of-us"
+  },
+  "steam:1888930": {
+   "plataformas": [
+    "ps5",
+    "pc",
+    "steamdeck"
+   ],
+   "franquia": "the-last-of-us"
+  },
+  "manual:star-wars-the-force-unleashed": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "switch",
+    "wii",
+    "ds",
+    "celular"
+   ],
+   "franquia": "star-wars"
+  },
+  "manual:shadow-of-the-colossus": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "ps2"
+   ],
+   "franquia": "team-ico"
+  },
+  "manual:dragon-ball-z-budokai-tenkaichi-3": {
+   "plataformas": [
+    "ps2",
+    "wii"
+   ],
+   "franquia": "dragon-ball"
+  },
+  "manual:metal-gear-solid-3-snake-eater": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "ps3",
+    "ps2",
+    "psvita",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "xbox360",
+    "switch",
+    "celular"
+   ],
+   "franquia": "metal-gear"
+  },
+  "steam:242050": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "switch",
+    "wiiu"
+   ],
+   "franquia": "assassins-creed"
+  },
+  "steam:220240": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "switch2"
+   ],
+   "franquia": "far-cry"
+  },
+  "manual:gun": {
+   "plataformas": [
+    "ps2",
+    "psp",
+    "pc",
+    "xbox360",
+    "xboxclassico",
+    "gamecube"
+   ],
+   "franquia": null
+  },
+  "manual:guitar-hero-iii-legends-of-rock": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "pc",
+    "xbox360",
+    "wii"
+   ],
+   "franquia": "guitar-hero"
+  },
+  "manual:guitar-hero-encore-rocks-the-80s": {
+   "plataformas": [
+    "ps2"
+   ],
+   "franquia": "guitar-hero"
+  },
+  "manual:guitar-hero-ii": {
+   "plataformas": [
+    "ps2",
+    "xbox360"
+   ],
+   "franquia": "guitar-hero"
+  },
+  "manual:guitar-hero": {
+   "plataformas": [
+    "ps2"
+   ],
+   "franquia": "guitar-hero"
+  },
+  "manual:medal-of-honor-european-assault": {
+   "plataformas": [
+    "ps2",
+    "xboxclassico",
+    "gamecube"
+   ],
+   "franquia": "medal-of-honor"
+  },
+  "steam:1593500": {
+   "plataformas": [
+    "ps4",
+    "pc",
+    "steamdeck"
+   ],
+   "franquia": "god-of-war"
+  },
+  "steam:1426210": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "steamdeck",
+    "xboxseries",
+    "xboxone",
+    "switch2",
+    "switch"
+   ],
+   "franquia": null
+  },
+  "steam:3764200": {
+   "plataformas": [
+    "ps5",
+    "pc",
+    "xboxseries",
+    "switch2"
+   ],
+   "franquia": "resident-evil"
+  },
+  "steam:1238860": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360"
+   ],
+   "franquia": "battlefield"
+  },
+  "manual:peter-jackson-s-king-kong-the-official-game-of-the-movie": {
+   "plataformas": [
+    "ps2",
+    "psp",
+    "pc",
+    "xbox360",
+    "xboxclassico",
+    "ds",
+    "gamecube"
+   ],
+   "franquia": null
+  },
+  "steam:200260": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "steamdeck",
+    "xboxone",
+    "xbox360",
+    "switch",
+    "wiiu"
+   ],
+   "franquia": "batman"
+  },
+  "manual:mortal-kombat-shaolin-monks": {
+   "plataformas": [
+    "ps2",
+    "xboxclassico"
+   ],
+   "franquia": "mortal-kombat"
+  },
+  "manual:god-of-war-2005": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psvita"
+   ],
+   "franquia": "god-of-war"
+  },
+  "manual:urban-chaos-riot-response": {
+   "plataformas": [
+    "ps2",
+    "xboxclassico"
+   ],
+   "franquia": "urban-chaos"
+  },
+  "manual:red-dead-revolver": {
+   "plataformas": [
+    "ps4",
+    "ps2",
+    "xboxclassico"
+   ],
+   "franquia": "red-dead"
+  },
+  "manual:guitar-hero-aerosmith": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "pc",
+    "xbox360",
+    "wii"
+   ],
+   "franquia": "guitar-hero"
+  },
+  "manual:guitar-hero-5": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "xbox360",
+    "wii"
+   ],
+   "franquia": "guitar-hero"
+  },
+  "manual:medal-of-honor-vanguard": {
+   "plataformas": [
+    "ps2",
+    "wii"
+   ],
+   "franquia": "medal-of-honor"
+  },
+  "steam:1196590": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "steamdeck",
+    "xboxseries",
+    "xboxone",
+    "switch2",
+    "switch",
+    "celular"
+   ],
+   "franquia": "resident-evil"
+  },
+  "steam:3768760": {
+   "plataformas": [
+    "ps5",
+    "pc",
+    "xboxseries",
+    "switch2"
+   ],
+   "franquia": "james-bond-007"
+  },
+  "steam:21690": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "switch"
+   ],
+   "franquia": "resident-evil"
+  },
+  "manual:ghost-rider": {
+   "plataformas": [
+    "ps2",
+    "psp",
+    "gameboy"
+   ],
+   "franquia": null
+  },
+  "manual:burnout-3-takedown": {
+   "plataformas": [
+    "ps2",
+    "xboxclassico"
+   ],
+   "franquia": "burnout"
+  },
+  "steam:1030830": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360"
+   ],
+   "franquia": "mafia"
+  },
+  "steam:35140": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "steamdeck",
+    "xboxone",
+    "xbox360",
+    "switch"
+   ],
+   "franquia": "batman"
+  },
+  "manual:uncharted-drake-s-fortune": {
+   "plataformas": [
+    "ps4",
+    "ps3"
+   ],
+   "franquia": "uncharted"
+  },
+  "manual:x-men-origins-wolverine": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "xbox360",
+    "wii",
+    "ds",
+    "celular"
+   ],
+   "franquia": "x-men"
+  },
+  "manual:guitar-hero-metallica": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "xbox360",
+    "wii"
+   ],
+   "franquia": "guitar-hero"
+  },
+  "manual:guitar-hero-warriors-of-rock": {
+   "plataformas": [
+    "ps3",
+    "xbox360",
+    "wii"
+   ],
+   "franquia": "guitar-hero"
+  },
+  "manual:mortal-kombat-armageddon": {
+   "plataformas": [
+    "ps2",
+    "xboxclassico",
+    "wii"
+   ],
+   "franquia": "mortal-kombat"
+  },
+  "manual:devil-may-cry-2": {
+   "plataformas": [
+    "ps4",
+    "ps2",
+    "pc",
+    "xboxone",
+    "switch"
+   ],
+   "franquia": "devil-may-cry"
+  },
+  "steam:4423180": {
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico"
+   ],
+   "franquia": "area-51"
+  },
+  "manual:guitar-hero-smash-hits": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "xbox360",
+    "wii"
+   ],
+   "franquia": "guitar-hero"
+  },
+  "manual:mercenaries-2-world-in-flames": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "pc",
+    "xbox360"
+   ],
+   "franquia": "mercenaries"
+  },
+  "manual:secret-service": {
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xbox360"
+   ],
+   "franquia": null
+  },
+  "manual:x-men-origins-wolverine-uncaged-edition": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "xbox360",
+    "wii",
+    "ds",
+    "celular"
+   ],
+   "franquia": "x-men"
+  },
+  "manual:james-bond-007-quantum-of-solace": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "pc",
+    "xbox360",
+    "wii",
+    "ds"
+   ],
+   "franquia": "james-bond-007"
+  },
+  "steam:1449280": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "steamdeck",
+    "xboxone",
+    "xbox360",
+    "switch",
+    "wii",
+    "ds"
+   ],
+   "franquia": "ghostbusters"
+  },
+  "manual:need-for-speed-carbon": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "xbox360",
+    "xboxclassico",
+    "wii",
+    "gamecube"
+   ],
+   "franquia": "need-for-speed"
+  },
+  "steam:1715130": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "switch"
+   ],
+   "franquia": "crysis"
+  },
+  "manual:marvel-vs-capcom-3-fate-of-two-worlds": {
+   "plataformas": [
+    "ps3",
+    "xbox360"
+   ],
+   "franquia": "marvel-vs-capcom"
+  },
+  "steam:357190": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "psvita",
+    "pc",
+    "steamdeck",
+    "xboxone",
+    "xbox360"
+   ],
+   "franquia": "marvel-vs-capcom"
+  },
+  "steam:10150": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360"
+   ],
+   "franquia": "prototype"
+  },
+  "steam:19680": {
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360"
+   ],
+   "franquia": "alice"
+  },
+  "manual:infamous": {
+   "plataformas": [
+    "ps3"
+   ],
+   "franquia": "infamous"
+  },
+  "steam:268050": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "steamdeck",
+    "xboxone",
+    "xbox360"
+   ],
+   "franquia": "the-evil-within"
+  },
+  "manual:mortal-kombat": {
+   "plataformas": [
+    "ps3",
+    "psvita",
+    "pc",
+    "xbox360"
+   ],
+   "franquia": "mortal-kombat"
+  },
+  "steam:242700": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "steamdeck",
+    "xbox360",
+    "wiiu",
+    "celular"
+   ],
+   "franquia": "injustice"
+  },
+  "steam:1238820": {
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360"
+   ],
+   "franquia": "battlefield"
+  },
+  "steam:311340": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "steamdeck",
+    "xboxone",
+    "xbox360"
+   ],
+   "franquia": "metal-gear"
+  },
+  "steam:21000": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "steamdeck",
+    "xboxone",
+    "xbox360",
+    "wii",
+    "ds"
+   ],
+   "franquia": "lego-batman"
+  },
+  "steam:209000": {
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360",
+    "wiiu"
+   ],
+   "franquia": "batman"
+  },
+  "manual:god-of-war-iii": {
+   "plataformas": [
+    "ps4",
+    "ps3"
+   ],
+   "franquia": "god-of-war"
+  },
+  "steam:241930": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "steamdeck",
+    "xboxone",
+    "xbox360"
+   ],
+   "franquia": "terra-media"
+  },
+  "steam:32440": {
+   "plataformas": [
+    "ps3",
+    "pc",
+    "steamdeck",
+    "xbox360",
+    "wii",
+    "ds",
+    "celular"
+   ],
+   "franquia": "lego-star-wars"
+  },
+  "steam:42680": {
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360",
+    "wii"
+   ],
+   "franquia": "call-of-duty"
+  },
+  "steam:298110": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360"
+   ],
+   "franquia": "far-cry"
+  },
+  "steam:243470": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "wiiu"
+   ],
+   "franquia": "watch-dogs"
+  },
+  "steam:7940": {
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360",
+    "ds"
+   ],
+   "franquia": "call-of-duty"
+  },
+  "steam:287700": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360"
+   ],
+   "franquia": "metal-gear"
+  },
+  "steam:911400": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "switch",
+    "wiiu"
+   ],
+   "franquia": "assassins-creed"
+  },
+  "steam:10180": {
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360"
+   ],
+   "franquia": "call-of-duty"
+  },
+  "steam:1265920": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "switch",
+    "celular"
+   ],
+   "franquia": "life-is-strange"
+  },
+  "steam:203160": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "steamdeck",
+    "xboxone",
+    "xbox360",
+    "switch2",
+    "switch"
+   ],
+   "franquia": "tomb-raider"
+  },
+  "steam:1547000": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "ps3",
+    "ps2",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "xbox360",
+    "xboxclassico",
+    "switch",
+    "celular"
+   ],
+   "franquia": "gta"
+  },
+  "steam:3240220": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "xbox360"
+   ],
+   "franquia": "gta"
+  },
+  "manual:fifa-soccer-13": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psvita",
+    "psp",
+    "pc",
+    "xbox360",
+    "wiiu",
+    "wii",
+    "3ds"
+   ],
+   "franquia": "fifa"
+  },
+  "manual:zathura": {
+   "plataformas": [
+    "ps2",
+    "xboxclassico"
+   ],
+   "franquia": null
+  },
+  "steam:1172380": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone"
+   ],
+   "franquia": "star-wars"
+  },
+  "manual:jumper-griffin-s-story": {
+   "plataformas": [
+    "ps2",
+    "xbox360",
+    "wii"
+   ],
+   "franquia": null
+  },
+  "manual:fifa-14": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "ps2",
+    "psvita",
+    "psp",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "wii"
+   ],
+   "franquia": "fifa"
+  },
+  "manual:x-men-the-official-game": {
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xbox360",
+    "xboxclassico",
+    "ds",
+    "gamecube",
+    "gameboy"
+   ],
+   "franquia": "x-men"
+  },
+  "manual:sega-genesis-collection": {
+   "plataformas": [
+    "ps2",
+    "psp"
+   ],
+   "franquia": null
+  },
+  "manual:one-piece-pirates-carnival": {
+   "plataformas": [
+    "ps2",
+    "gamecube"
+   ],
+   "franquia": "one-piece"
+  },
+  "manual:g-i-joe-the-rise-of-cobra": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psp",
+    "xbox360",
+    "wii",
+    "ds"
+   ],
+   "franquia": "gi-joe"
+  },
+  "manual:mx-unleashed": {
+   "plataformas": [
+    "ps2",
+    "xboxclassico"
+   ],
+   "franquia": "mx-vs-atv"
+  },
+  "manual:tna-impact": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "xbox360"
+   ],
+   "franquia": null
+  },
+  "steam:7010": {
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico"
+   ],
+   "franquia": null
+  },
+  "manual:the-suffering-ties-that-bind": {
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico"
+   ],
+   "franquia": "the-suffering"
+  },
+  "manual:spider-man-web-of-shadows-amazing-allies-edition": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "xbox360",
+    "wii",
+    "ds"
+   ],
+   "franquia": "spider-man"
+  },
+  "manual:zatch-bell-mamodo-battles": {
+   "plataformas": [
+    "ps2",
+    "gamecube"
+   ],
+   "franquia": "zatch-bell"
+  },
+  "manual:x2-wolverine-s-revenge": {
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico",
+    "gamecube",
+    "gameboy"
+   ],
+   "franquia": "x-men"
+  },
+  "manual:one-piece-grand-adventure": {
+   "plataformas": [
+    "ps2",
+    "gamecube"
+   ],
+   "franquia": "one-piece"
+  },
+  "manual:van-helsing": {
+   "plataformas": [
+    "ps2",
+    "xboxclassico",
+    "gameboy"
+   ],
+   "franquia": null
+  },
+  "manual:power-rangers-super-legends": {
+   "plataformas": [
+    "ps2",
+    "pc",
+    "ds"
+   ],
+   "franquia": "power-rangers"
+  },
+  "manual:marvel-ultimate-alliance": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "xboxclassico",
+    "wii",
+    "gameboy"
+   ],
+   "franquia": "marvel-ultimate-alliance"
+  },
+  "manual:jackass-the-game": {
+   "plataformas": [
+    "ps2",
+    "psp",
+    "ds"
+   ],
+   "franquia": null
+  },
+  "manual:james-bond-007-from-russia-with-love": {
+   "plataformas": [
+    "ps2",
+    "psp",
+    "xboxclassico",
+    "gamecube"
+   ],
+   "franquia": "james-bond-007"
+  },
+  "manual:star-wars-the-clone-wars": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "ps2",
+    "xboxclassico",
+    "gamecube"
+   ],
+   "franquia": "star-wars"
+  },
+  "manual:justice-league-heroes": {
+   "plataformas": [
+    "ps2",
+    "psp",
+    "xboxclassico",
+    "ds"
+   ],
+   "franquia": "liga-da-justica"
+  },
+  "manual:spider-man-3": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "xbox360",
+    "wii",
+    "ds",
+    "gameboy",
+    "celular"
+   ],
+   "franquia": "spider-man"
+  },
+  "manual:burnout-dominator": {
+   "plataformas": [
+    "ps2",
+    "psp"
+   ],
+   "franquia": "burnout"
+  },
+  "manual:total-overdose-a-gunslinger-s-tale-in-mexico": {
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico"
+   ],
+   "franquia": null
+  },
+  "manual:ace-combat-5-the-unsung-war": {
+   "plataformas": [
+    "ps4",
+    "ps2"
+   ],
+   "franquia": "ace-combat"
+  },
+  "manual:x-men-legends-ii-rise-of-apocalypse": {
+   "plataformas": [
+    "ps2",
+    "psp",
+    "pc",
+    "xboxclassico",
+    "gamecube"
+   ],
+   "franquia": "x-men"
+  },
+  "manual:call-of-duty-finest-hour": {
+   "plataformas": [
+    "ps2",
+    "xboxclassico",
+    "gamecube"
+   ],
+   "franquia": "call-of-duty"
+  },
+  "manual:pirates-of-the-caribbean-at-world-s-end": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "xbox360",
+    "wii",
+    "ds"
+   ],
+   "franquia": "piratas-do-caribe"
+  },
+  "manual:call-of-duty-2-big-red-one": {
+   "plataformas": [
+    "ps2",
+    "xboxclassico",
+    "gamecube"
+   ],
+   "franquia": "call-of-duty"
+  },
+  "manual:batman-begins": {
+   "plataformas": [
+    "ps2",
+    "xboxclassico",
+    "gamecube",
+    "gameboy"
+   ],
+   "franquia": "batman"
+  },
+  "manual:the-sims-2-castaway": {
+   "plataformas": [
+    "ps2",
+    "psp",
+    "wii",
+    "ds"
+   ],
+   "franquia": "the-sims"
+  },
+  "manual:naruto-ultimate-ninja-2": {
+   "plataformas": [
+    "ps2"
+   ],
+   "franquia": "naruto"
+  },
+  "manual:the-incredible-hulk": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "pc",
+    "xbox360",
+    "wii",
+    "ds"
+   ],
+   "franquia": "hulk"
+  },
+  "manual:james-bond-007-nightfire": {
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico",
+    "gamecube",
+    "gameboy"
+   ],
+   "franquia": "james-bond-007"
+  },
+  "manual:mortal-kombat-deadly-alliance": {
+   "plataformas": [
+    "ps2",
+    "xboxclassico",
+    "gamecube",
+    "gameboy"
+   ],
+   "franquia": "mortal-kombat"
+  },
+  "manual:enter-the-matrix": {
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico",
+    "gamecube"
+   ],
+   "franquia": "matrix"
+  },
+  "manual:mortal-kombat-deception": {
+   "plataformas": [
+    "ps2",
+    "xboxclassico",
+    "gamecube"
+   ],
+   "franquia": "mortal-kombat"
+  },
+  "manual:def-jam-fight-for-ny": {
+   "plataformas": [
+    "ps2",
+    "psp",
+    "xboxclassico",
+    "gamecube"
+   ],
+   "franquia": "def-jam"
+  },
+  "manual:naruto-ultimate-ninja-3": {
+   "plataformas": [
+    "ps2"
+   ],
+   "franquia": "naruto"
+  },
+  "manual:star-wars-episode-iii-revenge-of-the-sith": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "ps2",
+    "xboxclassico",
+    "ds",
+    "gameboy"
+   ],
+   "franquia": "star-wars"
+  },
+  "manual:marvel-ultimate-alliance-2": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "wii",
+    "ds"
+   ],
+   "franquia": "marvel-ultimate-alliance"
+  },
+  "manual:madagascar": {
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico",
+    "gamecube",
+    "gameboy"
+   ],
+   "franquia": "madagascar"
+  },
+  "manual:marvel-vs-capcom-2-new-age-of-heroes": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "ps3",
+    "ps2",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "xbox360",
+    "xboxclassico",
+    "switch",
+    "celular",
+    "arcade"
+   ],
+   "franquia": "marvel-vs-capcom"
+  },
+  "steam:13530": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "pc",
+    "xboxclassico",
+    "wii",
+    "gamecube"
+   ],
+   "franquia": "prince-of-persia"
+  },
+  "steam:13500": {
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "pc",
+    "xboxclassico",
+    "gamecube",
+    "celular"
+   ],
+   "franquia": "prince-of-persia"
+  },
+  "manual:star-wars-battlefront-ii": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "ps2",
+    "psp",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "xboxclassico",
+    "switch"
+   ],
+   "franquia": "star-wars"
+  },
+  "manual:devil-may-cry": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "ps2",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "switch"
+   ],
+   "franquia": "devil-may-cry"
+  },
+  "steam:4384550": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone"
+   ],
+   "franquia": "call-of-duty"
+  },
+  "steam:1985810": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone"
+   ],
+   "franquia": "call-of-duty"
+  },
+  "steam:311210": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360"
+   ],
+   "franquia": "call-of-duty"
+  },
+  "steam:42700": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "ps3",
+    "pc",
+    "xbox360",
+    "wii",
+    "ds"
+   ],
+   "franquia": "call-of-duty"
+  },
+  "steam:3669870": {
+   "plataformas": [
+    "ps5",
+    "pc",
+    "xboxseries"
+   ],
+   "franquia": "alan-wake-control"
+  },
+  "steam:870780": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "steamdeck",
+    "xboxseries",
+    "xboxone"
+   ],
+   "franquia": "alan-wake-control"
+  },
+  "steam:2322010": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "steamdeck"
+   ],
+   "franquia": "god-of-war"
+  },
+  "steam:222480": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "steamdeck",
+    "xboxone",
+    "xbox360",
+    "switch",
+    "wiiu",
+    "3ds"
+   ],
+   "franquia": "resident-evil"
+  },
+  "steam:202170": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360"
+   ],
+   "franquia": null
+  },
+  "steam:3321460": {
+   "plataformas": [
+    "ps5",
+    "pc",
+    "xboxseries"
+   ],
+   "franquia": null
+  },
+  "steam:287290": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "psvita",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "switch"
+   ],
+   "franquia": "resident-evil"
+  },
+  "steam:329050": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360"
+   ],
+   "franquia": "devil-may-cry"
+  },
+  "steam:304240": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "steamdeck",
+    "xboxone",
+    "xbox360",
+    "switch",
+    "wii",
+    "gamecube"
+   ],
+   "franquia": "resident-evil"
+  },
+  "steam:208650": {
+   "plataformas": [
+    "ps4",
+    "pc",
+    "steamdeck",
+    "xboxone",
+    "switch"
+   ],
+   "franquia": "batman"
+  },
+  "steam:108710": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "steamdeck",
+    "xboxseries",
+    "xboxone",
+    "xbox360",
+    "switch"
+   ],
+   "franquia": "alan-wake-control"
+  },
+  "steam:631510": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360"
+   ],
+   "franquia": "devil-may-cry"
+  },
+  "steam:1790600": {
+   "plataformas": [
+    "ps5",
+    "pc",
+    "xboxseries",
+    "switch2",
+    "switch"
+   ],
+   "franquia": "dragon-ball"
+  },
+  "steam:201810": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "steamdeck",
+    "xboxone",
+    "xbox360"
+   ],
+   "franquia": "wolfenstein"
+  },
+  "steam:221040": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "steamdeck",
+    "xboxone",
+    "xbox360",
+    "switch"
+   ],
+   "franquia": "resident-evil"
+  },
+  "steam:292030": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "steamdeck",
+    "xboxseries",
+    "xboxone",
+    "switch"
+   ],
+   "franquia": "the-witcher"
+  },
+  "steam:234140": {
+   "plataformas": [
+    "ps4",
+    "pc",
+    "steamdeck",
+    "xboxone"
+   ],
+   "franquia": "mad-max"
+  },
+  "steam:990080": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "steamdeck",
+    "xboxseries",
+    "xboxone",
+    "switch2",
+    "switch"
+   ],
+   "franquia": "harry-potter"
+  },
+  "manual:alan-wake-ii": {
+   "plataformas": [
+    "ps5",
+    "pc",
+    "xboxseries"
+   ],
+   "franquia": "alan-wake-control"
+  },
+  "manual:deadpool": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360"
+   ],
+   "franquia": null
+  },
+  "manual:the-last-of-us-left-behind": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "ps3",
+    "pc"
+   ],
+   "franquia": "the-last-of-us"
+  },
+  "steam:238010": {
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360",
+    "wiiu"
+   ],
+   "franquia": "deus-ex"
+  },
+  "steam:110800": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "switch"
+   ],
+   "franquia": null
+  },
+  "steam:220440": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "steamdeck",
+    "xboxone",
+    "xbox360"
+   ],
+   "franquia": "devil-may-cry"
+  },
+  "manual:metal-gear-solid-4-guns-of-the-patriots": {
+   "plataformas": [
+    "ps3"
+   ],
+   "franquia": "metal-gear"
+  },
+  "steam:214490": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "steamdeck",
+    "xboxone",
+    "xbox360",
+    "switch",
+    "celular"
+   ],
+   "franquia": "alien"
+  },
+  "steam:960910": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "steamdeck"
+   ],
+   "franquia": null
+  },
+  "steam:8850": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "switch"
+   ],
+   "franquia": "bioshock"
+  },
+  "steam:460790": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "steamdeck",
+    "xboxone",
+    "xbox360",
+    "switch",
+    "wiiu"
+   ],
+   "franquia": "bayonetta"
+  },
+  "steam:201870": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "switch"
+   ],
+   "franquia": "assassins-creed"
+  },
+  "steam:213670": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "steamdeck",
+    "xboxone",
+    "xbox360",
+    "switch"
+   ],
+   "franquia": "south-park"
+  },
+  "steam:48190": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "switch"
+   ],
+   "franquia": "assassins-creed"
+  },
+  "steam:235460": {
+   "plataformas": [
+    "ps3",
+    "pc",
+    "steamdeck",
+    "xbox360"
+   ],
+   "franquia": "metal-gear"
+  },
+  "manual:assassin-s-creed": {
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360"
+   ],
+   "franquia": "assassins-creed"
+  },
+  "steam:2668510": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "xbox360",
+    "switch2",
+    "switch",
+    "celular"
+   ],
+   "franquia": "red-dead"
+  },
+  "steam:8870": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "steamdeck",
+    "xboxone",
+    "xbox360",
+    "switch"
+   ],
+   "franquia": "bioshock"
+  },
+  "steam:33230": {
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "switch"
+   ],
+   "franquia": "assassins-creed"
+  },
+  "steam:1903340": {
+   "plataformas": [
+    "ps5",
+    "pc",
+    "steamdeck",
+    "xboxseries"
+   ],
+   "franquia": null
+  },
+  "steam:2416450": {
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "steamdeck",
+    "xboxseries",
+    "xboxone",
+    "switch"
+   ],
+   "franquia": null
+  },
+  "steam:3357650": {
+   "plataformas": [
+    "ps5",
+    "pc",
+    "steamdeck",
+    "xboxseries",
+    "switch2"
+   ],
+   "franquia": null
+  }
+ },
+ "franquias": {
+  "metal-gear": {
+   "nome": "Metal Gear",
+   "jogos": [
+    {
+     "titulo": "Metal Gear",
+     "ano": 1987,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Metal Gear 2: Solid Snake",
+     "ano": 1990,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Metal Gear Solid",
+     "ano": 1998,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Metal Gear Solid 2: Sons of Liberty",
+     "ano": 2001,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Metal Gear Solid 3: Snake Eater",
+     "ano": 2004,
+     "chave": "manual:metal-gear-solid-3-snake-eater",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/b3/Mgs3box.jpg"
+    },
+    {
+     "titulo": "Metal Gear Solid 4: Guns of the Patriots",
+     "ano": 2008,
+     "chave": "manual:metal-gear-solid-4-guns-of-the-patriots",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/4/4b/Mgs4us_cover_small.jpg"
+    },
+    {
+     "titulo": "Metal Gear Solid: Peace Walker",
+     "ano": 2010,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Metal Gear Rising: Revengeance",
+     "ano": 2013,
+     "chave": "steam:235460",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/235460/library_600x900.jpg"
+    },
+    {
+     "titulo": "Metal Gear Solid V: Ground Zeroes",
+     "ano": 2014,
+     "chave": "steam:311340",
+     "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/311340/header.jpg?t=1718869217"
+    },
+    {
+     "titulo": "Metal Gear Solid V: The Phantom Pain",
+     "ano": 2015,
+     "chave": "steam:287700",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/287700/library_600x900.jpg"
+    },
+    {
+     "titulo": "Metal Gear Solid Δ: Snake Eater",
+     "ano": 2025,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "god-of-war": {
+   "nome": "God of War",
+   "jogos": [
+    {
+     "titulo": "God of War",
+     "ano": 2005,
+     "chave": "manual:god-of-war-2005",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/b5/God_of_War_%282005%29_cover.jpg"
+    },
+    {
+     "titulo": "God of War II",
+     "ano": 2007,
+     "chave": "manual:god-of-war-ii",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/25/God_of_War_II_cover.jpg"
+    },
+    {
+     "titulo": "God of War: Chains of Olympus",
+     "ano": 2008,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "God of War III",
+     "ano": 2010,
+     "chave": "manual:god-of-war-iii",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/8b/God_of_War_III_cover_art.jpg"
+    },
+    {
+     "titulo": "God of War: Ghost of Sparta",
+     "ano": 2010,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "God of War: Ascension",
+     "ano": 2013,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "God of War",
+     "ano": 2018,
+     "chave": "steam:1593500",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/library_600x900.jpg"
+    },
+    {
+     "titulo": "God of War: Ragnarök",
+     "ano": 2022,
+     "chave": "steam:2322010",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/library_600x900.jpg"
+    }
+   ]
+  },
+  "resident-evil": {
+   "nome": "Resident Evil",
+   "jogos": [
+    {
+     "titulo": "Resident Evil",
+     "ano": 1996,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Resident Evil 2",
+     "ano": 1998,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Resident Evil 3: Nemesis",
+     "ano": 1999,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Resident Evil Code: Veronica",
+     "ano": 2000,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Resident Evil (Remake)",
+     "ano": 2002,
+     "chave": "steam:304240",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/304240/library_600x900.jpg"
+    },
+    {
+     "titulo": "Resident Evil Zero",
+     "ano": 2002,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/339340/library_600x900.jpg"
+    },
+    {
+     "titulo": "Resident Evil 4",
+     "ano": 2005,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Resident Evil 5",
+     "ano": 2009,
+     "chave": "steam:21690",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/21690/library_600x900.jpg"
+    },
+    {
+     "titulo": "Resident Evil: Revelations",
+     "ano": 2012,
+     "chave": "steam:222480",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/222480/library_600x900.jpg"
+    },
+    {
+     "titulo": "Resident Evil 6",
+     "ano": 2012,
+     "chave": "steam:221040",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/221040/library_600x900.jpg"
+    },
+    {
+     "titulo": "Resident Evil: Revelations 2",
+     "ano": 2015,
+     "chave": "steam:287290",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/287290/library_600x900.jpg"
+    },
+    {
+     "titulo": "Resident Evil 7: Biohazard",
+     "ano": 2017,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/418370/library_600x900.jpg"
+    },
+    {
+     "titulo": "Resident Evil 2 (Remake)",
+     "ano": 2019,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/883710/library_600x900.jpg"
+    },
+    {
+     "titulo": "Resident Evil 3 (Remake)",
+     "ano": 2020,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/952060/library_600x900.jpg"
+    },
+    {
+     "titulo": "Resident Evil Village",
+     "ano": 2021,
+     "chave": "steam:1196590",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1196590/library_600x900.jpg"
+    },
+    {
+     "titulo": "Resident Evil 4 (Remake)",
+     "ano": 2023,
+     "chave": "steam:2050650",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/library_600x900.jpg"
+    },
+    {
+     "titulo": "Resident Evil Requiem",
+     "ano": 2026,
+     "chave": "steam:3764200",
+     "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1798076642"
+    }
+   ]
+  },
+  "devil-may-cry": {
+   "nome": "Devil May Cry",
+   "jogos": [
+    {
+     "titulo": "Devil May Cry",
+     "ano": 2001,
+     "chave": "manual:devil-may-cry",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/1/1e/DMC1FrontCover.jpg"
+    },
+    {
+     "titulo": "Devil May Cry 2",
+     "ano": 2003,
+     "chave": "manual:devil-may-cry-2",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/b0/DMC2FrontCover.jpg"
+    },
+    {
+     "titulo": "Devil May Cry 3: Dante's Awakening",
+     "ano": 2005,
+     "chave": "manual:devil-may-cry-3-dante-s-awakening",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/7/76/Devil_May_Cry_3_boxshot.jpg"
+    },
+    {
+     "titulo": "Devil May Cry 4",
+     "ano": 2008,
+     "chave": "steam:329050",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/329050/library_600x900.jpg"
+    },
+    {
+     "titulo": "Devil May Cry HD Collection",
+     "ano": 2012,
+     "chave": "steam:631510",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/631510/library_600x900.jpg"
+    },
+    {
+     "titulo": "DmC: Devil May Cry",
+     "ano": 2013,
+     "chave": "steam:220440",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/220440/library_600x900.jpg"
+    },
+    {
+     "titulo": "Devil May Cry 5",
+     "ano": 2019,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/601150/library_600x900.jpg"
+    }
+   ]
+  },
+  "assassins-creed": {
+   "nome": "Assassin's Creed",
+   "jogos": [
+    {
+     "titulo": "Assassin's Creed",
+     "ano": 2007,
+     "chave": "manual:assassin-s-creed",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/5/52/Assassin%27s_Creed.jpg"
+    },
+    {
+     "titulo": "Assassin's Creed II",
+     "ano": 2009,
+     "chave": "steam:33230",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/33230/library_600x900.jpg"
+    },
+    {
+     "titulo": "Assassin's Creed Brotherhood",
+     "ano": 2010,
+     "chave": "steam:48190",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/48190/library_600x900.jpg"
+    },
+    {
+     "titulo": "Assassin's Creed Revelations",
+     "ano": 2011,
+     "chave": "steam:201870",
+     "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201870/header.jpg?t=1739176298"
+    },
+    {
+     "titulo": "Assassin's Creed III",
+     "ano": 2012,
+     "chave": "steam:911400",
+     "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/911400/header.jpg?t=1786631735"
+    },
+    {
+     "titulo": "Assassin's Creed IV: Black Flag",
+     "ano": 2013,
+     "chave": "steam:242050",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/242050/library_600x900.jpg"
+    },
+    {
+     "titulo": "Assassin's Creed Rogue",
+     "ano": 2014,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/311560/library_600x900.jpg"
+    },
+    {
+     "titulo": "Assassin's Creed Unity",
+     "ano": 2014,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/289650/library_600x900.jpg"
+    },
+    {
+     "titulo": "Assassin's Creed Syndicate",
+     "ano": 2015,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/368500/library_600x900.jpg"
+    },
+    {
+     "titulo": "Assassin's Creed Origins",
+     "ano": 2017,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/582160/library_600x900.jpg"
+    },
+    {
+     "titulo": "Assassin's Creed Odyssey",
+     "ano": 2018,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/812140/library_600x900.jpg"
+    },
+    {
+     "titulo": "Assassin's Creed Valhalla",
+     "ano": 2020,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/2208920/library_600x900.jpg"
+    },
+    {
+     "titulo": "Assassin's Creed Mirage",
+     "ano": 2023,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/3035570/library_600x900.jpg"
+    },
+    {
+     "titulo": "Assassin's Creed Shadows",
+     "ano": 2025,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/3159330/library_600x900.jpg"
+    }
+   ]
+  },
+  "gta": {
+   "nome": "Grand Theft Auto",
+   "jogos": [
+    {
+     "titulo": "Grand Theft Auto",
+     "ano": 1997,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Grand Theft Auto 2",
+     "ano": 1999,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Grand Theft Auto III",
+     "ano": 2001,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1546970/library_600x900.jpg"
+    },
+    {
+     "titulo": "Grand Theft Auto: Vice City",
+     "ano": 2002,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1546990/library_600x900.jpg"
+    },
+    {
+     "titulo": "Grand Theft Auto: San Andreas",
+     "ano": 2004,
+     "chave": "steam:1547000",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1547000/library_600x900.jpg"
+    },
+    {
+     "titulo": "Grand Theft Auto: Liberty City Stories",
+     "ano": 2005,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Grand Theft Auto: Vice City Stories",
+     "ano": 2006,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Grand Theft Auto IV",
+     "ano": 2008,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/12210/library_600x900.jpg"
+    },
+    {
+     "titulo": "Grand Theft Auto: Chinatown Wars",
+     "ano": 2009,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Grand Theft Auto V",
+     "ano": 2013,
+     "chave": "steam:3240220",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/3240220/library_600x900.jpg"
+    },
+    {
+     "titulo": "Grand Theft Auto VI",
+     "ano": 2026,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "uncharted": {
+   "nome": "Uncharted",
+   "jogos": [
+    {
+     "titulo": "Uncharted: Drake's Fortune",
+     "ano": 2007,
+     "chave": "manual:uncharted-drake-s-fortune",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/5/5b/Uncharted_Drake%27s_Fortune.jpg"
+    },
+    {
+     "titulo": "Uncharted 2: Among Thieves",
+     "ano": 2009,
+     "chave": "manual:uncharted-2-among-thieves",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/7/7b/Uncharted_2_box_artwork.jpg"
+    },
+    {
+     "titulo": "Uncharted 3: Drake's Deception",
+     "ano": 2011,
+     "chave": "manual:uncharted-3-drake-s-deception",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/0/02/Uncharted_3_Boxart.jpg"
+    },
+    {
+     "titulo": "Uncharted: Golden Abyss",
+     "ano": 2011,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Uncharted 4: A Thief's End",
+     "ano": 2016,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1659420/library_600x900.jpg"
+    },
+    {
+     "titulo": "Uncharted: The Lost Legacy",
+     "ano": 2017,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "the-last-of-us": {
+   "nome": "The Last of Us",
+   "jogos": [
+    {
+     "titulo": "The Last of Us",
+     "ano": 2013,
+     "chave": "steam:1888930",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1888930/library_600x900.jpg"
+    },
+    {
+     "titulo": "The Last of Us: Left Behind",
+     "ano": 2014,
+     "chave": "manual:the-last-of-us-left-behind",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/e/ed/The_Last_of_Us_Left_Behind_cover.jpg"
+    },
+    {
+     "titulo": "The Last of Us Part II",
+     "ano": 2020,
+     "chave": "steam:2531310",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/2531310/library_600x900.jpg"
+    }
+   ]
+  },
+  "death-stranding": {
+   "nome": "Death Stranding",
+   "jogos": [
+    {
+     "titulo": "Death Stranding",
+     "ano": 2019,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1190460/library_600x900.jpg"
+    },
+    {
+     "titulo": "Death Stranding 2: On the Beach",
+     "ano": 2025,
+     "chave": "steam:3280350",
+     "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3280350/1266abeab73d1b42910c7eca5a77538c8dbe0a0c/header.jpg?t=1797959695"
+    }
+   ]
+  },
+  "call-of-duty": {
+   "nome": "Call of Duty",
+   "jogos": [
+    {
+     "titulo": "Call of Duty",
+     "ano": 2003,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/2620/library_600x900.jpg"
+    },
+    {
+     "titulo": "Call of Duty: Finest Hour",
+     "ano": 2004,
+     "chave": "manual:call-of-duty-finest-hour",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/3/31/Codfhbox.jpg"
+    },
+    {
+     "titulo": "Call of Duty 2",
+     "ano": 2005,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/2630/library_600x900.jpg"
+    },
+    {
+     "titulo": "Call of Duty 2: Big Red One",
+     "ano": 2005,
+     "chave": "manual:call-of-duty-2-big-red-one",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/c/c9/Cod2bre.jpg"
+    },
+    {
+     "titulo": "Call of Duty 3",
+     "ano": 2006,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Call of Duty 4: Modern Warfare",
+     "ano": 2007,
+     "chave": "steam:7940",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/7940/library_600x900.jpg"
+    },
+    {
+     "titulo": "Call of Duty: World at War",
+     "ano": 2008,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/10090/library_600x900.jpg"
+    },
+    {
+     "titulo": "Call of Duty: Modern Warfare 2",
+     "ano": 2009,
+     "chave": "steam:10180",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/10180/library_600x900.jpg"
+    },
+    {
+     "titulo": "Call of Duty: Black Ops",
+     "ano": 2010,
+     "chave": "steam:42700",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/42700/library_600x900.jpg"
+    },
+    {
+     "titulo": "Call of Duty: Modern Warfare 3",
+     "ano": 2011,
+     "chave": "steam:42680",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/42680/library_600x900.jpg"
+    },
+    {
+     "titulo": "Call of Duty: Black Ops II",
+     "ano": 2012,
+     "chave": "steam:202970",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/202970/library_600x900.jpg"
+    },
+    {
+     "titulo": "Call of Duty: Ghosts",
+     "ano": 2013,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/209160/library_600x900.jpg"
+    },
+    {
+     "titulo": "Call of Duty: Advanced Warfare",
+     "ano": 2014,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/209660/header.jpg"
+    },
+    {
+     "titulo": "Call of Duty: Black Ops III",
+     "ano": 2015,
+     "chave": "steam:311210",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/311210/library_600x900.jpg"
+    },
+    {
+     "titulo": "Call of Duty: Infinite Warfare",
+     "ano": 2016,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/292730/library_600x900.jpg"
+    },
+    {
+     "titulo": "Call of Duty: WWII",
+     "ano": 2017,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/476600/library_600x900.jpg"
+    },
+    {
+     "titulo": "Call of Duty: Black Ops 4",
+     "ano": 2018,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Call of Duty: Modern Warfare",
+     "ano": 2019,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Call of Duty: Black Ops Cold War",
+     "ano": 2020,
+     "chave": "steam:1985810",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1985810/library_600x900.jpg"
+    },
+    {
+     "titulo": "Call of Duty: Vanguard",
+     "ano": 2021,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Call of Duty: Modern Warfare II",
+     "ano": 2022,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1938090/library_600x900.jpg"
+    },
+    {
+     "titulo": "Call of Duty: Modern Warfare III",
+     "ano": 2023,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Call of Duty: Black Ops 6",
+     "ano": 2024,
+     "chave": "steam:4384550",
+     "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4384550/836828b783fc1208664d6c3f9fe88e9abf060813/header.jpg?t=1783699904"
+    },
+    {
+     "titulo": "Call of Duty: Black Ops 7",
+     "ano": 2025,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "battlefield": {
+   "nome": "Battlefield",
+   "jogos": [
+    {
+     "titulo": "Battlefield 1942",
+     "ano": 2002,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Battlefield Vietnam",
+     "ano": 2004,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Battlefield 2",
+     "ano": 2005,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Battlefield: Bad Company",
+     "ano": 2008,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Battlefield: Bad Company 2",
+     "ano": 2010,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Battlefield 3",
+     "ano": 2011,
+     "chave": "steam:1238820",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1238820/library_600x900.jpg"
+    },
+    {
+     "titulo": "Battlefield 4",
+     "ano": 2013,
+     "chave": "steam:1238860",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1238860/library_600x900.jpg"
+    },
+    {
+     "titulo": "Battlefield Hardline",
+     "ano": 2015,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Battlefield 1",
+     "ano": 2016,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Battlefield V",
+     "ano": 2018,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Battlefield 2042",
+     "ano": 2021,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1517290/library_600x900.jpg"
+    },
+    {
+     "titulo": "Battlefield 6",
+     "ano": 2025,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "far-cry": {
+   "nome": "Far Cry",
+   "jogos": [
+    {
+     "titulo": "Far Cry",
+     "ano": 2004,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/13520/header.jpg"
+    },
+    {
+     "titulo": "Far Cry 2",
+     "ano": 2008,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/19900/library_600x900.jpg"
+    },
+    {
+     "titulo": "Far Cry 3",
+     "ano": 2012,
+     "chave": "steam:220240",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/220240/library_600x900.jpg"
+    },
+    {
+     "titulo": "Far Cry 4",
+     "ano": 2014,
+     "chave": "steam:298110",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/298110/library_600x900.jpg"
+    },
+    {
+     "titulo": "Far Cry Primal",
+     "ano": 2016,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/371660/library_600x900.jpg"
+    },
+    {
+     "titulo": "Far Cry 5",
+     "ano": 2018,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/552520/library_600x900.jpg"
+    },
+    {
+     "titulo": "Far Cry New Dawn",
+     "ano": 2019,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/939960/library_600x900.jpg"
+    },
+    {
+     "titulo": "Far Cry 6",
+     "ano": 2021,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/2369390/library_600x900.jpg"
+    }
+   ]
+  },
+  "batman": {
+   "nome": "Batman",
+   "jogos": [
+    {
+     "titulo": "Batman Begins",
+     "ano": 2005,
+     "chave": "manual:batman-begins",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/4/4f/Batman_Begins_Xbox_art.jpg"
+    },
+    {
+     "titulo": "Batman: Arkham Asylum",
+     "ano": 2009,
+     "chave": "steam:35140",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/35140/library_600x900.jpg"
+    },
+    {
+     "titulo": "Batman: Arkham City",
+     "ano": 2011,
+     "chave": "steam:200260",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/200260/library_600x900.jpg"
+    },
+    {
+     "titulo": "Batman: Arkham Origins",
+     "ano": 2013,
+     "chave": "steam:209000",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/209000/library_600x900.jpg"
+    },
+    {
+     "titulo": "Batman: Arkham Knight",
+     "ano": 2015,
+     "chave": "steam:208650",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/208650/library_600x900.jpg"
+    }
+   ]
+  },
+  "lego-batman": {
+   "nome": "LEGO Batman",
+   "jogos": [
+    {
+     "titulo": "LEGO Batman: The Videogame",
+     "ano": 2008,
+     "chave": "steam:21000",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/21000/library_600x900.jpg"
+    },
+    {
+     "titulo": "LEGO Batman 2: DC Super Heroes",
+     "ano": 2012,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/213330/library_600x900.jpg"
+    },
+    {
+     "titulo": "LEGO Batman 3: Beyond Gotham",
+     "ano": 2014,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/313690/library_600x900.jpg"
+    }
+   ]
+  },
+  "lego-star-wars": {
+   "nome": "LEGO Star Wars",
+   "jogos": [
+    {
+     "titulo": "LEGO Star Wars: The Video Game",
+     "ano": 2005,
+     "chave": "manual:lego-star-wars-the-video-game",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/81/Legostarwarsthevideogame.jpg"
+    },
+    {
+     "titulo": "LEGO Star Wars II: The Original Trilogy",
+     "ano": 2006,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "LEGO Star Wars: The Complete Saga",
+     "ano": 2007,
+     "chave": "steam:32440",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/32440/library_600x900.jpg"
+    },
+    {
+     "titulo": "LEGO Star Wars III: The Clone Wars",
+     "ano": 2011,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "LEGO Star Wars: The Force Awakens",
+     "ano": 2016,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/438640/library_600x900.jpg"
+    },
+    {
+     "titulo": "LEGO Star Wars: The Skywalker Saga",
+     "ano": 2022,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/920210/library_600x900.jpg"
+    }
+   ]
+  },
+  "star-wars": {
+   "nome": "Star Wars",
+   "jogos": [
+    {
+     "titulo": "Star Wars: The Clone Wars",
+     "ano": 2002,
+     "chave": "manual:star-wars-the-clone-wars",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/ba/Star_Wars_-_The_Clone_Wars_Coverart.png"
+    },
+    {
+     "titulo": "Star Wars: Battlefront",
+     "ano": 2004,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Star Wars Episode III: Revenge of the Sith",
+     "ano": 2005,
+     "chave": "manual:star-wars-episode-iii-revenge-of-the-sith",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/7/78/Star_Wars_Episode_III_cover.png"
+    },
+    {
+     "titulo": "Star Wars: Battlefront II",
+     "ano": 2005,
+     "chave": "manual:star-wars-battlefront-ii",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/e/ea/StarWarsBattlefront2_PC.jpg"
+    },
+    {
+     "titulo": "Star Wars: The Force Unleashed",
+     "ano": 2008,
+     "chave": "manual:star-wars-the-force-unleashed",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/28/The_Force_Unleashed.jpg"
+    },
+    {
+     "titulo": "Star Wars: The Force Unleashed II",
+     "ano": 2010,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Star Wars Battlefront",
+     "ano": 2015,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Star Wars Battlefront II",
+     "ano": 2017,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Star Wars Jedi: Fallen Order",
+     "ano": 2019,
+     "chave": "steam:1172380",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1172380/library_600x900.jpg"
+    },
+    {
+     "titulo": "Star Wars: Squadrons",
+     "ano": 2020,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1222730/library_600x900.jpg"
+    },
+    {
+     "titulo": "Star Wars Jedi: Survivor",
+     "ano": 2023,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1774580/library_600x900.jpg"
+    },
+    {
+     "titulo": "Star Wars Outlaws",
+     "ano": 2024,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "mortal-kombat": {
+   "nome": "Mortal Kombat",
+   "jogos": [
+    {
+     "titulo": "Mortal Kombat",
+     "ano": 1992,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Mortal Kombat II",
+     "ano": 1993,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Mortal Kombat 3",
+     "ano": 1995,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Mortal Kombat 4",
+     "ano": 1997,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Mortal Kombat: Deadly Alliance",
+     "ano": 2002,
+     "chave": "manual:mortal-kombat-deadly-alliance",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/3/32/MK_Deadly_Alliance_Cover_Art.png"
+    },
+    {
+     "titulo": "Mortal Kombat: Deception",
+     "ano": 2004,
+     "chave": "manual:mortal-kombat-deception",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/29/MK_Deception_Cover_Artwork.jpeg"
+    },
+    {
+     "titulo": "Mortal Kombat: Shaolin Monks",
+     "ano": 2005,
+     "chave": "manual:mortal-kombat-shaolin-monks",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/29/PS2MKSM.JPG"
+    },
+    {
+     "titulo": "Mortal Kombat: Armageddon",
+     "ano": 2006,
+     "chave": "manual:mortal-kombat-armageddon",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/e/e2/MKAPS2.jpg"
+    },
+    {
+     "titulo": "Mortal Kombat vs. DC Universe",
+     "ano": 2008,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Mortal Kombat",
+     "ano": 2011,
+     "chave": "manual:mortal-kombat",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/1/1f/Mortal_Kombat_box_art.png"
+    },
+    {
+     "titulo": "Mortal Kombat X",
+     "ano": 2015,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/307780/library_600x900.jpg"
+    },
+    {
+     "titulo": "Mortal Kombat 11",
+     "ano": 2019,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/976310/library_600x900.jpg"
+    },
+    {
+     "titulo": "Mortal Kombat 1",
+     "ano": 2023,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1971870/library_600x900.jpg"
+    }
+   ]
+  },
+  "guitar-hero": {
+   "nome": "Guitar Hero",
+   "jogos": [
+    {
+     "titulo": "Guitar Hero",
+     "ano": 2005,
+     "chave": "manual:guitar-hero",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/2d/Guitarhero-cover.jpg"
+    },
+    {
+     "titulo": "Guitar Hero II",
+     "ano": 2006,
+     "chave": "manual:guitar-hero-ii",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/83/Guitar_Hero_II.jpg"
+    },
+    {
+     "titulo": "Guitar Hero Encore: Rocks the 80s",
+     "ano": 2007,
+     "chave": "manual:guitar-hero-encore-rocks-the-80s",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/a0/Gh-encore-rocks-the-80s-cover.jpg"
+    },
+    {
+     "titulo": "Guitar Hero III: Legends of Rock",
+     "ano": 2007,
+     "chave": "manual:guitar-hero-iii-legends-of-rock",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/9/93/Guitar-hero-iii-cover-image.jpg"
+    },
+    {
+     "titulo": "Guitar Hero: Aerosmith",
+     "ano": 2008,
+     "chave": "manual:guitar-hero-aerosmith",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/d/dc/Guitar_hero_aerosmith_cover_neutral.jpg"
+    },
+    {
+     "titulo": "Guitar Hero World Tour",
+     "ano": 2008,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Guitar Hero: Metallica",
+     "ano": 2009,
+     "chave": "manual:guitar-hero-metallica",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/1/1f/Guitar_Hero_Metallica.jpg"
+    },
+    {
+     "titulo": "Guitar Hero Smash Hits",
+     "ano": 2009,
+     "chave": "manual:guitar-hero-smash-hits",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/d/dc/Guitar_hero_smash_hits.png"
+    },
+    {
+     "titulo": "Guitar Hero 5",
+     "ano": 2009,
+     "chave": "manual:guitar-hero-5",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/7/77/Guitar_Hero_5_Game_Cover.jpg"
+    },
+    {
+     "titulo": "Guitar Hero: Warriors of Rock",
+     "ano": 2010,
+     "chave": "manual:guitar-hero-warriors-of-rock",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/bb/Guitar_Hero_Warriors_of_Rock_Game_Cover.jpg"
+    },
+    {
+     "titulo": "Guitar Hero Live",
+     "ano": 2015,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "medal-of-honor": {
+   "nome": "Medal of Honor",
+   "jogos": [
+    {
+     "titulo": "Medal of Honor",
+     "ano": 1999,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Medal of Honor: Underground",
+     "ano": 2000,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Medal of Honor: Allied Assault",
+     "ano": 2002,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Medal of Honor: Frontline",
+     "ano": 2002,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Medal of Honor: Rising Sun",
+     "ano": 2003,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Medal of Honor: European Assault",
+     "ano": 2005,
+     "chave": "manual:medal-of-honor-european-assault",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/9/9b/Medal_of_Honor_-_European_Assault_Coverart.jpg"
+    },
+    {
+     "titulo": "Medal of Honor: Vanguard",
+     "ano": 2007,
+     "chave": "manual:medal-of-honor-vanguard",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/87/Medal_of_Honor_Vanguard.jpg"
+    },
+    {
+     "titulo": "Medal of Honor: Airborne",
+     "ano": 2007,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Medal of Honor",
+     "ano": 2010,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Medal of Honor: Warfighter",
+     "ano": 2012,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "need-for-speed": {
+   "nome": "Need for Speed",
+   "jogos": [
+    {
+     "titulo": "The Need for Speed",
+     "ano": 1994,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Need for Speed II",
+     "ano": 1997,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Need for Speed III: Hot Pursuit",
+     "ano": 1998,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Need for Speed: High Stakes",
+     "ano": 1999,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Need for Speed: Porsche Unleashed",
+     "ano": 2000,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Need for Speed: Hot Pursuit 2",
+     "ano": 2002,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Need for Speed: Underground",
+     "ano": 2003,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Need for Speed: Underground 2",
+     "ano": 2004,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Need for Speed: Most Wanted",
+     "ano": 2005,
+     "chave": "manual:need-for-speed-most-wanted",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/8e/Need_for_Speed_Most_Wanted_Box_Art.jpg"
+    },
+    {
+     "titulo": "Need for Speed: Carbon",
+     "ano": 2006,
+     "chave": "manual:need-for-speed-carbon",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/a4/Need_for_Speed_Carbon_Game_Cover.jpg"
+    },
+    {
+     "titulo": "Need for Speed: ProStreet",
+     "ano": 2007,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Need for Speed: Undercover",
+     "ano": 2008,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Need for Speed: Shift",
+     "ano": 2009,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Need for Speed: Hot Pursuit",
+     "ano": 2010,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1328660/library_600x900.jpg"
+    },
+    {
+     "titulo": "Need for Speed: The Run",
+     "ano": 2011,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Need for Speed: Most Wanted",
+     "ano": 2012,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Need for Speed Rivals",
+     "ano": 2013,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Need for Speed",
+     "ano": 2015,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Need for Speed Payback",
+     "ano": 2017,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Need for Speed Heat",
+     "ano": 2019,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1222680/library_600x900.jpg"
+    },
+    {
+     "titulo": "Need for Speed Unbound",
+     "ano": 2022,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1846380/library_600x900.jpg"
+    }
+   ]
+  },
+  "burnout": {
+   "nome": "Burnout",
+   "jogos": [
+    {
+     "titulo": "Burnout",
+     "ano": 2001,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Burnout 2: Point of Impact",
+     "ano": 2002,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Burnout 3: Takedown",
+     "ano": 2004,
+     "chave": "manual:burnout-3-takedown",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/9/93/Burnout_3_-_Takedown_Coverart.jpg"
+    },
+    {
+     "titulo": "Burnout Revenge",
+     "ano": 2005,
+     "chave": "manual:burnout-revenge",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/c/cb/Revenge_boxart.jpg"
+    },
+    {
+     "titulo": "Burnout Dominator",
+     "ano": 2007,
+     "chave": "manual:burnout-dominator",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/e/e1/Burnout_Dominator.jpg"
+    },
+    {
+     "titulo": "Burnout Paradise",
+     "ano": 2008,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1238080/library_600x900.jpg"
+    }
+   ]
+  },
+  "fifa": {
+   "nome": "FIFA / EA Sports FC",
+   "jogos": [
+    {
+     "titulo": "FIFA 10",
+     "ano": 2009,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "FIFA 11",
+     "ano": 2010,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "FIFA 12",
+     "ano": 2011,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "FIFA 13",
+     "ano": 2012,
+     "chave": "manual:fifa-soccer-13",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/5/51/FIFA_13_Global_Cover.jpeg"
+    },
+    {
+     "titulo": "FIFA 14",
+     "ano": 2013,
+     "chave": "manual:fifa-14",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/e/e3/FIFA_14.jpeg"
+    },
+    {
+     "titulo": "FIFA 15",
+     "ano": 2014,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "FIFA 16",
+     "ano": 2015,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "FIFA 17",
+     "ano": 2016,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "FIFA 18",
+     "ano": 2017,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "FIFA 19",
+     "ano": 2018,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "FIFA 20",
+     "ano": 2019,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "FIFA 21",
+     "ano": 2020,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "FIFA 22",
+     "ano": 2021,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1506830/library_600x900.jpg"
+    },
+    {
+     "titulo": "FIFA 23",
+     "ano": 2022,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1811260/library_600x900.jpg"
+    },
+    {
+     "titulo": "EA Sports FC 24",
+     "ano": 2023,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/2195250/library_600x900.jpg"
+    },
+    {
+     "titulo": "EA Sports FC 25",
+     "ano": 2024,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "EA Sports FC 26",
+     "ano": 2025,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "prince-of-persia": {
+   "nome": "Prince of Persia",
+   "jogos": [
+    {
+     "titulo": "Prince of Persia",
+     "ano": 1989,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Prince of Persia: The Sands of Time",
+     "ano": 2003,
+     "chave": "steam:13600",
+     "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/13600/header.jpg?t=1720535333"
+    },
+    {
+     "titulo": "Prince of Persia: Warrior Within",
+     "ano": 2004,
+     "chave": "steam:13500",
+     "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/13500/header.jpg?t=1720535324"
+    },
+    {
+     "titulo": "Prince of Persia: The Two Thrones",
+     "ano": 2005,
+     "chave": "steam:13530",
+     "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/13530/header.jpg?t=1720535330"
+    },
+    {
+     "titulo": "Prince of Persia",
+     "ano": 2008,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/19980/header.jpg"
+    },
+    {
+     "titulo": "Prince of Persia: The Forgotten Sands",
+     "ano": 2010,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Prince of Persia: The Lost Crown",
+     "ano": 2024,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "tomb-raider": {
+   "nome": "Tomb Raider",
+   "jogos": [
+    {
+     "titulo": "Tomb Raider",
+     "ano": 1996,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Tomb Raider II",
+     "ano": 1997,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Tomb Raider III",
+     "ano": 1998,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Tomb Raider: The Last Revelation",
+     "ano": 1999,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Tomb Raider Chronicles",
+     "ano": 2000,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Tomb Raider: The Angel of Darkness",
+     "ano": 2003,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Tomb Raider: Legend",
+     "ano": 2006,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/7000/library_600x900.jpg"
+    },
+    {
+     "titulo": "Tomb Raider: Anniversary",
+     "ano": 2007,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/8000/library_600x900.jpg"
+    },
+    {
+     "titulo": "Tomb Raider: Underworld",
+     "ano": 2008,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/8140/library_600x900.jpg"
+    },
+    {
+     "titulo": "Tomb Raider",
+     "ano": 2013,
+     "chave": "steam:203160",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/203160/library_600x900.jpg"
+    },
+    {
+     "titulo": "Rise of the Tomb Raider",
+     "ano": 2015,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/391220/library_600x900.jpg"
+    },
+    {
+     "titulo": "Shadow of the Tomb Raider",
+     "ano": 2018,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/750920/library_600x900.jpg"
+    }
+   ]
+  },
+  "watch-dogs": {
+   "nome": "Watch Dogs",
+   "jogos": [
+    {
+     "titulo": "Watch Dogs",
+     "ano": 2014,
+     "chave": "steam:243470",
+     "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/243470/header.jpg?t=1739177057"
+    },
+    {
+     "titulo": "Watch Dogs 2",
+     "ano": 2016,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/447040/library_600x900.jpg"
+    },
+    {
+     "titulo": "Watch Dogs: Legion",
+     "ano": 2020,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "red-dead": {
+   "nome": "Red Dead",
+   "jogos": [
+    {
+     "titulo": "Red Dead Revolver",
+     "ano": 2004,
+     "chave": "manual:red-dead-revolver",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/c/c1/Red_Dead_Revolver_Coverart.jpg"
+    },
+    {
+     "titulo": "Red Dead Redemption",
+     "ano": 2010,
+     "chave": "steam:2668510",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/2668510/library_600x900.jpg"
+    },
+    {
+     "titulo": "Red Dead Redemption 2",
+     "ano": 2018,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_600x900.jpg"
+    }
+   ]
+  },
+  "the-witcher": {
+   "nome": "The Witcher",
+   "jogos": [
+    {
+     "titulo": "The Witcher",
+     "ano": 2007,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/20900/library_600x900.jpg"
+    },
+    {
+     "titulo": "The Witcher 2: Assassins of Kings",
+     "ano": 2011,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/20920/library_600x900.jpg"
+    },
+    {
+     "titulo": "The Witcher 3: Wild Hunt",
+     "ano": 2015,
+     "chave": "steam:292030",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/library_600x900.jpg"
+    }
+   ]
+  },
+  "bioshock": {
+   "nome": "BioShock",
+   "jogos": [
+    {
+     "titulo": "BioShock",
+     "ano": 2007,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/7670/library_600x900.jpg"
+    },
+    {
+     "titulo": "BioShock 2",
+     "ano": 2010,
+     "chave": "steam:8850",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/8850/library_600x900.jpg"
+    },
+    {
+     "titulo": "BioShock Infinite",
+     "ano": 2013,
+     "chave": "steam:8870",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/8870/library_600x900.jpg"
+    }
+   ]
+  },
+  "alan-wake-control": {
+   "nome": "Alan Wake / Control",
+   "jogos": [
+    {
+     "titulo": "Alan Wake",
+     "ano": 2010,
+     "chave": "steam:108710",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/108710/library_600x900.jpg"
+    },
+    {
+     "titulo": "Alan Wake's American Nightmare",
+     "ano": 2012,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/202750/library_600x900.jpg"
+    },
+    {
+     "titulo": "Control",
+     "ano": 2019,
+     "chave": "steam:870780",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/870780/library_600x900.jpg"
+    },
+    {
+     "titulo": "Alan Wake II",
+     "ano": 2023,
+     "chave": "manual:alan-wake-ii",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/e/ed/Alan_Wake_2_box_art.jpg"
+    },
+    {
+     "titulo": "Control Resonant",
+     "ano": 2026,
+     "chave": "steam:3669870",
+     "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/1e0c76e4253d347bb1304c3f213570251d924edf/header.jpg?t=1796909401"
+    }
+   ]
+  },
+  "deus-ex": {
+   "nome": "Deus Ex",
+   "jogos": [
+    {
+     "titulo": "Deus Ex",
+     "ano": 2000,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/6910/library_600x900.jpg"
+    },
+    {
+     "titulo": "Deus Ex: Invisible War",
+     "ano": 2003,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/6920/library_600x900.jpg"
+    },
+    {
+     "titulo": "Deus Ex: Human Revolution",
+     "ano": 2011,
+     "chave": "steam:238010",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/238010/library_600x900.jpg"
+    },
+    {
+     "titulo": "Deus Ex: Mankind Divided",
+     "ano": 2016,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/337000/library_600x900.jpg"
+    }
+   ]
+  },
+  "wolfenstein": {
+   "nome": "Wolfenstein",
+   "jogos": [
+    {
+     "titulo": "Wolfenstein 3D",
+     "ano": 1992,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/2280/library_600x900.jpg"
+    },
+    {
+     "titulo": "Return to Castle Wolfenstein",
+     "ano": 2001,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/9010/library_600x900.jpg"
+    },
+    {
+     "titulo": "Wolfenstein",
+     "ano": 2009,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Wolfenstein: The New Order",
+     "ano": 2014,
+     "chave": "steam:201810",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/201810/library_600x900.jpg"
+    },
+    {
+     "titulo": "Wolfenstein: The Old Blood",
+     "ano": 2015,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/350080/library_600x900.jpg"
+    },
+    {
+     "titulo": "Wolfenstein II: The New Colossus",
+     "ano": 2017,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/612880/library_600x900.jpg"
+    },
+    {
+     "titulo": "Wolfenstein: Youngblood",
+     "ano": 2019,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1056960/library_600x900.jpg"
+    }
+   ]
+  },
+  "crysis": {
+   "nome": "Crysis",
+   "jogos": [
+    {
+     "titulo": "Crysis",
+     "ano": 2007,
+     "chave": "steam:1715130",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1715130/library_600x900.jpg"
+    },
+    {
+     "titulo": "Crysis Warhead",
+     "ano": 2008,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/17330/library_600x900.jpg"
+    },
+    {
+     "titulo": "Crysis 2",
+     "ano": 2011,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/108800/library_600x900.jpg"
+    },
+    {
+     "titulo": "Crysis 3",
+     "ano": 2013,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "prototype": {
+   "nome": "Prototype",
+   "jogos": [
+    {
+     "titulo": "Prototype",
+     "ano": 2009,
+     "chave": "steam:10150",
+     "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/10150/header.jpg?t=1655760765"
+    },
+    {
+     "titulo": "Prototype 2",
+     "ano": 2012,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/115320/header.jpg"
+    }
+   ]
+  },
+  "infamous": {
+   "nome": "inFAMOUS",
+   "jogos": [
+    {
+     "titulo": "inFAMOUS",
+     "ano": 2009,
+     "chave": "manual:infamous",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/2b/Infamous-cover.jpg"
+    },
+    {
+     "titulo": "inFAMOUS 2",
+     "ano": 2011,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "inFAMOUS: Festival of Blood",
+     "ano": 2011,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "inFAMOUS Second Son",
+     "ano": 2014,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "inFAMOUS First Light",
+     "ano": 2014,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "the-evil-within": {
+   "nome": "The Evil Within",
+   "jogos": [
+    {
+     "titulo": "The Evil Within",
+     "ano": 2014,
+     "chave": "steam:268050",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/268050/library_600x900.jpg"
+    },
+    {
+     "titulo": "The Evil Within 2",
+     "ano": 2017,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/601430/library_600x900.jpg"
+    }
+   ]
+  },
+  "life-is-strange": {
+   "nome": "Life Is Strange",
+   "jogos": [
+    {
+     "titulo": "Life Is Strange",
+     "ano": 2015,
+     "chave": "steam:1265920",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1265920/library_600x900.jpg"
+    },
+    {
+     "titulo": "Life Is Strange: Before the Storm",
+     "ano": 2017,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/554620/library_600x900.jpg"
+    },
+    {
+     "titulo": "Life Is Strange 2",
+     "ano": 2018,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/532210/library_600x900.jpg"
+    },
+    {
+     "titulo": "Life Is Strange: True Colors",
+     "ano": 2021,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/936790/library_600x900.jpg"
+    },
+    {
+     "titulo": "Life Is Strange: Double Exposure",
+     "ano": 2024,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "terra-media": {
+   "nome": "Terra-média",
+   "jogos": [
+    {
+     "titulo": "The Lord of the Rings: The Two Towers",
+     "ano": 2002,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "The Lord of the Rings: The Return of the King",
+     "ano": 2003,
+     "chave": "manual:the-lord-of-the-rings-the-return-of-the-king",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/4/40/Rotkboxart2.jpg"
+    },
+    {
+     "titulo": "The Lord of the Rings: The Third Age",
+     "ano": 2004,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "The Lord of the Rings: War in the North",
+     "ano": 2011,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Middle-earth: Shadow of Mordor",
+     "ano": 2014,
+     "chave": "steam:241930",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/241930/library_600x900.jpg"
+    },
+    {
+     "titulo": "Middle-earth: Shadow of War",
+     "ano": 2017,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/356190/library_600x900.jpg"
+    }
+   ]
+  },
+  "spider-man": {
+   "nome": "Spider-Man",
+   "jogos": [
+    {
+     "titulo": "Spider-Man",
+     "ano": 2000,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Spider-Man 2",
+     "ano": 2004,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Ultimate Spider-Man",
+     "ano": 2005,
+     "chave": "manual:ultimate-spider-man",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/a9/Ultimate_Spider-Man_boxart.jpg"
+    },
+    {
+     "titulo": "Spider-Man 3",
+     "ano": 2007,
+     "chave": "manual:spider-man-3",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/1/15/Spider-Man_3_%28video_game%29_cover.png"
+    },
+    {
+     "titulo": "Spider-Man: Web of Shadows",
+     "ano": 2008,
+     "chave": "manual:spider-man-web-of-shadows-amazing-allies-edition",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/4/48/Web_of_shadows_boxart.jpg"
+    },
+    {
+     "titulo": "Spider-Man: Shattered Dimensions",
+     "ano": 2010,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Spider-Man: Edge of Time",
+     "ano": 2011,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "The Amazing Spider-Man",
+     "ano": 2012,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "The Amazing Spider-Man 2",
+     "ano": 2014,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Marvel's Spider-Man",
+     "ano": 2018,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1817070/library_600x900.jpg"
+    },
+    {
+     "titulo": "Marvel's Spider-Man: Miles Morales",
+     "ano": 2020,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1817190/library_600x900.jpg"
+    },
+    {
+     "titulo": "Marvel's Spider-Man 2",
+     "ano": 2023,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/2651280/library_600x900.jpg"
+    }
+   ]
+  },
+  "x-men": {
+   "nome": "X-Men",
+   "jogos": [
+    {
+     "titulo": "X2: Wolverine's Revenge",
+     "ano": 2003,
+     "chave": "manual:x2-wolverine-s-revenge",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/3/3d/X2_-_Wolverine%27s_Revenge_Coverart.jpg"
+    },
+    {
+     "titulo": "X-Men Legends",
+     "ano": 2004,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "X-Men Legends II: Rise of Apocalypse",
+     "ano": 2005,
+     "chave": "manual:x-men-legends-ii-rise-of-apocalypse",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/3/30/X-Men_Legends_II_-_Rise_of_Apocalypse_Coverart.png"
+    },
+    {
+     "titulo": "X-Men: The Official Game",
+     "ano": 2006,
+     "chave": "manual:x-men-the-official-game",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/a2/X-Men_-_The_Official_Game_Coverart.png"
+    },
+    {
+     "titulo": "X-Men Origins: Wolverine",
+     "ano": 2009,
+     "chave": "manual:x-men-origins-wolverine",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/aa/X-Menoriginsvideo_game.jpg"
+    },
+    {
+     "titulo": "X-Men Origins: Wolverine - Uncaged Edition",
+     "ano": 2009,
+     "chave": "manual:x-men-origins-wolverine-uncaged-edition",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/aa/X-Menoriginsvideo_game.jpg"
+    }
+   ]
+  },
+  "marvel-ultimate-alliance": {
+   "nome": "Marvel: Ultimate Alliance",
+   "jogos": [
+    {
+     "titulo": "Marvel: Ultimate Alliance",
+     "ano": 2006,
+     "chave": "manual:marvel-ultimate-alliance",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/3/36/Ultimate_alliance.PNG"
+    },
+    {
+     "titulo": "Marvel: Ultimate Alliance 2",
+     "ano": 2009,
+     "chave": "manual:marvel-ultimate-alliance-2",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/1/18/Marvel_Ultimate_Alliance_2.jpg"
+    },
+    {
+     "titulo": "Marvel Ultimate Alliance 3: The Black Order",
+     "ano": 2019,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "marvel-vs-capcom": {
+   "nome": "Marvel vs. Capcom",
+   "jogos": [
+    {
+     "titulo": "Marvel vs. Capcom: Clash of Super Heroes",
+     "ano": 1998,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Marvel vs. Capcom 2: New Age of Heroes",
+     "ano": 2000,
+     "chave": "manual:marvel-vs-capcom-2-new-age-of-heroes",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/1/19/MVC2_Arcade_Flyer.jpg"
+    },
+    {
+     "titulo": "Marvel vs. Capcom 3: Fate of Two Worlds",
+     "ano": 2011,
+     "chave": "manual:marvel-vs-capcom-3-fate-of-two-worlds",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/b6/Marvel_Vs_Capcom_3_box_artwork.jpg"
+    },
+    {
+     "titulo": "Ultimate Marvel vs. Capcom 3",
+     "ano": 2011,
+     "chave": "steam:357190",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/357190/library_600x900.jpg"
+    },
+    {
+     "titulo": "Marvel vs. Capcom: Infinite",
+     "ano": 2017,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/493840/library_600x900.jpg"
+    }
+   ]
+  },
+  "injustice": {
+   "nome": "Injustice",
+   "jogos": [
+    {
+     "titulo": "Injustice: Gods Among Us",
+     "ano": 2013,
+     "chave": "steam:242700",
+     "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/242700/header.jpg?t=1780595192"
+    },
+    {
+     "titulo": "Injustice 2",
+     "ano": 2017,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/627270/library_600x900.jpg"
+    }
+   ]
+  },
+  "naruto": {
+   "nome": "Naruto",
+   "jogos": [
+    {
+     "titulo": "Naruto: Ultimate Ninja",
+     "ano": 2003,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Naruto: Ultimate Ninja 2",
+     "ano": 2004,
+     "chave": "manual:naruto-ultimate-ninja-2",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/e/e9/Naruto_Ultimate_Ninja_2_cover.jpg"
+    },
+    {
+     "titulo": "Naruto: Ultimate Ninja 3",
+     "ano": 2005,
+     "chave": "manual:naruto-ultimate-ninja-3",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/a5/Naruto_Ultimate_Ninja_3.jpg"
+    },
+    {
+     "titulo": "Naruto Shippuden: Ultimate Ninja 4",
+     "ano": 2007,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Naruto Shippuden: Ultimate Ninja 5",
+     "ano": 2007,
+     "chave": "manual:naruto-shippuden-ultimate-ninja-5",
+     "capa": "https://upload.wikimedia.org/wikipedia/pt/b/b6/NarutoShippudenUltimateNinja5.jpg"
+    },
+    {
+     "titulo": "Naruto: Ultimate Ninja Storm",
+     "ano": 2008,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Naruto Shippuden: Ultimate Ninja Storm 2",
+     "ano": 2010,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Naruto Shippuden: Ultimate Ninja Storm 3",
+     "ano": 2013,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Naruto Shippuden: Ultimate Ninja Storm 4",
+     "ano": 2016,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/349040/library_600x900.jpg"
+    },
+    {
+     "titulo": "Naruto x Boruto: Ultimate Ninja Storm Connections",
+     "ano": 2023,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "dragon-ball": {
+   "nome": "Dragon Ball",
+   "jogos": [
+    {
+     "titulo": "Dragon Ball Z: Budokai",
+     "ano": 2002,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Dragon Ball Z: Budokai Tenkaichi",
+     "ano": 2005,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Dragon Ball Z: Budokai Tenkaichi 2",
+     "ano": 2006,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Dragon Ball Z: Budokai Tenkaichi 3",
+     "ano": 2007,
+     "chave": "manual:dragon-ball-z-budokai-tenkaichi-3",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/d/df/DBZ_Budokai_Tenkaichi_3_Cover.jpg"
+    },
+    {
+     "titulo": "Dragon Ball Xenoverse",
+     "ano": 2015,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/323470/header.jpg"
+    },
+    {
+     "titulo": "Dragon Ball Xenoverse 2",
+     "ano": 2016,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/454650/library_600x900.jpg"
+    },
+    {
+     "titulo": "Dragon Ball FighterZ",
+     "ano": 2018,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/678950/library_600x900.jpg"
+    },
+    {
+     "titulo": "Dragon Ball Z: Kakarot",
+     "ano": 2020,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/851850/library_600x900.jpg"
+    },
+    {
+     "titulo": "Dragon Ball: Sparking! Zero",
+     "ano": 2024,
+     "chave": "steam:1790600",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1790600/library_600x900.jpg"
+    }
+   ]
+  },
+  "one-piece": {
+   "nome": "One Piece",
+   "jogos": [
+    {
+     "titulo": "One Piece: Pirates' Carnival",
+     "ano": 2005,
+     "chave": "manual:one-piece-pirates-carnival",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/c/c4/One_Piece_Pirates%27_Carnival.jpg"
+    },
+    {
+     "titulo": "One Piece: Grand Adventure",
+     "ano": 2006,
+     "chave": "manual:one-piece-grand-adventure",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/88/One_Piece_-_Grand_Adventure_Coverart.jpg"
+    },
+    {
+     "titulo": "One Piece: Pirate Warriors",
+     "ano": 2012,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "One Piece: Pirate Warriors 2",
+     "ano": 2013,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "One Piece: Pirate Warriors 3",
+     "ano": 2015,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "One Piece: World Seeker",
+     "ano": 2019,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/755500/library_600x900.jpg"
+    },
+    {
+     "titulo": "One Piece: Pirate Warriors 4",
+     "ano": 2020,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1089090/library_600x900.jpg"
+    },
+    {
+     "titulo": "One Piece Odyssey",
+     "ano": 2023,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/814000/library_600x900.jpg"
+    }
+   ]
+  },
+  "james-bond-007": {
+   "nome": "James Bond 007",
+   "jogos": [
+    {
+     "titulo": "GoldenEye 007",
+     "ano": 1997,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "James Bond 007: Nightfire",
+     "ano": 2002,
+     "chave": "manual:james-bond-007-nightfire",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/82/007_-_Nightfire_Coverart.png"
+    },
+    {
+     "titulo": "James Bond 007: Everything or Nothing",
+     "ano": 2004,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "James Bond 007: From Russia with Love",
+     "ano": 2005,
+     "chave": "manual:james-bond-007-from-russia-with-love",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/3/30/From_Russia_with_Love_game_cover.jpg"
+    },
+    {
+     "titulo": "James Bond 007: Quantum of Solace",
+     "ano": 2008,
+     "chave": "manual:james-bond-007-quantum-of-solace",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/ab/Quantum_of_Solace_Cover_Art.PNG"
+    },
+    {
+     "titulo": "James Bond 007: Blood Stone",
+     "ano": 2010,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "007 Legends",
+     "ano": 2012,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "007 First Light",
+     "ano": 2026,
+     "chave": "steam:3768760",
+     "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/dbe86ebd2edb4c77d113e9e2feefeb90189fabc9/header.jpg?t=1796919836"
+    }
+   ]
+  },
+  "metal-slug": {
+   "nome": "Metal Slug",
+   "jogos": [
+    {
+     "titulo": "Metal Slug",
+     "ano": 1996,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Metal Slug 2",
+     "ano": 1998,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Metal Slug X",
+     "ano": 1999,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Metal Slug 3",
+     "ano": 2000,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/250180/library_600x900.jpg"
+    },
+    {
+     "titulo": "Metal Slug 4",
+     "ano": 2002,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Metal Slug 5",
+     "ano": 2003,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Metal Slug 6",
+     "ano": 2006,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Metal Slug Anthology",
+     "ano": 2006,
+     "chave": "manual:metal-slug-anthology",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/9/9e/Metal_Slug_Anthology.jpg"
+    },
+    {
+     "titulo": "Metal Slug 7",
+     "ano": 2008,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "wwe": {
+   "nome": "WWE",
+   "jogos": [
+    {
+     "titulo": "WWE SmackDown vs. Raw",
+     "ano": 2004,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "WWE SmackDown vs. Raw 2006",
+     "ano": 2005,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "WWE SmackDown vs. Raw 2007",
+     "ano": 2006,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "WWE SmackDown vs. Raw 2008",
+     "ano": 2007,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "WWE SmackDown vs. Raw 2009",
+     "ano": 2008,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "WWE SmackDown vs. Raw 2010",
+     "ano": 2009,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "WWE SmackDown vs. Raw 2011",
+     "ano": 2010,
+     "chave": "manual:wwe-smackdown-vs-raw-2011",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/7/79/Wwe_svr_11_cover_art.jpg"
+    },
+    {
+     "titulo": "WWE 12",
+     "ano": 2011,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "WWE 13",
+     "ano": 2012,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "WWE 2K14",
+     "ano": 2013,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "WWE 2K22",
+     "ano": 2022,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1255630/library_600x900.jpg"
+    },
+    {
+     "titulo": "WWE 2K23",
+     "ano": 2023,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1942660/library_600x900.jpg"
+    },
+    {
+     "titulo": "WWE 2K24",
+     "ano": 2024,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "WWE 2K25",
+     "ano": 2025,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "mercenaries": {
+   "nome": "Mercenaries",
+   "jogos": [
+    {
+     "titulo": "Mercenaries: Playground of Destruction",
+     "ano": 2005,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Mercenaries 2: World in Flames",
+     "ano": 2008,
+     "chave": "manual:mercenaries-2-world-in-flames",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/3/32/Mercenaries_2_cover_art.jpg"
+    }
+   ]
+  },
+  "the-suffering": {
+   "nome": "The Suffering",
+   "jogos": [
+    {
+     "titulo": "The Suffering",
+     "ano": 2004,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "The Suffering: Ties That Bind",
+     "ano": 2005,
+     "chave": "manual:the-suffering-ties-that-bind",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/27/The_Suffering_-_Ties_That_Bind_Coverart.jpg"
+    }
+   ]
+  },
+  "def-jam": {
+   "nome": "Def Jam",
+   "jogos": [
+    {
+     "titulo": "Def Jam Vendetta",
+     "ano": 2003,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Def Jam: Fight for NY",
+     "ano": 2004,
+     "chave": "manual:def-jam-fight-for-ny",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/3/3a/Def_Jam_Fight_for_NY.jpg"
+    },
+    {
+     "titulo": "Def Jam: Icon",
+     "ano": 2007,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "ace-combat": {
+   "nome": "Ace Combat",
+   "jogos": [
+    {
+     "titulo": "Ace Combat 04: Shattered Skies",
+     "ano": 2001,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Ace Combat 5: The Unsung War",
+     "ano": 2004,
+     "chave": "manual:ace-combat-5-the-unsung-war",
+     "capa": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Ace_Combat_5_The_Unsung_War_Game_Cover.png"
+    },
+    {
+     "titulo": "Ace Combat Zero: The Belkan War",
+     "ano": 2006,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Ace Combat 6: Fires of Liberation",
+     "ano": 2007,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Ace Combat: Assault Horizon",
+     "ano": 2011,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Ace Combat 7: Skies Unknown",
+     "ano": 2019,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/502500/library_600x900.jpg"
+    }
+   ]
+  },
+  "the-sims": {
+   "nome": "The Sims",
+   "jogos": [
+    {
+     "titulo": "The Sims",
+     "ano": 2000,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "The Sims 2",
+     "ano": 2004,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "The Sims 2: Castaway",
+     "ano": 2007,
+     "chave": "manual:the-sims-2-castaway",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/81/The_Sims_2_-_Castaway_Coverart.png"
+    },
+    {
+     "titulo": "The Sims 3",
+     "ano": 2009,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/47890/library_600x900.jpg"
+    },
+    {
+     "titulo": "The Sims 4",
+     "ano": 2014,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1222670/library_600x900.jpg"
+    }
+   ]
+  },
+  "matrix": {
+   "nome": "Matrix",
+   "jogos": [
+    {
+     "titulo": "Enter the Matrix",
+     "ano": 2003,
+     "chave": "manual:enter-the-matrix",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/9/9c/Enter_the_Matrix_Coverart.png"
+    },
+    {
+     "titulo": "The Matrix: Path of Neo",
+     "ano": 2005,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "piratas-do-caribe": {
+   "nome": "Piratas do Caribe",
+   "jogos": [
+    {
+     "titulo": "Pirates of the Caribbean",
+     "ano": 2003,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Pirates of the Caribbean: At World's End",
+     "ano": 2007,
+     "chave": "manual:pirates-of-the-caribbean-at-world-s-end",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/87/Pirates_of_the_Caribbean_At_World%27s_End_%28Video_Game_Cover%29.jpg"
+    }
+   ]
+  },
+  "power-rangers": {
+   "nome": "Power Rangers",
+   "jogos": [
+    {
+     "titulo": "Power Rangers: Super Legends",
+     "ano": 2007,
+     "chave": "manual:power-rangers-super-legends",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/1/10/Power_Rangers_Super_Legends_cover_art.jpg"
+    },
+    {
+     "titulo": "Power Rangers: Battle for the Grid",
+     "ano": 2019,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/924370/library_600x900.jpg"
+    },
+    {
+     "titulo": "Mighty Morphin Power Rangers: Rita's Rewind",
+     "ano": 2024,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "harry-potter": {
+   "nome": "Harry Potter",
+   "jogos": [
+    {
+     "titulo": "Harry Potter and the Philosopher's Stone",
+     "ano": 2001,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Harry Potter and the Chamber of Secrets",
+     "ano": 2002,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Harry Potter and the Prisoner of Azkaban",
+     "ano": 2004,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Harry Potter and the Goblet of Fire",
+     "ano": 2005,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Harry Potter and the Order of the Phoenix",
+     "ano": 2007,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Harry Potter and the Half-Blood Prince",
+     "ano": 2009,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Harry Potter and the Deathly Hallows – Part 1",
+     "ano": 2010,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Harry Potter and the Deathly Hallows – Part 2",
+     "ano": 2011,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Hogwarts Legacy",
+     "ano": 2023,
+     "chave": "steam:990080",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/990080/library_600x900.jpg"
+    }
+   ]
+  },
+  "alien": {
+   "nome": "Alien",
+   "jogos": [
+    {
+     "titulo": "Aliens vs. Predator",
+     "ano": 2010,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/10680/library_600x900.jpg"
+    },
+    {
+     "titulo": "Aliens: Colonial Marines",
+     "ano": 2013,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/49540/library_600x900.jpg"
+    },
+    {
+     "titulo": "Alien: Isolation",
+     "ano": 2014,
+     "chave": "steam:214490",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/214490/library_600x900.jpg"
+    },
+    {
+     "titulo": "Aliens: Fireteam Elite",
+     "ano": 2021,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Alien: Rogue Incursion",
+     "ano": 2024,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "south-park": {
+   "nome": "South Park",
+   "jogos": [
+    {
+     "titulo": "South Park: The Stick of Truth",
+     "ano": 2014,
+     "chave": "steam:213670",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/213670/library_600x900.jpg"
+    },
+    {
+     "titulo": "South Park: The Fractured but Whole",
+     "ano": 2017,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/488790/library_600x900.jpg"
+    },
+    {
+     "titulo": "South Park: Snow Day!",
+     "ano": 2024,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "bayonetta": {
+   "nome": "Bayonetta",
+   "jogos": [
+    {
+     "titulo": "Bayonetta",
+     "ano": 2009,
+     "chave": "steam:460790",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/460790/library_600x900.jpg"
+    },
+    {
+     "titulo": "Bayonetta 2",
+     "ano": 2014,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Bayonetta 3",
+     "ano": 2022,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Bayonetta Origins: Cereza and the Lost Demon",
+     "ano": 2023,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "alice": {
+   "nome": "Alice",
+   "jogos": [
+    {
+     "titulo": "American McGee's Alice",
+     "ano": 2000,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Alice: Madness Returns",
+     "ano": 2011,
+     "chave": "steam:19680",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/19680/library_600x900.jpg"
+    }
+   ]
+  },
+  "team-ico": {
+   "nome": "Team ICO",
+   "jogos": [
+    {
+     "titulo": "ICO",
+     "ano": 2001,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Shadow of the Colossus",
+     "ano": 2005,
+     "chave": "manual:shadow-of-the-colossus",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/f/f8/Shadow_of_the_Colossus_%282005%29_cover.jpg"
+    },
+    {
+     "titulo": "The Last Guardian",
+     "ano": 2016,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "ghostbusters": {
+   "nome": "Ghostbusters",
+   "jogos": [
+    {
+     "titulo": "Ghostbusters: The Video Game",
+     "ano": 2009,
+     "chave": "steam:1449280",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1449280/library_600x900.jpg"
+    },
+    {
+     "titulo": "Ghostbusters: Spirits Unleashed",
+     "ano": 2022,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "area-51": {
+   "nome": "Area 51",
+   "jogos": [
+    {
+     "titulo": "Area 51",
+     "ano": 1995,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Area 51",
+     "ano": 2005,
+     "chave": "steam:4423180",
+     "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4423180/580d9b87b1c7f92dd24c05d3db28c9cb5472aeed/header.jpg?t=1783814396"
+    },
+    {
+     "titulo": "BlackSite: Area 51",
+     "ano": 2007,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "mad-max": {
+   "nome": "Mad Max",
+   "jogos": [
+    {
+     "titulo": "Mad Max",
+     "ano": 1990,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Mad Max",
+     "ano": 2015,
+     "chave": "steam:234140",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/234140/library_600x900.jpg"
+    }
+   ]
+  },
+  "hulk": {
+   "nome": "Hulk",
+   "jogos": [
+    {
+     "titulo": "Hulk",
+     "ano": 2003,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "The Incredible Hulk: Ultimate Destruction",
+     "ano": 2004,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "The Incredible Hulk",
+     "ano": 2008,
+     "chave": "manual:the-incredible-hulk",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Incredible_Hulk_video_game_cover_art.png"
+    }
+   ]
+  },
+  "the-punisher": {
+   "nome": "The Punisher",
+   "jogos": [
+    {
+     "titulo": "The Punisher",
+     "ano": 1993,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "The Punisher",
+     "ano": 2005,
+     "chave": "manual:the-punisher",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/f/fb/Punisher_game_cover.jpg"
+    }
+   ]
+  },
+  "liga-da-justica": {
+   "nome": "Liga da Justiça",
+   "jogos": [
+    {
+     "titulo": "Justice League Heroes",
+     "ano": 2006,
+     "chave": "manual:justice-league-heroes",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/8/8c/JLH_game_covers.jpg"
+    },
+    {
+     "titulo": "DC's Justice League: Cosmic Chaos",
+     "ano": 2023,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "zatch-bell": {
+   "nome": "Zatch Bell!",
+   "jogos": [
+    {
+     "titulo": "Zatch Bell! Mamodo Battles",
+     "ano": 2004,
+     "chave": "manual:zatch-bell-mamodo-battles",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/a/a4/Zatch_Bell_Mamodo_Battles.jpg"
+    },
+    {
+     "titulo": "Zatch Bell! Mamodo Fury",
+     "ano": 2005,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "mx-vs-atv": {
+   "nome": "MX vs. ATV",
+   "jogos": [
+    {
+     "titulo": "MX Unleashed",
+     "ano": 2004,
+     "chave": "manual:mx-unleashed",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/2/21/MX_Unleashed.jpg"
+    },
+    {
+     "titulo": "MX vs. ATV Unleashed",
+     "ano": 2005,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "MX vs. ATV Reflex",
+     "ano": 2009,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "MX vs. ATV Alive",
+     "ano": 2011,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "MX vs. ATV Legends",
+     "ano": 2022,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "urban-chaos": {
+   "nome": "Urban Chaos",
+   "jogos": [
+    {
+     "titulo": "Urban Chaos",
+     "ano": 1999,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Urban Chaos: Riot Response",
+     "ano": 2006,
+     "chave": "manual:urban-chaos-riot-response",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/b/b6/UrbanChaosRiotResponse_ps2.jpg"
+    }
+   ]
+  },
+  "madagascar": {
+   "nome": "Madagascar",
+   "jogos": [
+    {
+     "titulo": "Madagascar",
+     "ano": 2005,
+     "chave": "manual:madagascar",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/6/67/Madagascar_front.jpg"
+    },
+    {
+     "titulo": "Madagascar: Escape 2 Africa",
+     "ano": 2008,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "Madagascar 3: The Video Game",
+     "ano": 2012,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "mafia": {
+   "nome": "Mafia",
+   "jogos": [
+    {
+     "titulo": "Mafia",
+     "ano": 2002,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/40990/library_600x900.jpg"
+    },
+    {
+     "titulo": "Mafia II",
+     "ano": 2010,
+     "chave": "steam:1030830",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1030830/library_600x900.jpg"
+    },
+    {
+     "titulo": "Mafia III",
+     "ano": 2016,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/360430/library_600x900.jpg"
+    },
+    {
+     "titulo": "Mafia: Definitive Edition",
+     "ano": 2020,
+     "chave": null,
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1030840/library_600x900.jpg"
+    },
+    {
+     "titulo": "Mafia: The Old Country",
+     "ano": 2025,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  },
+  "gi-joe": {
+   "nome": "G.I. Joe",
+   "jogos": [
+    {
+     "titulo": "G.I. Joe",
+     "ano": 1991,
+     "chave": null,
+     "capa": ""
+    },
+    {
+     "titulo": "G.I. Joe: The Rise of Cobra",
+     "ano": 2009,
+     "chave": "manual:g-i-joe-the-rise-of-cobra",
+     "capa": "https://upload.wikimedia.org/wikipedia/en/1/12/G.I._Joe_The_Rise_of_Cobra_Cover.jpg"
+    },
+    {
+     "titulo": "G.I. Joe: Operation Blackout",
+     "ano": 2020,
+     "chave": null,
+     "capa": ""
+    }
+   ]
+  }
+ }
+}
