@@ -84,7 +84,28 @@ async function apiGame(id) {
     if (d.platforms.mac) plataformas.push('Mac');
     if (d.platforms.linux) plataformas.push('Linux');
   }
+  const cats = (d.categories || []).map(c => c.description);
+  const modes = [];
+  if (cats.some(c => /single-player|um jogador/i.test(c))) modes.push('Campanha');
+  if (cats.some(c => /multi-player|multijogador/i.test(c))) modes.push('Multiplayer');
+  if (cats.some(c => /co-op|cooperativo/i.test(c))) modes.push('Cooperativo');
+  if (cats.some(c => /online/i.test(c))) modes.push('Online');
+  if (cats.some(c => /shared\/split screen|tela dividida/i.test(c))) modes.push('Tela dividida');
+  let dlcs = [];
+  if (Array.isArray(d.dlc) && d.dlc.length) {
+    const nomes = await Promise.all(d.dlc.slice(0, 16).map(async dlcId => {
+      try {
+        const dd = await buscarJson('https://store.steampowered.com/api/appdetails?appids=' + dlcId + '&cc=BR&l=brazilian', 6 * 60 * 60 * 1000);
+        const r = dd[String(dlcId)];
+        return r && r.success && r.data ? r.data.name : null;
+      } catch { return null; }
+    }));
+    dlcs = nomes.filter(Boolean);
+  }
   return {
+    dlcs, modes,
+    is_free: Boolean(d.is_free),
+    price: d.price_overview ? { final: d.price_overview.final / 100, initial: d.price_overview.initial / 100, discount: d.price_overview.discount_percent } : null,
     game_key: 'steam:' + id,
     steam_id: Number(id),
     title: d.name || '',
@@ -97,6 +118,54 @@ async function apiGame(id) {
     description: (d.short_description || '').replace(/<[^>]*>/g, ''),
     coming_soon: Boolean(d.release_date && d.release_date.coming_soon)
   };
+}
+
+// Estimativa de horas via HowLongToBeat (sem chave; token da própria busca do site).
+// Se a fonte recusar, responde found:false e o app mostra "sem estimativa".
+const HLTB_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
+async function apiHltb(q) {
+  const chave = 'hltb:' + q.toLowerCase();
+  const hit = cache.get(chave);
+  if (hit && Date.now() - hit.t < 7 * 24 * 3600 * 1000) return hit.v;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 12000);
+  try {
+    const init = await fetch('https://howlongtobeat.com/api/search/site/init', {
+      signal: ctrl.signal,
+      headers: { 'User-Agent': HLTB_UA, 'Referer': 'https://howlongtobeat.com/' }
+    });
+    if (!init.ok) throw new Error('init ' + init.status);
+    const { token } = await init.json();
+    const r = await fetch('https://howlongtobeat.com/api/search/site', {
+      method: 'POST', signal: ctrl.signal,
+      headers: {
+        'Content-Type': 'application/json', 'User-Agent': HLTB_UA,
+        'Referer': 'https://howlongtobeat.com/', 'Origin': 'https://howlongtobeat.com',
+        'x-auth-token': token
+      },
+      body: JSON.stringify({
+        searchType: 'games', searchTerms: q.split(/\s+/), searchPage: 1, size: 8,
+        searchOptions: { games: { userId: 0, platform: '', sortCategory: 'popular', rangeCategory: 'main',
+          rangeTime: { min: 0, max: 0 }, gameplay: { perspective: '', flow: '', genre: '', difficulty: '' },
+          rangeYear: { min: '', max: '' }, modifier: '' },
+          users: { sortCategory: 'postcount' }, filter: '', sort: 0, randomizer: 0 }
+      })
+    });
+    if (!r.ok) throw new Error('search ' + r.status);
+    const d = await r.json();
+    const norm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const alvo = norm(q);
+    const lista = (d && d.data) || [];
+    const jogo = lista.find(g => norm(g.game_name) === alvo) ||
+      lista.find(g => norm(g.game_name).startsWith(alvo) || alvo.startsWith(norm(g.game_name))) || lista[0];
+    const horas = seg => seg ? Math.round(seg / 360) / 10 : null;
+    const v = jogo ? { found: true, title: jogo.game_name, main: horas(jogo.comp_main),
+      extra: horas(jogo.comp_plus), comp: horas(jogo.comp_100) } : { found: false };
+    cache.set(chave, { t: Date.now(), v });
+    return v;
+  } catch {
+    return { found: false };
+  } finally { clearTimeout(timer); }
 }
 
 function json(res, code, obj) {
@@ -113,6 +182,11 @@ const server = http.createServer(async (req, res) => {
       const q = (u.searchParams.get('q') || '').trim();
       if (q.length < 2) return json(res, 200, { results: [] });
       return json(res, 200, await apiSearch(q));
+    }
+    if (u.pathname === '/api/hltb') {
+      const q = (u.searchParams.get('q') || '').trim();
+      if (q.length < 2) return json(res, 200, { found: false });
+      return json(res, 200, await apiHltb(q));
     }
     if (u.pathname === '/api/game') {
       const id = (u.searchParams.get('id') || '').replace(/\D/g, '');

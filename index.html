@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -49,10 +49,32 @@ img{display:block;max-width:100%}
 .sec-title{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:32px 0 12px;display:flex;align-items:center;gap:10px}
 .sec-title .sp{flex:1}
 .sec-title button{font-size:13px;color:var(--dim);font-weight:500}
-.chip{min-height:36px;padding:0 14px;border-radius:99px;font-size:13px;white-space:nowrap;background:var(--surface2);color:var(--dim);display:inline-flex;align-items:center;gap:6px;border:1px solid transparent}
+.chip{height:36px;min-height:36px;padding:0 12px;border-radius:99px;font-size:13px;white-space:nowrap;background:var(--surface2);color:var(--dim);display:inline-flex;align-items:center;gap:6px;border:1px solid transparent}
 .chip.on{background:var(--text);color:#000;font-weight:600}
 .chip.amber{background:var(--amber);color:var(--on-amber);font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{transition:transform .15s,background .2s,color .2s}.chip:active{transform:scale(.96)}
+.actgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.actbtn{min-height:40px;border-radius:12px;background:var(--surface2);color:var(--soft);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;transition:transform .15s,background .2s}
+.actbtn:active{transform:scale(.96)}.actbtn.amber{background:var(--amber);color:var(--on-amber);font-weight:700}.actbtn.on{background:var(--text);color:#000}
+.hltb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hltb .h{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+.hltb .v{font-size:17px;font-weight:800;color:var(--amber)}.hltb .l{font-size:11px;color:var(--dim);margin-top:2px;line-height:1.3}
+.extra-row{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.extra-row .t{flex:1;min-width:0;font-size:14px;font-weight:500}
+.seg{display:flex;background:var(--surface2);border-radius:99px;padding:3px;gap:2px;flex:none}
+.seg button{min-height:28px;padding:0 9px;border-radius:99px;font-size:11px;font-weight:600;color:var(--dim)}
+.seg button.on{background:var(--amber);color:var(--on-amber)}
+.nextcard{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#1d1a10,var(--surface));border:1px solid rgba(245,184,61,.25);border-radius:16px;padding:16px;width:100%;text-align:left}
+.nextcard .pad{width:40px;height:40px;border-radius:12px;background:rgba(245,184,61,.15);color:var(--amber);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+.cell{animation:rise .45s cubic-bezier(.22,1,.36,1) both}
+.grid3 .cell:nth-child(3n+2),.grid4 .cell:nth-child(4n+2){animation-delay:.04s}
+.grid3 .cell:nth-child(3n),.grid4 .cell:nth-child(4n+3){animation-delay:.08s}
+.grid4 .cell:nth-child(4n){animation-delay:.12s}
+.wrap{animation:fadeIn .3s ease both}
+.sheet{transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.banner-empty{background:linear-gradient(160deg,#26262f,#121218)}
+.pavatar.empty{background:var(--surface2);color:var(--dim)}
 .btn{min-height:44px;padding:0 20px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;background:var(--surface2);color:var(--text)}
 .btn-amber{background:var(--amber);color:var(--on-amber)}
 .btn-block{width:100%}
@@ -88,14 +110,12 @@ img{display:block;max-width:100%}
 .hero .s{font-size:13px;color:var(--soft)}
 .rowline{display:flex;gap:14px;align-items:center;background:var(--surface);border-radius:16px;padding:14px;width:100%;text-align:left}
 .rowline img{width:54px;height:72px;border-radius:8px;object-fit:cover;flex:none;background:var(--surface2)}
-.tonight{display:flex;gap:14px;align-items:center;background:var(--surface);border-radius:16px;padding:16px;width:100%;text-align:left}
-.tonight .moon{width:40px;height:40px;border-radius:50%;background:rgba(245,184,61,.15);color:var(--amber);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
 .empty{background:var(--surface);border-radius:16px;padding:28px 20px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
 .empty .big{font-size:34px}
 .searchbar{display:flex;gap:8px;align-items:center;margin-top:16px}
 .searchbar .box{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:99px;padding:0 14px;min-height:40px;min-width:0}
 .searchbar input{flex:1;background:none;border:0;outline:0;min-width:0;font-size:14px}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(16,16,22,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;top:auto;transform:translateZ(0);z-index:40;background:rgba(16,16,22,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 .tabbar .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 @media(min-width:768px){.tabbar .in{max-width:720px}}
 .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;justify-content:center;color:var(--dim);font-size:11px;font-weight:500}
@@ -115,8 +135,9 @@ img{display:block;max-width:100%}
 textarea.input{padding:12px 14px;min-height:84px;resize:vertical}
 .input:focus{border-color:var(--amber)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stars{display:inline-flex;gap:1px;color:var(--amber);font-size:24px;line-height:1}
-.stars button{color:inherit;font-size:24px;padding:0 1px;position:relative}
+.stars{display:inline-flex;gap:2px;color:var(--amber);font-size:26px;line-height:1}
+.stars button{color:inherit;font-size:26px;padding:2px 1px;position:relative;transition:transform .12s}.stars button:active{transform:scale(1.25)}
+.stars .half{background:linear-gradient(90deg,var(--amber) 50%,#3a3a46 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stars .off{color:#3a3a46}
 .result{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px;border-radius:14px;background:var(--surface2)}
 .result img{width:36px;height:48px;border-radius:6px;object-fit:cover;flex:none;background:var(--surface)}
@@ -153,7 +174,7 @@ textarea.input{padding:12px 14px;min-height:84px;resize:vertical}
 .dist .bar{width:100%;max-width:26px;background:var(--amber);border-radius:5px 5px 2px 2px;min-height:3px}
 .dist .cnt{font-size:11px;color:var(--dim)}
 .dist .num{font-size:11px;color:var(--dim)}
-.ticket{border:1.5px dashed #34343f;border-radius:16px;padding:16px;width:100%;text-align:left;background:var(--surface)}
+.retrocard{border:1px solid var(--line);border-radius:16px;padding:16px;width:100%;text-align:left;background:var(--surface)}
 .favslot{position:relative}
 .favslot .pencil{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;z-index:2}
 .favempty{aspect-ratio:3/4;border:1.5px dashed #34343f;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--dim);width:100%}
@@ -218,7 +239,7 @@ const S={
   rota:'inicio', user:null, carregando:true,
   entries:[], sessions:[], lists:[], listItems:[], favorites:[null,null,null,null],
   profile:{display_name:'',username:'',bio:'',avatar_url:'',banner_url:'',accent:''},
-  dismissed:[], frase:null, recs:[], recsCarregando:false,
+  extras:[], estimativas:{}, dismissed:[], frase:null, recs:[], recsCarregando:false,
   buscaBiblio:'', filtroStatus:'todos', biblioLimite:60, filtroGenero:'', ordena:'recentes', soFav:false,
   topicoAberto:'chorar', topicosCache:{}, editandoFav:false, retroAberta:false,
   palco:null, sheet:null, toastTimer:null
@@ -241,30 +262,31 @@ function lancado(g){return !g.coming_soon && (!g.release_year || g.release_year<
 const LOCAL_KEY='beaten-local-v1';
 function salvarLocal(){
   if(S.user) return;
-  try{localStorage.setItem(LOCAL_KEY,JSON.stringify({entries:S.entries,sessions:S.sessions,lists:S.lists,listItems:S.listItems,favorites:S.favorites,profile:S.profile,dismissed:S.dismissed}));}catch(e){}
+  try{localStorage.setItem(LOCAL_KEY,JSON.stringify({entries:S.entries,sessions:S.sessions,lists:S.lists,listItems:S.listItems,favorites:S.favorites,profile:S.profile,dismissed:S.dismissed,extras:S.extras}));}catch(e){}
 }
 function carregarLocal(){
   try{const d=JSON.parse(localStorage.getItem(LOCAL_KEY)||'null');if(!d)return;
     S.entries=d.entries||[];S.sessions=d.sessions||[];S.lists=d.lists||[];S.listItems=d.listItems||[];
-    S.favorites=d.favorites||[null,null,null,null];S.profile=Object.assign(S.profile,d.profile||{});S.dismissed=d.dismissed||[];
+    S.favorites=d.favorites||[null,null,null,null];S.profile=Object.assign(S.profile,d.profile||{});S.dismissed=d.dismissed||[];S.extras=d.extras||[];
   }catch(e){}
 }
 async function carregarConta(){
   const uid=S.user.id;
-  const [en,se,li,lii,pr,fv,di]=await Promise.all([
+  const [en,se,li,lii,pr,fv,di,ex]=await Promise.all([
     sb.from('beaten_entries').select('*').eq('user_id',uid).order('updated_at',{ascending:false}),
     sb.from('beaten_sessions').select('*').eq('user_id',uid).order('created_at',{ascending:false}),
     sb.from('beaten_lists').select('*').eq('user_id',uid).order('created_at',{ascending:true}),
     sb.from('beaten_list_items').select('*').eq('user_id',uid).order('position',{ascending:true}),
     sb.from('beaten_profile').select('*').eq('user_id',uid).maybeSingle(),
     sb.from('beaten_profile_favorites').select('*').eq('user_id',uid),
-    sb.from('beaten_dismissed').select('*').eq('user_id',uid)
+    sb.from('beaten_dismissed').select('*').eq('user_id',uid),
+    sb.from('beaten_extras').select('*').eq('user_id',uid)
   ]);
   S.entries=en.data||[]; S.sessions=se.data||[]; S.lists=li.data||[]; S.listItems=lii.data||[];
   if(pr.data) S.profile=Object.assign(S.profile,pr.data);
   S.favorites=[null,null,null,null];
   (fv.data||[]).forEach(f=>{S.favorites[f.slot]={game_key:f.game_key,title:f.title,cover_url:f.cover_url};});
-  S.dismissed=(di.data||[]).map(d=>d.game_key);
+  S.dismissed=(di.data||[]).map(d=>d.game_key); S.extras=(ex&&ex.data)||[];
 }
 async function sincronizarLocal(){
   // ao entrar, sobe o que foi registrado sem conta e ainda não existe na conta
@@ -448,13 +470,12 @@ function cartao(g,opts){
 }
 function grade4(jogos,opts){return '<div class="grid4">'+jogos.map(g=>cartao(g,opts)).join('')+'</div>';}
 function estrelas(nota,aoTocar){
-  let h='<span class="stars">';
-  for(let i=1;i<=10;i++){
-    const cheia=nota!=null&&nota>=i, meia=nota!=null&&nota>=i-0.5&&nota<i;
-    const simbolo=cheia?'★':(meia?'⯪':'★');
-    const cls=cheia||meia?'':'off';
-    if(aoTocar)h+='<button class="'+cls+'" aria-label="Nota '+i+'" onclick="'+aoTocar+'(event,'+i+')">'+simbolo+'</button>';
-    else h+='<span class="'+cls+'">'+simbolo+'</span>';
+  let h='<span class="stars" aria-label="Nota '+(nota!=null?fmtNota(nota)+' de 10':'sem nota')+'">';
+  for(let i=1;i<=5;i++){
+    const v=i*2, cheia=nota!=null&&nota>=v, meia=nota!=null&&nota>v-2&&nota<v;
+    const cls=cheia?'':(meia?'half':'off');
+    if(aoTocar)h+='<button class="'+cls+'" aria-label="Nota '+(v-1)+' ou '+v+'" onclick="'+aoTocar+'(event,'+v+')">★</button>';
+    else h+='<span class="'+cls+'">★</span>';
   }
   return h+'</span>';
 }
@@ -494,6 +515,7 @@ function render(){
   else if(S.rota==='perfil')corpo=viewPerfil();
   app.innerHTML=corpo+navInferior();
   if(S.rota==='topicos')carregarTopico(S.topicoAberto);
+  if(S.rota==='perfil')buscarEstimativasPerfil();
 }
 function viewInicio(){
   const jogando=S.entries.filter(e=>e.status==='jogando');
@@ -518,11 +540,11 @@ function viewInicio(){
         '<div class="s">'+esc([heroi.hours!=null?fmtHoras(heroi.hours)+' jogadas':'',heroi.played_where].filter(Boolean).join(' · ')||'Boa sessão')+'</div></span></button>';
       if(jogando.length>1)h+='<div style="margin-top:14px">'+grade4(jogando.slice(1,5))+'</div>';
     }
-    h+='<h2 class="sec-title">Pra hoje à noite</h2>'+
-      '<button class="tonight press" onclick="abrirHoje()"><span class="moon">☾</span>'+
-      '<span style="flex:1;min-width:0"><b style="font-size:15px">Não sabe o que jogar?</b>'+
-      '<div class="muted small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Quatro perguntas e o beaten escolhe do seu backlog</div></span>'+
-      '<span class="muted">🎟</span></button>';
+    h+='<h2 class="sec-title">Próxima jogatina</h2>'+
+      '<button class="nextcard press" onclick="abrirProxima()"><span class="pad">🎮</span>'+
+      '<span style="flex:1;min-width:0"><b style="font-size:15px">O que jogar agora?</b>'+
+      '<div class="muted small">Tempo, bolso e clima — primeiro o que você já tem</div></span>'+
+      '<span class="muted">›</span></button>';
     if(backlog.length){
       const dica=backlog[Math.floor(Math.random()*Math.min(backlog.length,5))];
       h+='<h2 class="sec-title">Do seu backlog</h2>'+
@@ -574,9 +596,9 @@ function viewBiblioteca(){
 function viewTopicos(){
   let h='<div class="wrap">'+cabecalho('Tópicos');
   h+='<p class="muted small" style="margin-top:8px">Coleções pra descobrir o próximo jogo</p>';
-  h+='<div style="margin-top:18px"><button class="tonight press" onclick="abrirHoje()"><span class="moon">☾</span>'+
-    '<span style="flex:1;min-width:0"><b style="font-size:15px">Pra hoje à noite</b>'+
-    '<div class="muted small">Quatro perguntas e o beaten escolhe</div></span><span class="muted">🎟</span></button></div>';
+  h+='<div style="margin-top:18px"><button class="nextcard press" onclick="abrirProxima()"><span class="pad">🎮</span>'+
+    '<span style="flex:1;min-width:0"><b style="font-size:15px">Próxima jogatina</b>'+
+    '<div class="muted small">Tempo, bolso e clima — primeiro o que você já tem</div></span><span class="muted">›</span></button></div>';
   for(const t of TOPICOS){
     const aberto=S.topicoAberto===t.id;
     h+='<div class="topic'+(aberto?' open':'')+'"><button class="th" onclick="alternarTopico(\''+t.id+'\')">'+
@@ -607,15 +629,18 @@ async function carregarTopico(id){
 }
 function viewPerfil(){
   const zerados=S.entries.filter(e=>e.status==='zerado');
-  const horas=S.entries.reduce((a,e)=>a+(Number(e.hours)||0),0);
+  const horasManuais=S.entries.reduce((a,e)=>a+(Number(e.hours)||0),0);
+  const estZerados=zerados.map(e=>({e,est:estimativaDe(e)})).filter(x=>x.est&&x.est.main&&!(Number(x.e.hours)>0));
+  const horasEst=estZerados.reduce((a,x)=>a+Number(x.est.main),0);
+  const horas=horasManuais+horasEst;
   const notas=S.entries.filter(e=>e.rating!=null);
   const media=notas.length?Math.round(notas.reduce((a,e)=>a+Number(e.rating),0)/notas.length*2)/2:null;
   const backlog=S.entries.filter(e=>e.status==='backlog').length;
   const nome=S.profile.display_name||(S.user?'Você':'Visitante');
-  const banner=S.profile.banner_url||(S.favorites[0]&&entradaDe(S.favorites[0].game_key)?(entradaDe(S.favorites[0].game_key).backdrop_url||''):'');
+  const banner=S.profile.banner_url||'';
   let h='<div class="wrap" style="padding-top:0">';
-  h+='<div class="banner">'+(banner?'<img src="'+esc(banner)+'" alt="" onerror="this.remove()">':'')+'<span class="grad"></span></div>';
-  h+='<div class="prow"><span class="pavatar">'+(S.profile.avatar_url?'<img src="'+esc(S.profile.avatar_url)+'" alt="">':esc(nome.charAt(0).toUpperCase()))+'</span>'+
+  h+='<div class="banner'+(banner?'':' banner-empty')+'">'+(banner?'<img src="'+esc(banner)+'" alt="" onerror="this.remove()">':'')+'<span class="grad"></span></div>';
+  h+='<div class="prow"><span class="pavatar'+(S.profile.avatar_url?'':' empty')+'">'+(S.profile.avatar_url?'<img src="'+esc(S.profile.avatar_url)+'" alt="">':esc(nome.charAt(0).toUpperCase()))+'</span>'+
     '<span style="flex:1;min-width:0"><b style="font-size:18px">'+esc(nome)+'</b>'+
     '<div class="muted small">'+esc(S.profile.username?'@'+S.profile.username+' · beaten':'beaten')+'</div></span>'+
     '<button class="chip press" onclick="abrirEditarPerfil()">Editar</button></div>';
@@ -623,9 +648,12 @@ function viewPerfil(){
   if(!S.user)h+='<div class="card" style="margin-top:18px"><b>Você está sem conta</b><p class="muted small" style="margin:6px 0 12px">Seus jogos ficam só neste aparelho. Entra com a mesma conta do CENA pra guardar tudo na conta.</p><button class="btn btn-amber press" onclick="abrirAuth()">Entrar</button></div>';
   h+='<div class="stats4" style="margin-top:22px">'+
     '<div class="c"><div class="n">'+zerados.length+'</div><div class="l">zerados</div></div>'+
-    '<div class="c"><div class="n">'+fmtHoras(horas||null).replace('—','0h')+'</div><div class="l">horas</div></div>'+
+    '<div class="c"><div class="n">'+(horas?fmtHoras(Math.round(horas)):'—')+'</div><div class="l">horas'+(horasEst?' (est.)':'')+'</div></div>'+
     '<div class="c"><div class="n">'+(media==null?'—':fmtNota(media))+'</div><div class="l">nota média</div></div>'+
     '<div class="c"><div class="n">'+backlog+'</div><div class="l">no backlog</div></div></div>';
+  if(zerados.length)h+='<p class="muted tiny" style="margin-top:10px;text-align:center">'+
+    (estZerados.length?('Horas estimadas pela história principal de '+estZerados.length+' de '+zerados.length+' zerados'+(horasManuais?', somadas às horas que você registrou':'')+'.')
+      :'Buscando estimativa de horas dos seus zerados…')+'</p>';
   h+='<h2 class="sec-title">Favoritos<span class="sp"></span><button onclick="S.editandoFav=!S.editandoFav;render()">'+(S.editandoFav?'Pronto':'✎ Editar')+'</button></h2><div class="grid4">';
   for(let i=0;i<4;i++){
     const f=S.favorites[i];
@@ -649,11 +677,11 @@ function viewPerfil(){
   const zeradosAno=zerados.filter(e=>e.diary_date&&String(e.diary_date).startsWith(String(anoAtual)));
   const marcante=zerados.slice().sort((a,b)=>(b.rating||0)-(a.rating||0))[0];
   h+='<h2 class="sec-title">Sua retrospectiva</h2>'+
-    '<button class="ticket press" onclick="S.retroAberta=!S.retroAberta;render()">'+
+    '<button class="retrocard press" onclick="S.retroAberta=!S.retroAberta;render()">'+
     '<span style="display:flex;gap:12px;align-items:center"><span style="color:var(--amber);font-size:22px">🏆</span>'+
-    '<span style="flex:1"><b>Seu ano em jogos</b><div class="muted small">'+(S.retroAberta?'Toque pra fechar':'Toque pra abrir seu ingresso')+'</div></span><span class="muted">🎟</span></span>'+
+    '<span style="flex:1"><b>Seu ano em jogos</b><div class="muted small">'+(S.retroAberta?'Toque pra fechar':'Toque pra abrir')+'</div></span><span class="muted">›</span></span>'+
     (S.retroAberta?'<span style="display:block;margin-top:14px" class="small">'+
-      (zerados.length?('Você zerou <b>'+zeradosAno.length+'</b> jogo(s) em '+anoAtual+', somou <b>'+fmtHoras(horas||null)+'</b> de jogatina'+(marcante?' e o mais marcante foi <b>'+esc(marcante.title)+'</b>'+(marcante.rating!=null?' (nota '+fmtNota(marcante.rating)+')':''):'')+'.')
+      (zerados.length?('Você zerou <b>'+zeradosAno.length+'</b> jogo(s) em '+anoAtual+', somou <b>'+(horas?fmtHoras(Math.round(horas)):'—')+'</b> de jogatina'+(marcante?' e o mais marcante foi <b>'+esc(marcante.title)+'</b>'+(marcante.rating!=null?' (nota '+fmtNota(marcante.rating)+')':''):'')+'.')
                      :'Zera seu primeiro jogo que a retrospectiva nasce aqui.')+'</span>':'')+
     '</button>';
   h+='<h2 class="sec-title">Suas listas</h2>';
@@ -699,6 +727,17 @@ async function sair(){await sb.auth.signOut();S.user=null;carregarLocal();render
 /* ---------- folhas ---------- */
 function abrirSheet(html){
   $('#overlay').innerHTML='<div class="sheetback" onclick="if(event.target===this)fecharSheet()"><div class="sheet"><div class="grab"></div>'+html+'</div></div>';
+  const sheet=$('#overlay .sheet'); if(!sheet)return;
+  let y0=null,dy=0;
+  sheet.addEventListener('touchstart',ev=>{ if(sheet.scrollTop<=0){y0=ev.touches[0].clientY;dy=0;} },{passive:true});
+  sheet.addEventListener('touchmove',ev=>{
+    if(y0==null)return; dy=ev.touches[0].clientY-y0;
+    if(dy>0&&sheet.scrollTop<=0)sheet.style.transform='translateY('+dy+'px)';
+  },{passive:true});
+  sheet.addEventListener('touchend',()=>{
+    if(dy>90){fecharSheet();return;}
+    sheet.style.transform=''; y0=null; dy=0;
+  });
 }
 function fecharSheet(){$('#overlay').innerHTML='';S.sheet=null;}
 function topoSheet(titulo){return '<div class="top"><h3 style="flex:1">'+esc(titulo)+'</h3><button class="iconbtn press" onclick="fecharSheet()" aria-label="Fechar">✕</button></div>';}
@@ -804,8 +843,8 @@ async function escolherJogo(i){
 }
 function tocarNotaReg(ev,i){
   const r=ev.currentTarget.getBoundingClientRect();
-  reg.nota=(ev.clientX-r.left)<r.width/2?i-0.5:i;
-  if(reg.nota<0.5)reg.nota=0.5;
+  reg.nota=(ev.clientX-r.left)<r.width/2?i-1:i;
+  if(reg.nota<1)reg.nota=1;
   atualizaNotaReg();
 }
 function atualizaNotaReg(){$('#reg-estrelas').innerHTML=estrelas(reg.nota,'tocarNotaReg');$('#reg-nota-num').textContent=reg.nota!=null?fmtNota(reg.nota):'—';}
@@ -885,18 +924,43 @@ function abrirEditarPerfil(){
     '<label class="field" style="margin-top:0">Nome<input id="pf-nome" class="input" value="'+esc(S.profile.display_name||'')+'" placeholder="Seu nome"></label>'+
     '<label class="field">@usuário<input id="pf-user" class="input" value="'+esc(S.profile.username||'')+'" placeholder="iego"></label>'+
     '<label class="field">Bio<textarea id="pf-bio" class="input" placeholder="Uma frase sobre você nos jogos">'+esc(S.profile.bio||'')+'</textarea></label>'+
-    '<label class="field">Foto (URL)<input id="pf-avatar" class="input" value="'+esc(S.profile.avatar_url||'')+'" placeholder="https://…"></label>'+
-    '<label class="field">Banner (URL)<input id="pf-banner" class="input" value="'+esc(S.profile.banner_url||'')+'" placeholder="https://…"></label>'+
+    '<label class="field">Foto de perfil<input id="pf-avatar-file" class="input" type="file" accept="image/*" onchange="fotoPerfilUpload(this,\'avatar\')"></label>'+
+    '<label class="field">ou foto por URL<input id="pf-avatar" class="input" value="'+esc((S.profile.avatar_url||'').startsWith('data:')?'':S.profile.avatar_url||'')+'" placeholder="https://…"></label>'+
+    '<label class="field">Papel de parede<input id="pf-banner-file" class="input" type="file" accept="image/*" onchange="fotoPerfilUpload(this,\'banner\')"></label>'+
+    '<label class="field">ou papel de parede por URL<input id="pf-banner" class="input" value="'+esc((S.profile.banner_url||'').startsWith('data:')?'':S.profile.banner_url||'')+'" placeholder="https://…"></label>'+
+    ((S.profile.avatar_url||S.profile.banner_url)?'<div style="display:flex;gap:8px;margin-top:14px">'+
+      (S.profile.avatar_url?'<button class="chip press" onclick="limparFotoPerfil(\'avatar\')">Tirar foto</button>':'')+
+      (S.profile.banner_url?'<button class="chip press" onclick="limparFotoPerfil(\'banner\')">Tirar papel de parede</button>':'')+'</div>':'')+
     '<label class="field">Cor de destaque<div style="display:flex;gap:10px">'+
       acentos.map(c=>'<button class="accentdot press '+(S.profile.accent===c?'on':'')+'" style="background:'+c+'" onclick="S.profile.accent=\''+c+'\';abrirEditarPerfil()" aria-label="Cor"></button>').join('')+'</div></label>'+
     '<button class="btn btn-amber btn-block press" style="margin-top:20px" onclick="salvarPerfil()">Salvar perfil</button>');
+}
+let fotoPendente={};
+function fotoPerfilUpload(input,qual){
+  const file=input.files&&input.files[0]; if(!file)return;
+  const img=new Image();
+  img.onload=()=>{
+    const max=qual==='banner'?1200:480, c=document.createElement('canvas');
+    const esc2=Math.min(1,max/img.width);
+    c.width=Math.round(img.width*esc2);c.height=Math.round(img.height*esc2);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    fotoPendente[qual]=c.toDataURL('image/jpeg',0.82);
+    toast(qual==='banner'?'Papel de parede pronto, salva o perfil':'Foto pronta, salva o perfil');
+  };
+  img.src=URL.createObjectURL(file);
+}
+function limparFotoPerfil(qual){
+  fotoPendente[qual]='';
+  const campo=$(qual==='avatar'?'#pf-avatar':'#pf-banner'); if(campo)campo.value='';
+  toast('Vai sair ao salvar o perfil');
 }
 async function salvarPerfil(){
   S.profile.display_name=$('#pf-nome').value.trim();
   S.profile.username=$('#pf-user').value.trim().replace(/^@/,'');
   S.profile.bio=$('#pf-bio').value.trim();
-  S.profile.avatar_url=$('#pf-avatar').value.trim();
-  S.profile.banner_url=$('#pf-banner').value.trim();
+  S.profile.avatar_url=fotoPendente.avatar!==undefined?fotoPendente.avatar:($('#pf-avatar').value.trim()||((S.profile.avatar_url||'').startsWith('data:')?S.profile.avatar_url:''));
+  S.profile.banner_url=fotoPendente.banner!==undefined?fotoPendente.banner:($('#pf-banner').value.trim()||((S.profile.banner_url||'').startsWith('data:')?S.profile.banner_url:''));
+  fotoPendente={};
   aplicarAcento();
   if(S.user){
     const {error}=await sb.from('beaten_profile').upsert({user_id:S.user.id,display_name:S.profile.display_name,username:S.profile.username,bio:S.profile.bio,avatar_url:S.profile.avatar_url,banner_url:S.profile.banner_url,accent:S.profile.accent||'',updated_at:new Date().toISOString()},{onConflict:'user_id'});
@@ -906,66 +970,116 @@ async function salvarPerfil(){
 }
 function aplicarAcento(){if(S.profile.accent)document.documentElement.style.setProperty('--amber',S.profile.accent);}
 
-let hoje={passo:0,respostas:{},escolha:null,pool:[]};
-const PERGUNTAS=[
- {id:'tempo',q:'Quanto tempo você tem?',ops:['Uma horinha','A noite toda','Quero zerar algo']},
- {id:'clima',q:'Qual o clima de hoje?',ops:['História forte','Adrenalina','Relaxar','Rir um pouco']},
- {id:'companhia',q:'Sozinho ou acompanhado?',ops:['Sozinho','A dois']},
- {id:'desafio',q:'E o desafio?',ops:['Pode vir','Hoje não','Tensão boa']}
-];
-function abrirHoje(){hoje={passo:0,respostas:{},escolha:null,pool:[]};renderHoje();}
-function renderHoje(){
-  const pool=S.entries.filter(e=>['backlog','quero','jogando'].includes(e.status));
-  if(!pool.length){
-    abrirSheet(topoSheet('Pra hoje à noite')+'<p class="muted">Seu backlog está vazio. Registra uns jogos como Backlog ou Quero jogar que eu escolho pra você.</p>'+
-      '<button class="btn btn-amber btn-block press" style="margin-top:18px" onclick="abrirRegistrar()">Registrar um jogo</button>');
-    return;
+/* ---------- estimativa de horas (HowLongToBeat via servidor) ---------- */
+function estimativaDe(g){
+  const manual=S.extras.find(x=>x.game_key===g.game_key&&x.kind==='estimativa');
+  if(manual&&(manual.hours_main||manual.hours_extra||manual.hours_comp))
+    return {main:manual.hours_main,extra:manual.hours_extra,comp:manual.hours_comp,fonte:'você informou'};
+  return S.estimativas[g.game_key]||null;
+}
+async function buscarEstimativa(g){
+  if(!g||S.estimativas[g.game_key]!==undefined)return S.estimativas[g.game_key];
+  try{
+    const cache=JSON.parse(localStorage.getItem('beaten-hltb-v1')||'{}');
+    if(cache[g.game_key]&&Date.now()-cache[g.game_key].t<7*864e5){S.estimativas[g.game_key]=cache[g.game_key].v;return cache[g.game_key].v;}
+  }catch(e){}
+  try{
+    const r=await fetch('/api/hltb?q='+encodeURIComponent(g.title));
+    const d=r.ok?await r.json():null;
+    const v=d&&d.found?{main:d.main,extra:d.extra,comp:d.comp,fonte:'HowLongToBeat'}:null;
+    S.estimativas[g.game_key]=v;
+    try{
+      const cache=JSON.parse(localStorage.getItem('beaten-hltb-v1')||'{}');
+      cache[g.game_key]={t:Date.now(),v};
+      localStorage.setItem('beaten-hltb-v1',JSON.stringify(cache));
+    }catch(e){}
+    return v;
+  }catch(e){S.estimativas[g.game_key]=null;return null;}
+}
+let estimativasPerfilBuscando=false;
+async function buscarEstimativasPerfil(){
+  if(estimativasPerfilBuscando)return; estimativasPerfilBuscando=true;
+  const zerados=S.entries.filter(e=>e.status==='zerado'&&!(Number(e.hours)>0)&&S.estimativas[e.game_key]===undefined&&!estimativaDe(e));
+  for(let i=0;i<zerados.length;i+=4){
+    await Promise.all(zerados.slice(i,i+4).map(e=>buscarEstimativa(e)));
+    if(S.rota==='perfil')render();
   }
-  if(hoje.escolha){
-    const g=hoje.escolha;
-    abrirSheet(topoSheet('Pra hoje à noite')+
-      '<p class="muted small" style="text-align:center">Hoje à noite é</p>'+
-      '<div style="width:160px;margin:14px auto"><span class="cover">'+(g.cover_url?'<img src="'+esc(g.cover_url)+'" alt="" onerror="this.remove()">':'<span class="fallback">'+esc(g.title)+'</span>')+'</span></div>'+
-      '<h3 style="text-align:center;font-size:20px">'+esc(g.title)+'</h3>'+
-      '<p class="muted small" style="text-align:center;margin-top:6px">'+esc([g.release_year,(g.genres||[]).join(', ')].filter(Boolean).join(' · '))+'</p>'+
-      '<div style="display:flex;gap:10px;margin-top:20px"><button class="btn btn-amber press" style="flex:1" onclick="fecharSheet();abrirPalco(\''+esc(g.game_key)+'\')">Bora</button>'+
-      '<button class="btn press" style="flex:1" onclick="outraOpcaoHoje()">Outra opção</button></div>'+
-      '<div style="text-align:center;margin-top:14px"><button class="muted small" onclick="abrirHoje()">Responder de novo</button></div>');
-    return;
+  estimativasPerfilBuscando=false;
+}
+
+/* ---------- próxima jogatina ---------- */
+let proxima={tempo:'',fonte:'meu',clima:'',resultados:null,buscando:false};
+function abrirProxima(){proxima={tempo:'',fonte:'meu',clima:'',resultados:null,buscando:false};renderProxima();}
+function chipsProxima(campo,ops){
+  return '<div class="chips">'+ops.map(o=>'<button class="chip press '+(proxima[campo]===o[0]?'on':'')+'" onclick="proxima.'+campo+'=\''+o[0]+'\';renderProxima()">'+o[1]+'</button>').join('')+'</div>';
+}
+function renderProxima(){
+  let h=topoSheet('Próxima jogatina')+
+    '<p class="muted small">Jogo é compromisso e custa dinheiro. Primeiro o que você já tem; compra só se você pedir.</p>'+
+    '<label class="field">Quanto tempo você tem pra esse jogo?'+chipsProxima('tempo',[['curto','Poucas horas'],['fimdesemana','Um fim de semana'],['longo','Pode ser longo']])+'</label>'+
+    '<label class="field">De onde?'+chipsProxima('fonte',[['meu','Do meu backlog'],['gratis','Grátis ou promoção'],['qualquer','Qualquer um']])+'</label>'+
+    '<label class="field">Clima'+chipsProxima('clima',[['','Tanto faz'],['historia','História forte'],['adrenalina','Adrenalina'],['relaxar','Relaxar'],['dois','A dois']])+'</label>'+
+    '<button class="btn btn-amber btn-block press" style="margin-top:20px" onclick="buscarProxima()">'+(proxima.buscando?'Procurando…':'Achar minha próxima jogatina')+'</button>';
+  if(proxima.resultados){
+    if(!proxima.resultados.length)h+='<p class="muted small" style="margin-top:16px">Nada bateu com isso agora. Afrouxa um filtro ou registra mais jogos no backlog.</p>';
+    else h+='<div style="margin-top:18px;display:flex;flex-direction:column;gap:8px">'+
+      proxima.resultados.map((g,i)=>'<button class="result press" onclick="fecharSheet();abrirPalco(\''+esc(g.game_key)+'\')">'+
+        (g.cover_url?'<img src="'+esc(g.cover_url)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'<span style="width:36px;height:48px;border-radius:6px;background:var(--surface);flex:none"></span>')+
+        '<span style="flex:1;min-width:0"><b style="font-size:14px">'+esc(g.title)+'</b>'+
+        '<div class="muted tiny">'+esc(g.motivoProxima||'')+'</div></span><span class="muted">›</span></button>').join('')+'</div>';
   }
-  const p=PERGUNTAS[hoje.passo];
-  abrirSheet(topoSheet('Pra hoje à noite')+
-    '<p class="muted small">'+(hoje.passo+1)+' de '+PERGUNTAS.length+'</p>'+
-    '<div class="progress" style="margin:10px 0 18px"><i style="width:'+((hoje.passo)/PERGUNTAS.length*100)+'%"></i></div>'+
-    '<h3 style="font-size:19px">'+esc(p.q)+'</h3>'+
-    p.ops.map(op=>'<button class="opt press" onclick="responderHoje(\''+p.id+'\',\''+esc(op)+'\')">'+esc(op)+'</button>').join('')+
-    (hoje.passo>0?'<div style="margin-top:16px"><button class="muted small" onclick="hoje.passo--;renderHoje()">← Voltar</button></div>':''));
+  abrirSheet(h);
 }
-function responderHoje(id,op){
-  hoje.respostas[id]=op;hoje.passo++;
-  if(hoje.passo>=PERGUNTAS.length){escolherHoje();}
-  renderHoje();
+function cabeNoTempo(est){
+  if(!proxima.tempo||proxima.tempo==='longo')return true;
+  if(!est||!est.main)return true; /* sem estimativa não exclui, só não promete */
+  if(proxima.tempo==='curto')return est.main<=8;
+  if(proxima.tempo==='fimdesemana')return est.main<=20;
+  return true;
 }
-function pontuaHoje(e){
-  const r=hoje.respostas;const generos=(e.genres||[]).join(' ').toLowerCase();let pontos=Math.random()*3;
-  if(r.clima==='História forte'&&/rpg|aventura/.test(generos))pontos+=3;
-  if(r.clima==='Adrenalina'&&/ação|corrida|tiro/.test(generos))pontos+=3;
-  if(r.clima==='Relaxar'&&/simulação|casual|estratégia/.test(generos))pontos+=3;
-  if(r.companhia==='A dois'&&/cooperativo|multiplayer|casual/.test(generos+' '+(e.description||'').toLowerCase()))pontos+=3;
-  if(r.desafio==='Pode vir'&&/souls|rogue/.test((e.title+' '+generos).toLowerCase()))pontos+=2;
-  if(e.status==='jogando'&&r.tempo==='Uma horinha')pontos+=2;
-  if(e.status==='quero')pontos+=1;
-  return pontos;
+function climaBate(g){
+  if(!proxima.clima)return true;
+  const t=((g.genres||[]).join(' ')+' '+(g.description||'')+' '+g.title).toLowerCase();
+  if(proxima.clima==='historia')return /rpg|aventura|história/.test(t);
+  if(proxima.clima==='adrenalina')return /ação|corrida|tiro|fps/.test(t);
+  if(proxima.clima==='relaxar')return /simulação|casual|estratégia|indie/.test(t);
+  if(proxima.clima==='dois')return /cooperativo|multiplayer|casual|co-op/.test(t);
+  return true;
 }
-function escolherHoje(excluir){
-  let pool=S.entries.filter(e=>['backlog','quero','jogando'].includes(e.status)&&lancado(e));
-  if(excluir)pool=pool.filter(e=>e.game_key!==excluir);
-  if(!pool.length)pool=S.entries.filter(e=>['backlog','quero','jogando'].includes(e.status));
-  pool.sort((a,b)=>pontuaHoje(b)-pontuaHoje(a));
-  hoje.pool=pool;
-  hoje.escolha=pool[Math.floor(Math.random()*Math.min(3,pool.length))];
+async function buscarProxima(){
+  proxima.buscando=true;renderProxima();
+  const meus=S.entries.filter(e=>['backlog','quero','jogando'].includes(e.status)&&lancado(e));
+  await Promise.all(meus.slice(0,24).map(e=>buscarEstimativa(e)));
+  let candidatos=meus.filter(e=>climaBate(e)&&cabeNoTempo(estimativaDe(e)))
+    .map(e=>Object.assign({},e,{motivoProxima:(e.status==='jogando'?'Você já está jogando':e.status==='quero'?'Do seu quero jogar':'Do seu backlog')+
+      (estimativaDe(e)&&estimativaDe(e).main?' · ~'+fmtHoras(Math.round(estimativaDe(e).main))+' de história':'')+' · já é seu, custo zero'}));
+  candidatos=embaralha(candidatos);
+  if(proxima.fonte!=='meu'){
+    try{
+      const r=await fetch('https://www.cheapshark.com/api/1.0/deals?pageSize=40&sortBy=Deal%20Rating&desc=1'+(proxima.fonte==='gratis'?'&upperPrice=15':''));
+      if(r.ok){
+        const deals=await r.json();const naEstante=new Set(S.entries.map(e=>e.game_key));
+        const achados=[];
+        for(const d of deals){
+          if(!d.steamAppID)continue;
+          const key='steam:'+d.steamAppID;
+          if(naEstante.has(key)||S.dismissed.includes(key)||achados.some(a=>a.game_key===key))continue;
+          const preco=Number(d.salePrice),normal=Number(d.normalPrice);
+          if(proxima.fonte==='gratis'&&preco>15)continue;
+          achados.push({game_key:key,steam_id:Number(d.steamAppID),title:d.title,
+            cover_url:'https://cdn.cloudflare.steamstatic.com/steam/apps/'+d.steamAppID+'/library_600x900.jpg',
+            backdrop_url:'https://cdn.cloudflare.steamstatic.com/steam/apps/'+d.steamAppID+'/header.jpg',
+            release_year:d.releaseDate?new Date(d.releaseDate*1000).getFullYear():null,genres:[],platforms:[],developer:'',description:'',
+            motivoProxima:preco===0?'Grátis agora':('US$ '+preco.toFixed(2).replace('.',',')+(normal>preco?' (era US$ '+normal.toFixed(2).replace('.',',')+')':''))});
+          if(achados.length>=6)break;
+        }
+        candidatos=proxima.fonte==='gratis'?achados.concat(candidatos):candidatos.concat(achados);
+      }
+    }catch(e){}
+  }
+  proxima.resultados=candidatos.slice(0,6);
+  proxima.buscando=false;renderProxima();
 }
-function outraOpcaoHoje(){escolherHoje(hoje.escolha.game_key);renderHoje();}
 </script>
 <script>
 /* ---------- página do jogo (Palco) ---------- */
@@ -982,6 +1096,7 @@ async function abrirPalco(gameKey){
   }
   if(!g)return;
   S.palco=g;renderPalco();
+  buscarEstimativa(g).then(()=>{if(S.palco&&S.palco.game_key===gameKey)renderPalco();});
   const detalhado=await detalhesJogo(g);
   if(detalhado&&detalhado!==g){catalogoPorChave[gameKey]=detalhado;if(S.palco&&S.palco.game_key===gameKey){S.palco=Object.assign({},detalhado,entradaDe(gameKey)||{});renderPalco();}}
 }
@@ -1004,13 +1119,13 @@ function renderPalco(){
       '<div class="muted small" style="margin-top:6px">'+esc([dados.release_year,(dados.genres||[]).join(', ')].filter(Boolean).join(' · '))+'</div>'+
       ((dados.platforms||[]).length||dados.developer?'<div class="muted small">'+esc([dados.developer,(dados.platforms||[]).join(' · ')].filter(Boolean).join(' · '))+'</div>':'')+
       '</span></div>'+
-    '<div class="chips" style="margin-top:18px">'+
-      '<button class="chip amber press" onclick="abrirRegistrar(S.palco)">✎ Registrar</button>'+
-      '<button class="chip press" onclick="mudarStatus(\'backlog\')">🔖 Backlog</button>'+
-      '<button class="chip press" onclick="mudarStatus(\'quero\')">✦ Quero jogar</button>'+
-      '<button class="chip press" onclick="alternarFavorito()">'+(e&&e.favorite?'♥ Favorito':'♡ Favorito')+'</button>'+
-      '<button class="chip press" onclick="abrirListasDoJogo()">＋ Lista</button>'+
-      (!e?'<button class="chip press" onclick="semInteresse()">Não tenho interesse</button>':'')+
+    '<div class="actgrid">'+
+      '<button class="actbtn amber press" onclick="abrirRegistrar(S.palco)">✎ Registrar</button>'+
+      '<button class="actbtn press '+(e&&e.status==='backlog'?'on':'')+'" onclick="mudarStatus(\'backlog\')">🔖 Backlog</button>'+
+      '<button class="actbtn press '+(e&&e.status==='quero'?'on':'')+'" onclick="mudarStatus(\'quero\')">✦ Quero jogar</button>'+
+      '<button class="actbtn press '+(e&&e.favorite?'on':'')+'" onclick="alternarFavorito()">'+(e&&e.favorite?'♥ Favorito':'♡ Favorito')+'</button>'+
+      '<button class="actbtn press" onclick="abrirListasDoJogo()">＋ Lista</button>'+
+      (!e?'<button class="actbtn press" onclick="semInteresse()">Sem interesse</button>':'<span></span>')+
     '</div>'+
     '<div class="card" style="margin-top:18px"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">'+
       '<b style="font-size:14px">Sua nota</b>'+estrelas(e?e.rating:null,'tocarNotaPalco')+
@@ -1021,6 +1136,8 @@ function renderPalco(){
       '<div><div class="l">Onde jogou</div><div class="v">'+esc(e&&e.played_where?e.played_where:'—')+'</div></div>'+
       '<div><div class="l">Quando</div><div class="v">'+esc(e?dataLabel(e):'—')+'</div></div></div></div>'+
     (dados.description?'<p style="margin-top:18px;font-size:14px;color:var(--soft)">'+esc(dados.description)+'</p>':'')+
+    secaoHorasHtml(dados)+
+    secaoExtrasHtml(dados)+
     (e&&e.review?'<h2 class="sec-title">Sua review</h2><div class="card"><p style="font-size:14px">'+esc(e.review)+'</p></div>':'')+
     '<h2 class="sec-title">Diário de sessões</h2>'+
     (sessoes.length?sessoes.map(s=>'<div class="session" style="margin-bottom:8px"><span class="muted">◷</span>'+
@@ -1038,6 +1155,95 @@ function renderPalco(){
   document.body.appendChild(div);
   div.scrollTop=0;
 }
+function secaoHorasHtml(g){
+  const est=estimativaDe(g);
+  let h='<h2 class="sec-title">Quanto tempo pra zerar</h2>';
+  if(est&&(est.main||est.extra||est.comp)){
+    const cel=(v,l)=>'<div class="h"><div class="v">'+(v?fmtHoras(Math.round(v)):'—')+'</div><div class="l">'+l+'</div></div>';
+    h+='<div class="hltb">'+cel(est.main,'História principal')+cel(est.extra,'Principal + extras')+cel(est.comp,'Completista')+'</div>'+
+      '<p class="muted tiny" style="margin-top:8px">Estimativa de jogadores'+(est.fonte?' · '+esc(est.fonte):'')+'. Seu ritmo pode variar.</p>';
+  }else if(S.estimativas[g.game_key]===undefined){
+    h+='<p class="muted small">Buscando estimativa de horas…</p>';
+  }else{
+    h+='<p class="muted small">Sem estimativa pra esse jogo ainda.</p>';
+  }
+  h+='<div style="margin-top:10px"><button class="chip press" onclick="abrirEstimativaManual()">Informar horas</button></div>';
+  return h;
+}
+function abrirEstimativaManual(){
+  const g=S.palco; const atual=S.extras.find(x=>x.game_key===g.game_key&&x.kind==='estimativa')||{};
+  abrirSheet(topoSheet('Horas pra zerar')+
+    '<p class="muted small">Sua estimativa vale mais que a da internet.</p>'+
+    '<label class="field">História principal (h)<input id="est-main" class="input" inputmode="decimal" value="'+esc(atual.hours_main||'')+'" placeholder="Ex.: 25"></label>'+
+    '<label class="field">Principal + extras (h)<input id="est-extra" class="input" inputmode="decimal" value="'+esc(atual.hours_extra||'')+'" placeholder="Ex.: 40"></label>'+
+    '<label class="field">Completista (h)<input id="est-comp" class="input" inputmode="decimal" value="'+esc(atual.hours_comp||'')+'" placeholder="Ex.: 80"></label>'+
+    '<button class="btn btn-amber btn-block press" style="margin-top:20px" onclick="salvarEstimativaManual()">Salvar estimativa</button>');
+}
+async function salvarExtra(extra){
+  const i=S.extras.findIndex(x=>x.game_key===extra.game_key&&x.kind===extra.kind&&x.name===extra.name);
+  if(S.user){
+    const row=Object.assign({user_id:S.user.id,updated_at:new Date().toISOString()},extra);
+    const {data,error}=await sb.from('beaten_extras').upsert(row,{onConflict:'user_id,game_key,kind,name'}).select().single();
+    if(error){toast('Não consegui salvar');return null;}
+    if(i>=0)S.extras[i]=data; else S.extras.push(data);
+    return data;
+  }
+  const dados=Object.assign({id:'local-'+Date.now()},extra);
+  if(i>=0)S.extras[i]=dados; else S.extras.push(dados);
+  salvarLocal(); return dados;
+}
+async function salvarEstimativaManual(){
+  const num=id=>{const v=($(id).value||'').replace(',','.').trim();return v?Number(v):null;};
+  await salvarExtra({game_key:S.palco.game_key,kind:'estimativa',name:'',status:'tenho',
+    hours_main:num('#est-main'),hours_extra:num('#est-extra'),hours_comp:num('#est-comp')});
+  fecharSheet();renderPalco();render();toast('Estimativa salva');
+}
+const MODOS=['Campanha','Multiplayer','Cooperativo','Online','Tela dividida'];
+function secaoExtrasHtml(g){
+  const dlcsCatalogo=(g.dlcs||[]);
+  const meus=S.extras.filter(x=>x.game_key===g.game_key&&x.kind==='dlc');
+  const nomes=[...new Set([...dlcsCatalogo,...meus.map(x=>x.name)])];
+  let h='<h2 class="sec-title">Conteúdo extra</h2>';
+  if((g.modes||[]).length||true){
+    const modosMeus=S.extras.filter(x=>x.game_key===g.game_key&&x.kind==='modo'&&x.status==='tenho').map(x=>x.name);
+    const modosAtivos=[...new Set([...(g.modes||[]),...modosMeus])];
+    h+='<div class="chips" style="margin-bottom:14px">'+MODOS.map(m=>{
+      const on=modosAtivos.includes(m);
+      return '<button class="chip press '+(on?'on':'')+'" onclick="alternarModo(\''+m+'\')">'+(on?'✓ ':'')+m+'</button>';
+    }).join('')+'</div>';
+  }
+  if(nomes.length){
+    h+=nomes.map(nome=>{
+      const meu=meus.find(x=>x.name===nome);
+      const st=meu?meu.status:'';
+      const seg=[['quero','Quero'],['tenho','Tenho'],['zerei','Zerei']].map(o=>
+        '<button class="'+(st===o[0]?'on':'')+'" onclick="marcarDlc(\''+esc(nome).replace(/'/g,"\\'")+'\',\''+o[0]+'\')">'+o[1]+'</button>').join('');
+      return '<div class="extra-row"><span class="t">'+esc(nome)+'</span><span class="seg">'+seg+'</span></div>';
+    }).join('');
+  }else{
+    h+='<p class="muted small">Nenhuma DLC conhecida pra esse jogo. Se tiver, adiciona aqui embaixo.</p>';
+  }
+  h+='<div style="display:flex;gap:8px;margin-top:10px"><input id="nova-dlc" class="input" style="flex:1;min-height:44px" placeholder="Nome da DLC ou expansão">'+
+    '<button class="btn press" onclick="adicionarDlc()">Adicionar</button></div>';
+  return h;
+}
+async function marcarDlc(nome,status){
+  const atual=S.extras.find(x=>x.game_key===S.palco.game_key&&x.kind==='dlc'&&x.name===nome);
+  await salvarExtra({game_key:S.palco.game_key,kind:'dlc',name:nome,status:atual&&atual.status===status?'nao':status});
+  renderPalco();
+}
+async function adicionarDlc(){
+  const nome=($('#nova-dlc').value||'').trim(); if(!nome){toast('Escreve o nome da DLC');return;}
+  await salvarExtra({game_key:S.palco.game_key,kind:'dlc',name:nome,status:'quero'});
+  renderPalco();toast('DLC adicionada');
+}
+async function alternarModo(modo){
+  const atual=S.extras.find(x=>x.game_key===S.palco.game_key&&x.kind==='modo'&&x.name===modo);
+  const catalogo=(S.palco.modes||[]).includes(modo);
+  if(catalogo&&!atual){toast(modo+' já consta no catálogo desse jogo');return;}
+  await salvarExtra({game_key:S.palco.game_key,kind:'modo',name:modo,status:atual&&atual.status==='tenho'?'nao':'tenho'});
+  renderPalco();
+}
 function fecharPalcoSemLimpar(){const p=$('#palco');if(p)p.remove();}
 async function mudarStatus(status){
   const g=S.palco;const e=entradaDe(g.game_key);
@@ -1051,7 +1257,7 @@ async function alternarFavorito(){
 }
 async function tocarNotaPalco(ev,i){
   const r=ev.currentTarget.getBoundingClientRect();
-  let nota=(ev.clientX-r.left)<r.width/2?i-0.5:i; if(nota<0.5)nota=0.5;
+  let nota=(ev.clientX-r.left)<r.width/2?i-1:i; if(nota<1)nota=1;
   const g=S.palco;const e=entradaDe(g.game_key);
   await salvarEntrada(Object.assign({},g,e||{},{rating:nota}));
   renderPalco();render();toast('Nota '+fmtNota(nota)+' pra '+g.title);

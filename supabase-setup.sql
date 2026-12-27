@@ -104,3 +104,22 @@ begin
     execute format('grant select, insert, update, delete on public.%I to authenticated', t);
   end loop;
 end $$;
+
+-- 27/12/2026: conteúdo extra (DLCs, modos, estimativa manual de horas)
+create table if not exists public.beaten_extras (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  game_key text not null,
+  kind text not null check (kind in ('dlc','modo','estimativa')),
+  name text not null default '',
+  status text not null default 'quero' check (status in ('quero','tenho','zerei','nao')),
+  hours_main numeric(8,1), hours_extra numeric(8,1), hours_comp numeric(8,1),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (user_id, game_key, kind, name)
+);
+alter table public.beaten_extras enable row level security;
+drop policy if exists beaten_extras_dono on public.beaten_extras;
+create policy beaten_extras_dono on public.beaten_extras for all to authenticated
+  using (auth.uid() = user_id) with check (auth.uid() = user_id);
+revoke all on public.beaten_extras from anon;
+grant select, insert, update, delete on public.beaten_extras to authenticated;
