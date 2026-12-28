@@ -939,6 +939,1386 @@
    "nota": 85,
    "url": "https://www.metacritic.com/game/pragmata/",
    "plataforma": "PS5"
+  },
+  "manual:metal-gear-solid": {
+   "nota": 94,
+   "url": "https://www.metacritic.com/game/metal-gear-solid/",
+   "plataforma": null
+  },
+  "manual:metal-gear-solid-2-sons-of-liberty": {
+   "nota": 96,
+   "url": null,
+   "plataforma": null
+  },
+  "manual:metal-gear-solid-peace-walker": {
+   "nota": 89,
+   "url": "https://www.metacritic.com/game/metal-gear-solid-peace-walker/",
+   "plataforma": null
+  },
+  "manual:metal-gear-solid-snake-eater": {
+   "nota": 94,
+   "url": "https://www.metacritic.com/game/metal-gear-solid/",
+   "plataforma": null
+  },
+  "manual:god-of-war-chains-of-olympus": {
+   "nota": 91,
+   "url": "https://www.metacritic.com/game/god-of-war-chains-of-olympus/",
+   "plataforma": null
+  },
+  "manual:god-of-war-ghost-of-sparta": {
+   "nota": 86,
+   "url": "https://www.metacritic.com/game/god-of-war-ghost-of-sparta/",
+   "plataforma": null
+  },
+  "manual:god-of-war-ascension": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/god-of-war-ascension/",
+   "plataforma": null
+  },
+  "manual:resident-evil": {
+   "nota": 91,
+   "url": "https://www.metacritic.com/game/resident-evil/",
+   "plataforma": null
+  },
+  "manual:resident-evil-2": {
+   "nota": 91,
+   "url": "https://www.metacritic.com/game/resident-evil-2/",
+   "plataforma": null
+  },
+  "manual:resident-evil-3-nemesis": {
+   "nota": 91,
+   "url": "https://www.metacritic.com/game/resident-evil-3-nemesis/",
+   "plataforma": null
+  },
+  "manual:resident-evil-code-veronica": {
+   "nota": 94,
+   "url": "https://www.metacritic.com/game/resident-evil-code-veronica/",
+   "plataforma": null
+  },
+  "manual:resident-evil-4": {
+   "nota": 93,
+   "url": "https://www.metacritic.com/game/resident-evil-4/",
+   "plataforma": null
+  },
+  "manual:resident-evil-7-biohazard": {
+   "nota": 83,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:resident-evil-2-remake": {
+   "nota": 89,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:resident-evil-3-remake": {
+   "nota": 77,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:devil-may-cry-5": {
+   "nota": 89,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:assassin-s-creed-rogue": {
+   "nota": 74,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:assassin-s-creed-unity": {
+   "nota": 72,
+   "url": "https://www.metacritic.com/game/assassins-creed-unity/",
+   "plataforma": null
+  },
+  "manual:assassin-s-creed-syndicate": {
+   "nota": 74,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:assassin-s-creed-origins": {
+   "nota": 81,
+   "url": "https://www.metacritic.com/game/assassins-creed-origins/",
+   "plataforma": null
+  },
+  "manual:assassin-s-creed-odyssey": {
+   "nota": 83,
+   "url": "https://www.metacritic.com/game/assassins-creed-odyssey/",
+   "plataforma": null
+  },
+  "manual:assassin-s-creed-valhalla": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/assassins-creed-valhalla/",
+   "plataforma": null
+  },
+  "manual:assassin-s-creed-mirage": {
+   "nota": 76,
+   "url": "https://www.metacritic.com/game/assassins-creed-mirage/",
+   "plataforma": null
+  },
+  "manual:assassin-s-creed-shadows": {
+   "nota": 81,
+   "url": "https://www.metacritic.com/game/assassins-creed-shadows/",
+   "plataforma": null
+  },
+  "manual:grand-theft-auto-2": {
+   "nota": 70,
+   "url": null,
+   "plataforma": null
+  },
+  "manual:grand-theft-auto-iii": {
+   "nota": 97,
+   "url": "https://www.metacritic.com/game/grand-theft-auto-iii/",
+   "plataforma": null
+  },
+  "manual:grand-theft-auto-vice-city": {
+   "nota": 95,
+   "url": "https://www.metacritic.com/game/grand-theft-auto-vice-city/",
+   "plataforma": null
+  },
+  "manual:grand-theft-auto-liberty-city-stories": {
+   "nota": 88,
+   "url": "https://www.metacritic.com/game/grand-theft-auto-liberty-city-stories/",
+   "plataforma": null
+  },
+  "manual:grand-theft-auto-vice-city-stories": {
+   "nota": 86,
+   "url": "https://www.metacritic.com/game/grand-theft-auto-vice-city-stories/",
+   "plataforma": null
+  },
+  "manual:grand-theft-auto-iv": {
+   "nota": 90,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:grand-theft-auto-chinatown-wars": {
+   "nota": 93,
+   "url": "https://www.metacritic.com/game/grand-theft-auto-chinatown-wars/",
+   "plataforma": null
+  },
+  "manual:grand-theft-auto-vi": {
+   "nota": 98,
+   "url": "https://www.metacritic.com/game/grand-theft-auto-vi/",
+   "plataforma": null
+  },
+  "manual:uncharted-golden-abyss": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/uncharted-golden-abyss/",
+   "plataforma": null
+  },
+  "manual:uncharted-4-a-thief-s-end": {
+   "nota": 93,
+   "url": "https://www.metacritic.com/game/uncharted-4-a-thiefs-end/",
+   "plataforma": null
+  },
+  "manual:uncharted-the-lost-legacy": {
+   "nota": 84,
+   "url": "https://www.metacritic.com/game/uncharted-the-lost-legacy/",
+   "plataforma": null
+  },
+  "manual:death-stranding": {
+   "nota": 86,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:call-of-duty": {
+   "nota": 91,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:call-of-duty-2": {
+   "nota": 86,
+   "url": null,
+   "plataforma": null
+  },
+  "manual:call-of-duty-3": {
+   "nota": 82,
+   "url": "https://www.metacritic.com/game/call-of-duty-3/",
+   "plataforma": null
+  },
+  "manual:call-of-duty-world-at-war": {
+   "nota": 83,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:call-of-duty-ghosts": {
+   "nota": 68,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:call-of-duty-advanced-warfare": {
+   "nota": 78,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:call-of-duty-infinite-warfare": {
+   "nota": 73,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:call-of-duty-wwii": {
+   "nota": 79,
+   "url": "https://www.metacritic.com/game/call-of-duty-wwii/",
+   "plataforma": null
+  },
+  "manual:call-of-duty-black-ops-4": {
+   "nota": 83,
+   "url": "https://www.metacritic.com/game/call-of-duty-black-ops-4/",
+   "plataforma": null
+  },
+  "manual:call-of-duty-modern-warfare": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/call-of-duty-modern-warfare/",
+   "plataforma": null
+  },
+  "manual:call-of-duty-vanguard": {
+   "nota": 73,
+   "url": "https://www.metacritic.com/game/call-of-duty-vanguard/",
+   "plataforma": null
+  },
+  "manual:call-of-duty-modern-warfare-ii": {
+   "nota": 75,
+   "url": "https://www.metacritic.com/game/call-of-duty-modern-warfare-ii/",
+   "plataforma": null
+  },
+  "manual:call-of-duty-modern-warfare-iii": {
+   "nota": 56,
+   "url": "https://www.metacritic.com/game/call-of-duty-modern-warfare-iii/",
+   "plataforma": null
+  },
+  "manual:call-of-duty-black-ops-7": {
+   "nota": 65,
+   "url": "https://www.metacritic.com/game/call-of-duty-black-ops-7/",
+   "plataforma": null
+  },
+  "manual:battlefield-1942": {
+   "nota": 89,
+   "url": null,
+   "plataforma": null
+  },
+  "manual:battlefield-vietnam": {
+   "nota": 84,
+   "url": "https://www.metacritic.com/game/battlefield-vietnam/",
+   "plataforma": null
+  },
+  "manual:battlefield-2": {
+   "nota": 91,
+   "url": "https://www.metacritic.com/game/battlefield-2/",
+   "plataforma": null
+  },
+  "manual:battlefield-bad-company": {
+   "nota": 83,
+   "url": null,
+   "plataforma": null
+  },
+  "manual:battlefield-bad-company-2": {
+   "nota": 88,
+   "url": null,
+   "plataforma": null
+  },
+  "manual:battlefield-hardline": {
+   "nota": 73,
+   "url": "https://www.metacritic.com/game/battlefield-hardline/",
+   "plataforma": null
+  },
+  "manual:battlefield-1": {
+   "nota": 88,
+   "url": "https://www.metacritic.com/game/battlefield-1/",
+   "plataforma": null
+  },
+  "manual:battlefield-v": {
+   "nota": 81,
+   "url": "https://www.metacritic.com/game/battlefield-v/",
+   "plataforma": null
+  },
+  "manual:battlefield-2042": {
+   "nota": 68,
+   "url": "https://www.metacritic.com/game/battlefield-2042/",
+   "plataforma": null
+  },
+  "manual:battlefield-6": {
+   "nota": 84,
+   "url": null,
+   "plataforma": null
+  },
+  "manual:far-cry": {
+   "nota": 89,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:far-cry-2": {
+   "nota": 85,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:far-cry-primal": {
+   "nota": 74,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:far-cry-5": {
+   "nota": 81,
+   "url": "https://www.metacritic.com/game/far-cry-5/",
+   "plataforma": null
+  },
+  "manual:far-cry-new-dawn": {
+   "nota": 71,
+   "url": "https://www.metacritic.com/game/far-cry-new-dawn/",
+   "plataforma": null
+  },
+  "manual:far-cry-6": {
+   "nota": 73,
+   "url": "https://www.metacritic.com/game/far-cry-6/",
+   "plataforma": null
+  },
+  "manual:lego-batman-2-dc-super-heroes": {
+   "nota": 81,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:lego-batman-3-beyond-gotham": {
+   "nota": 73,
+   "url": "https://www.metacritic.com/game/lego-batman-3-beyond-gotham/",
+   "plataforma": null
+  },
+  "manual:lego-star-wars-ii-the-original-trilogy": {
+   "nota": 81,
+   "url": "https://www.metacritic.com/game/lego-star-wars-ii-the-original-trilogy/",
+   "plataforma": null
+  },
+  "manual:lego-star-wars-iii-the-clone-wars": {
+   "nota": 75,
+   "url": "https://www.metacritic.com/game/lego-star-wars-iii-the-clone-wars/",
+   "plataforma": null
+  },
+  "manual:lego-star-wars-the-force-awakens": {
+   "nota": 78,
+   "url": "https://www.metacritic.com/game/lego-star-wars-the-force-awakens/",
+   "plataforma": null
+  },
+  "manual:lego-star-wars-the-skywalker-saga": {
+   "nota": 78,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:star-wars-battlefront": {
+   "nota": 73,
+   "url": "https://www.metacritic.com/game/star-wars-battlefront/",
+   "plataforma": null
+  },
+  "manual:star-wars-the-force-unleashed-ii": {
+   "nota": 61,
+   "url": "https://www.metacritic.com/game/star-wars-the-force-unleashed-ii/",
+   "plataforma": null
+  },
+  "manual:star-wars-squadrons": {
+   "nota": 79,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:star-wars-jedi-survivor": {
+   "nota": 85,
+   "url": "https://www.metacritic.com/game/star-wars-jedi-survivor/",
+   "plataforma": null
+  },
+  "manual:star-wars-outlaws": {
+   "nota": 75,
+   "url": "https://www.metacritic.com/game/star-wars-outlaws/",
+   "plataforma": null
+  },
+  "manual:mortal-kombat-ii": {
+   "nota": 72,
+   "url": "https://www.metacritic.com/game/mortal-kombat-ii/",
+   "plataforma": null
+  },
+  "manual:mortal-kombat-vs-dc-universe": {
+   "nota": 72,
+   "url": "https://www.metacritic.com/game/mortal-kombat-vs-dc-universe/",
+   "plataforma": null
+  },
+  "manual:mortal-kombat-x": {
+   "nota": 84,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:mortal-kombat-11": {
+   "nota": 82,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:mortal-kombat-1": {
+   "nota": 82,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:guitar-hero-world-tour": {
+   "nota": 85,
+   "url": "https://www.metacritic.com/game/guitar-hero-world-tour/",
+   "plataforma": null
+  },
+  "manual:guitar-hero-live": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/guitar-hero-live/",
+   "plataforma": null
+  },
+  "manual:medal-of-honor": {
+   "nota": 74,
+   "url": "https://www.metacritic.com/game/medal-of-honor/",
+   "plataforma": null
+  },
+  "manual:medal-of-honor-underground": {
+   "nota": 86,
+   "url": "https://www.metacritic.com/game/medal-of-honor-underground/",
+   "plataforma": null
+  },
+  "manual:medal-of-honor-allied-assault": {
+   "nota": 91,
+   "url": "https://www.metacritic.com/game/medal-of-honor-allied-assault/",
+   "plataforma": null
+  },
+  "manual:medal-of-honor-frontline": {
+   "nota": 88,
+   "url": "https://www.metacritic.com/game/medal-of-honor-frontline/",
+   "plataforma": null
+  },
+  "manual:medal-of-honor-rising-sun": {
+   "nota": 68,
+   "url": "https://www.metacritic.com/game/medal-of-honor-rising-sun/",
+   "plataforma": null
+  },
+  "manual:medal-of-honor-airborne": {
+   "nota": 73,
+   "url": "https://www.metacritic.com/game/medal-of-honor-airborne/",
+   "plataforma": null
+  },
+  "manual:medal-of-honor-warfighter": {
+   "nota": 54,
+   "url": "https://www.metacritic.com/game/medal-of-honor-warfighter/",
+   "plataforma": null
+  },
+  "manual:need-for-speed-ii": {
+   "nota": 71,
+   "url": "https://www.metacritic.com/game/need-for-speed-ii/",
+   "plataforma": null
+  },
+  "manual:need-for-speed-iii-hot-pursuit": {
+   "nota": 88,
+   "url": "https://www.metacritic.com/game/need-for-speed-iii-hot-pursuit/",
+   "plataforma": null
+  },
+  "manual:need-for-speed-high-stakes": {
+   "nota": 86,
+   "url": "https://www.metacritic.com/game/need-for-speed-high-stakes/",
+   "plataforma": null
+  },
+  "manual:need-for-speed-porsche-unleashed": {
+   "nota": 78,
+   "url": "https://www.metacritic.com/game/need-for-speed-porsche-unleashed/",
+   "plataforma": null
+  },
+  "manual:need-for-speed-hot-pursuit-2": {
+   "nota": 89,
+   "url": "https://www.metacritic.com/game/need-for-speed-hot-pursuit-2/",
+   "plataforma": null
+  },
+  "manual:need-for-speed-underground": {
+   "nota": 85,
+   "url": "https://www.metacritic.com/game/need-for-speed-underground/",
+   "plataforma": null
+  },
+  "manual:need-for-speed-underground-2": {
+   "nota": 82,
+   "url": "https://www.metacritic.com/game/need-for-speed-underground-2/",
+   "plataforma": null
+  },
+  "manual:need-for-speed-prostreet": {
+   "nota": 72,
+   "url": "https://www.metacritic.com/game/need-for-speed-prostreet/",
+   "plataforma": null
+  },
+  "manual:need-for-speed-undercover": {
+   "nota": 64,
+   "url": "https://www.metacritic.com/game/need-for-speed-undercover/",
+   "plataforma": null
+  },
+  "manual:need-for-speed-shift": {
+   "nota": 83,
+   "url": "https://www.metacritic.com/game/need-for-speed-shift/",
+   "plataforma": null
+  },
+  "manual:need-for-speed-hot-pursuit": {
+   "nota": 74,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:need-for-speed-the-run": {
+   "nota": 68,
+   "url": "https://www.metacritic.com/game/need-for-speed-the-run/",
+   "plataforma": null
+  },
+  "manual:need-for-speed-rivals": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/need-for-speed-rivals/",
+   "plataforma": null
+  },
+  "manual:need-for-speed": {
+   "nota": 66,
+   "url": "https://www.metacritic.com/game/need-for-speed/",
+   "plataforma": null
+  },
+  "manual:need-for-speed-payback": {
+   "nota": 61,
+   "url": "https://www.metacritic.com/game/need-for-speed-payback/",
+   "plataforma": null
+  },
+  "manual:need-for-speed-heat": {
+   "nota": 72,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:need-for-speed-unbound": {
+   "nota": 77,
+   "url": "https://www.metacritic.com/game/need-for-speed-unbound/",
+   "plataforma": null
+  },
+  "manual:burnout": {
+   "nota": 79,
+   "url": "https://www.metacritic.com/game/burnout/",
+   "plataforma": null
+  },
+  "manual:burnout-2-point-of-impact": {
+   "nota": 86,
+   "url": "https://www.metacritic.com/game/burnout-2-point-of-impact/",
+   "plataforma": null
+  },
+  "manual:burnout-paradise": {
+   "nota": 88,
+   "url": "https://www.metacritic.com/game/burnout-paradise/",
+   "plataforma": null
+  },
+  "manual:fifa-15": {
+   "nota": 82,
+   "url": "https://www.metacritic.com/game/fifa-15/",
+   "plataforma": null
+  },
+  "manual:fifa-16": {
+   "nota": 84,
+   "url": "https://www.metacritic.com/game/fifa-16/",
+   "plataforma": null
+  },
+  "manual:fifa-17": {
+   "nota": 84,
+   "url": "https://www.metacritic.com/game/fifa-17/",
+   "plataforma": null
+  },
+  "manual:fifa-18": {
+   "nota": 84,
+   "url": "https://www.metacritic.com/game/fifa-18/",
+   "plataforma": null
+  },
+  "manual:fifa-19": {
+   "nota": 83,
+   "url": "https://www.metacritic.com/game/fifa-19/",
+   "plataforma": null
+  },
+  "manual:fifa-20": {
+   "nota": 79,
+   "url": "https://www.metacritic.com/game/fifa-20/",
+   "plataforma": null
+  },
+  "manual:fifa-21": {
+   "nota": 72,
+   "url": "https://www.metacritic.com/game/fifa-21/",
+   "plataforma": null
+  },
+  "manual:fifa-22": {
+   "nota": 78,
+   "url": "https://www.metacritic.com/game/fifa-22/",
+   "plataforma": null
+  },
+  "manual:fifa-23": {
+   "nota": 76,
+   "url": "https://www.metacritic.com/game/fifa-23/",
+   "plataforma": null
+  },
+  "manual:ea-sports-fc-24": {
+   "nota": 75,
+   "url": "https://www.metacritic.com/game/ea-sports-fc-24/",
+   "plataforma": null
+  },
+  "manual:ea-sports-fc-25": {
+   "nota": 76,
+   "url": "https://www.metacritic.com/game/ea-sports-fc-25/",
+   "plataforma": null
+  },
+  "manual:ea-sports-fc-26": {
+   "nota": 77,
+   "url": "https://www.metacritic.com/game/ea-sports-fc-26/",
+   "plataforma": null
+  },
+  "manual:prince-of-persia": {
+   "nota": 82,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:prince-of-persia-the-forgotten-sands": {
+   "nota": 74,
+   "url": "https://www.metacritic.com/game/prince-of-persia-the-forgotten-sands/",
+   "plataforma": null
+  },
+  "manual:prince-of-persia-the-lost-crown": {
+   "nota": 86,
+   "url": "https://www.metacritic.com/game/prince-of-persia-the-lost-crown/",
+   "plataforma": null
+  },
+  "manual:tomb-raider": {
+   "nota": 86,
+   "url": "https://www.metacritic.com/game/tomb-raider/",
+   "plataforma": null
+  },
+  "manual:tomb-raider-ii": {
+   "nota": 85,
+   "url": null,
+   "plataforma": null
+  },
+  "manual:tomb-raider-iii": {
+   "nota": 76,
+   "url": null,
+   "plataforma": null
+  },
+  "manual:tomb-raider-the-last-revelation": {
+   "nota": 86,
+   "url": "https://www.metacritic.com/game/tomb-raider/",
+   "plataforma": null
+  },
+  "manual:tomb-raider-chronicles": {
+   "nota": 57,
+   "url": null,
+   "plataforma": null
+  },
+  "manual:tomb-raider-the-angel-of-darkness": {
+   "nota": 49,
+   "url": null,
+   "plataforma": null
+  },
+  "manual:tomb-raider-legend": {
+   "nota": 82,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:tomb-raider-anniversary": {
+   "nota": 83,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:tomb-raider-underworld": {
+   "nota": 80,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:rise-of-the-tomb-raider": {
+   "nota": 86,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:shadow-of-the-tomb-raider": {
+   "nota": 77,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:watch-dogs-2": {
+   "nota": 82,
+   "url": "https://www.metacritic.com/game/watch-dogs-2/",
+   "plataforma": null
+  },
+  "manual:watch-dogs-legion": {
+   "nota": 76,
+   "url": "https://www.metacritic.com/game/watch-dogs-legion/",
+   "plataforma": null
+  },
+  "manual:red-dead-redemption-2": {
+   "nota": 93,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:the-witcher": {
+   "nota": 81,
+   "url": null,
+   "plataforma": null
+  },
+  "manual:the-witcher-2-assassins-of-kings": {
+   "nota": 88,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:bioshock": {
+   "nota": 96,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:alan-wake-s-american-nightmare": {
+   "nota": 73,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:deus-ex": {
+   "nota": 90,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:deus-ex-invisible-war": {
+   "nota": 80,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:deus-ex-mankind-divided": {
+   "nota": 83,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:wolfenstein-3d": {
+   "nota": 66,
+   "url": "https://www.metacritic.com/game/wolfenstein-3d/",
+   "plataforma": null
+  },
+  "manual:return-to-castle-wolfenstein": {
+   "nota": 88,
+   "url": null,
+   "plataforma": null
+  },
+  "manual:wolfenstein": {
+   "nota": 72,
+   "url": "https://www.metacritic.com/game/wolfenstein/",
+   "plataforma": null
+  },
+  "manual:wolfenstein-the-old-blood": {
+   "nota": 76,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:wolfenstein-ii-the-new-colossus": {
+   "nota": 86,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:wolfenstein-youngblood": {
+   "nota": 69,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:crysis-warhead": {
+   "nota": 84,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:crysis-2": {
+   "nota": 84,
+   "url": "https://www.metacritic.com/game/crysis-2/",
+   "plataforma": null
+  },
+  "manual:crysis-3": {
+   "nota": 76,
+   "url": "https://www.metacritic.com/game/crysis-3/",
+   "plataforma": null
+  },
+  "manual:prototype-2": {
+   "nota": 76,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:infamous-2": {
+   "nota": 83,
+   "url": "https://www.metacritic.com/game/infamous-2/",
+   "plataforma": null
+  },
+  "manual:infamous-festival-of-blood": {
+   "nota": 78,
+   "url": "https://www.metacritic.com/game/infamous-festival-of-blood/",
+   "plataforma": null
+  },
+  "manual:infamous-second-son": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/infamous-second-son/",
+   "plataforma": null
+  },
+  "manual:infamous-first-light": {
+   "nota": 73,
+   "url": "https://www.metacritic.com/game/infamous-first-light/",
+   "plataforma": null
+  },
+  "manual:the-evil-within-2": {
+   "nota": 80,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:life-is-strange-before-the-storm": {
+   "nota": 77,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:life-is-strange-2": {
+   "nota": 78,
+   "url": "https://www.metacritic.com/game/life-is-strange-2/",
+   "plataforma": null
+  },
+  "manual:life-is-strange-true-colors": {
+   "nota": 81,
+   "url": "https://www.metacritic.com/game/life-is-strange-true-colors/",
+   "plataforma": null
+  },
+  "manual:life-is-strange-double-exposure": {
+   "nota": 73,
+   "url": "https://www.metacritic.com/game/life-is-strange-double-exposure/",
+   "plataforma": null
+  },
+  "manual:the-lord-of-the-rings-the-two-towers": {
+   "nota": 82,
+   "url": "https://www.metacritic.com/game/the-lord-of-the-rings-the-two-towers/",
+   "plataforma": null
+  },
+  "manual:the-lord-of-the-rings-the-third-age": {
+   "nota": 75,
+   "url": "https://www.metacritic.com/game/the-lord-of-the-rings-the-third-age/",
+   "plataforma": null
+  },
+  "manual:the-lord-of-the-rings-war-in-the-north": {
+   "nota": 61,
+   "url": "https://www.metacritic.com/game/the-lord-of-the-rings-war-in-the-north/",
+   "plataforma": null
+  },
+  "manual:middle-earth-shadow-of-war": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/middle-earth-shadow-of-war/",
+   "plataforma": null
+  },
+  "manual:spider-man": {
+   "nota": 87,
+   "url": "https://www.metacritic.com/game/spider-man/",
+   "plataforma": null
+  },
+  "manual:spider-man-2": {
+   "nota": 83,
+   "url": "https://www.metacritic.com/game/spider-man-2/",
+   "plataforma": null
+  },
+  "manual:spider-man-shattered-dimensions": {
+   "nota": 76,
+   "url": "https://www.metacritic.com/game/spider-man-shattered-dimensions/",
+   "plataforma": null
+  },
+  "manual:spider-man-edge-of-time": {
+   "nota": 57,
+   "url": "https://www.metacritic.com/game/spider-man-edge-of-time/",
+   "plataforma": null
+  },
+  "manual:the-amazing-spider-man": {
+   "nota": 69,
+   "url": "https://www.metacritic.com/game/the-amazing-spider-man/",
+   "plataforma": null
+  },
+  "manual:the-amazing-spider-man-2": {
+   "nota": 49,
+   "url": "https://www.metacritic.com/game/the-amazing-spider-man-2/",
+   "plataforma": null
+  },
+  "manual:marvel-s-spider-man": {
+   "nota": 87,
+   "url": "https://www.metacritic.com/game/marvels-spider-man/",
+   "plataforma": null
+  },
+  "manual:marvel-s-spider-man-miles-morales": {
+   "nota": 85,
+   "url": "https://www.metacritic.com/game/marvels-spider-man-miles-morales/",
+   "plataforma": null
+  },
+  "manual:marvel-s-spider-man-2": {
+   "nota": 90,
+   "url": "https://www.metacritic.com/game/marvels-spider-man-2/",
+   "plataforma": null
+  },
+  "manual:x-men-legends": {
+   "nota": 82,
+   "url": "https://www.metacritic.com/game/x-men-legends/",
+   "plataforma": null
+  },
+  "manual:marvel-ultimate-alliance-3-the-black-order": {
+   "nota": 73,
+   "url": "https://www.metacritic.com/game/marvel-ultimate-alliance-3-the-black-order/",
+   "plataforma": null
+  },
+  "manual:marvel-vs-capcom-infinite": {
+   "nota": 69,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:injustice-2": {
+   "nota": 86,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:naruto-ultimate-ninja": {
+   "nota": 75,
+   "url": "https://www.metacritic.com/game/naruto-ultimate-ninja/",
+   "plataforma": null
+  },
+  "manual:naruto-ultimate-ninja-storm": {
+   "nota": 75,
+   "url": "https://www.metacritic.com/game/naruto-ultimate-ninja-storm/",
+   "plataforma": null
+  },
+  "manual:naruto-shippuden-ultimate-ninja-storm-2": {
+   "nota": 76,
+   "url": "https://www.metacritic.com/game/naruto-shippuden-ultimate-ninja-storm-2/",
+   "plataforma": null
+  },
+  "manual:naruto-shippuden-ultimate-ninja-storm-3": {
+   "nota": 77,
+   "url": "https://www.metacritic.com/game/naruto-shippuden-ultimate-ninja-storm-3/",
+   "plataforma": null
+  },
+  "manual:naruto-shippuden-ultimate-ninja-storm-4": {
+   "nota": 79,
+   "url": "https://www.metacritic.com/game/naruto-shippuden-ultimate-ninja-storm-4/",
+   "plataforma": null
+  },
+  "manual:naruto-x-boruto-ultimate-ninja-storm-connections": {
+   "nota": 68,
+   "url": "https://www.metacritic.com/game/naruto-x-boruto-ultimate-ninja-storm-connections/",
+   "plataforma": null
+  },
+  "manual:dragon-ball-z-budokai": {
+   "nota": 67,
+   "url": "https://www.metacritic.com/game/dragon-ball-z-budokai/",
+   "plataforma": null
+  },
+  "manual:dragon-ball-z-budokai-tenkaichi": {
+   "nota": 72,
+   "url": "https://www.metacritic.com/game/dragon-ball-z-budokai-tenkaichi/",
+   "plataforma": null
+  },
+  "manual:dragon-ball-z-budokai-tenkaichi-2": {
+   "nota": 72,
+   "url": "https://www.metacritic.com/game/dragon-ball-z-budokai-tenkaichi-2/",
+   "plataforma": null
+  },
+  "manual:dragon-ball-xenoverse": {
+   "nota": 69,
+   "url": "https://www.metacritic.com/game/dragon-ball-xenoverse/",
+   "plataforma": null
+  },
+  "manual:dragon-ball-xenoverse-2": {
+   "nota": 78,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:dragon-ball-fighterz": {
+   "nota": 85,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:dragon-ball-z-kakarot": {
+   "nota": 73,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:one-piece-pirate-warriors": {
+   "nota": 64,
+   "url": "https://www.metacritic.com/game/one-piece-pirate-warriors/",
+   "plataforma": null
+  },
+  "manual:one-piece-pirate-warriors-2": {
+   "nota": 71,
+   "url": "https://www.metacritic.com/game/one-piece-pirate-warriors-2/",
+   "plataforma": null
+  },
+  "manual:one-piece-pirate-warriors-3": {
+   "nota": 74,
+   "url": "https://www.metacritic.com/game/one-piece-pirate-warriors-3/",
+   "plataforma": null
+  },
+  "manual:one-piece-world-seeker": {
+   "nota": 58,
+   "url": "https://www.metacritic.com/game/one-piece-world-seeker/",
+   "plataforma": null
+  },
+  "manual:one-piece-pirate-warriors-4": {
+   "nota": 75,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:one-piece-odyssey": {
+   "nota": 77,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:goldeneye-007": {
+   "nota": 96,
+   "url": "https://www.metacritic.com/game/goldeneye-007/",
+   "plataforma": null
+  },
+  "manual:james-bond-007-everything-or-nothing": {
+   "nota": 83,
+   "url": "https://www.metacritic.com/game/james-bond-007-everything-or-nothing/",
+   "plataforma": null
+  },
+  "manual:007-legends": {
+   "nota": 45,
+   "url": "https://www.metacritic.com/game/007-legends/",
+   "plataforma": null
+  },
+  "manual:metal-slug-2": {
+   "nota": 76,
+   "url": "https://www.metacritic.com/game/metal-slug-2/",
+   "plataforma": null
+  },
+  "manual:metal-slug-x": {
+   "nota": 85,
+   "url": "https://www.metacritic.com/game/metal-slug-x/",
+   "plataforma": null
+  },
+  "manual:metal-slug-3": {
+   "nota": 76,
+   "url": "https://www.metacritic.com/game/metal-slug-3/",
+   "plataforma": null
+  },
+  "manual:metal-slug-7": {
+   "nota": 70,
+   "url": "https://www.metacritic.com/game/metal-slug-7/",
+   "plataforma": null
+  },
+  "manual:wwe-smackdown-vs-raw": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/wwe-smackdown-vs-raw/",
+   "plataforma": null
+  },
+  "manual:wwe-smackdown-vs-raw-2006": {
+   "nota": 84,
+   "url": "https://www.metacritic.com/game/wwe-smackdown-vs-raw-2006/",
+   "plataforma": null
+  },
+  "manual:wwe-smackdown-vs-raw-2007": {
+   "nota": 81,
+   "url": "https://www.metacritic.com/game/wwe-smackdown-vs-raw-2007/",
+   "plataforma": null
+  },
+  "manual:wwe-smackdown-vs-raw-2008": {
+   "nota": 71,
+   "url": "https://www.metacritic.com/game/wwe-smackdown-vs-raw-2008/",
+   "plataforma": null
+  },
+  "manual:wwe-smackdown-vs-raw-2009": {
+   "nota": 79,
+   "url": "https://www.metacritic.com/game/wwe-smackdown-vs-raw-2009/",
+   "plataforma": null
+  },
+  "manual:wwe-smackdown-vs-raw-2010": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/wwe-smackdown-vs-raw-2010/",
+   "plataforma": null
+  },
+  "manual:wwe-12": {
+   "nota": 71,
+   "url": "https://www.metacritic.com/game/wwe-12/",
+   "plataforma": null
+  },
+  "manual:wwe-13": {
+   "nota": 78,
+   "url": "https://www.metacritic.com/game/wwe-13/",
+   "plataforma": null
+  },
+  "manual:wwe-2k14": {
+   "nota": 75,
+   "url": "https://www.metacritic.com/game/wwe-2k14/",
+   "plataforma": null
+  },
+  "manual:wwe-2k22": {
+   "nota": 76,
+   "url": "https://www.metacritic.com/game/wwe-2k22/",
+   "plataforma": null
+  },
+  "manual:wwe-2k23": {
+   "nota": 82,
+   "url": "https://www.metacritic.com/game/wwe-2k23/",
+   "plataforma": null
+  },
+  "manual:wwe-2k24": {
+   "nota": 81,
+   "url": "https://www.metacritic.com/game/wwe-2k24/",
+   "plataforma": null
+  },
+  "manual:wwe-2k25": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/wwe-2k25/",
+   "plataforma": null
+  },
+  "manual:mercenaries-playground-of-destruction": {
+   "nota": 86,
+   "url": "https://www.metacritic.com/game/mercenaries-playground-of-destruction/",
+   "plataforma": null
+  },
+  "manual:the-suffering": {
+   "nota": 77,
+   "url": "https://www.metacritic.com/game/the-suffering/",
+   "plataforma": null
+  },
+  "manual:def-jam-vendetta": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/def-jam-vendetta/",
+   "plataforma": null
+  },
+  "manual:def-jam-icon": {
+   "nota": 69,
+   "url": "https://www.metacritic.com/game/def-jam-icon/",
+   "plataforma": null
+  },
+  "manual:ace-combat-04-shattered-skies": {
+   "nota": 89,
+   "url": "https://www.metacritic.com/game/ace-combat-04-shattered-skies/",
+   "plataforma": null
+  },
+  "manual:ace-combat-zero-the-belkan-war": {
+   "nota": 75,
+   "url": "https://www.metacritic.com/game/ace-combat-zero-the-belkan-war/",
+   "plataforma": null
+  },
+  "manual:ace-combat-6-fires-of-liberation": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/ace-combat-6-fires-of-liberation/",
+   "plataforma": null
+  },
+  "manual:ace-combat-assault-horizon": {
+   "nota": 78,
+   "url": "https://www.metacritic.com/game/ace-combat-assault-horizon/",
+   "plataforma": null
+  },
+  "manual:ace-combat-7-skies-unknown": {
+   "nota": 78,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:the-sims": {
+   "nota": 92,
+   "url": "https://www.metacritic.com/game/the-sims/",
+   "plataforma": null
+  },
+  "manual:the-sims-2": {
+   "nota": 90,
+   "url": "https://www.metacritic.com/game/the-sims-2/",
+   "plataforma": null
+  },
+  "manual:the-sims-3": {
+   "nota": 86,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:the-sims-4": {
+   "nota": 70,
+   "url": "https://www.metacritic.com/game/the-sims-4/",
+   "plataforma": null
+  },
+  "manual:the-matrix-path-of-neo": {
+   "nota": 69,
+   "url": "https://www.metacritic.com/game/the-matrix-path-of-neo/",
+   "plataforma": null
+  },
+  "manual:pirates-of-the-caribbean": {
+   "nota": 65,
+   "url": "https://www.metacritic.com/game/pirates-of-the-caribbean/",
+   "plataforma": null
+  },
+  "manual:power-rangers-battle-for-the-grid": {
+   "nota": 62,
+   "url": "https://www.metacritic.com/game/power-rangers-battle-for-the-grid/",
+   "plataforma": null
+  },
+  "manual:mighty-morphin-power-rangers-rita-s-rewind": {
+   "nota": 70,
+   "url": "https://www.metacritic.com/game/mighty-morphin-power-rangers-ritas-rewind/",
+   "plataforma": null
+  },
+  "manual:harry-potter-and-the-chamber-of-secrets": {
+   "nota": 71,
+   "url": "https://www.metacritic.com/game/harry-potter-and-the-chamber-of-secrets/",
+   "plataforma": null
+  },
+  "manual:harry-potter-and-the-prisoner-of-azkaban": {
+   "nota": 70,
+   "url": "https://www.metacritic.com/game/harry-potter-and-the-prisoner-of-azkaban/",
+   "plataforma": null
+  },
+  "manual:harry-potter-and-the-goblet-of-fire": {
+   "nota": 68,
+   "url": "https://www.metacritic.com/game/harry-potter-and-the-goblet-of-fire/",
+   "plataforma": null
+  },
+  "manual:harry-potter-and-the-order-of-the-phoenix": {
+   "nota": 68,
+   "url": "https://www.metacritic.com/game/harry-potter-and-the-order-of-the-phoenix/",
+   "plataforma": null
+  },
+  "manual:harry-potter-and-the-half-blood-prince": {
+   "nota": 64,
+   "url": "https://www.metacritic.com/game/harry-potter-and-the-half-blood-prince/",
+   "plataforma": null
+  },
+  "manual:harry-potter-and-the-deathly-hallows-part-1": {
+   "nota": 38,
+   "url": "https://www.metacritic.com/game/harry-potter-and-the-deathly-hallows-part-1/",
+   "plataforma": null
+  },
+  "manual:harry-potter-and-the-deathly-hallows-part-2": {
+   "nota": 44,
+   "url": "https://www.metacritic.com/game/harry-potter-and-the-deathly-hallows-part-2/",
+   "plataforma": null
+  },
+  "manual:aliens-vs-predator": {
+   "nota": 68,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:aliens-colonial-marines": {
+   "nota": 45,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:aliens-fireteam-elite": {
+   "nota": 69,
+   "url": "https://www.metacritic.com/game/aliens-fireteam-elite/",
+   "plataforma": null
+  },
+  "manual:alien-rogue-incursion": {
+   "nota": 74,
+   "url": "https://www.metacritic.com/game/alien-rogue-incursion/",
+   "plataforma": null
+  },
+  "manual:south-park-the-fractured-but-whole": {
+   "nota": 79,
+   "url": "https://www.metacritic.com/game/south-park-the-fractured-but-whole/",
+   "plataforma": null
+  },
+  "manual:south-park-snow-day": {
+   "nota": 59,
+   "url": "https://www.metacritic.com/game/south-park-snow-day/",
+   "plataforma": null
+  },
+  "manual:bayonetta-2": {
+   "nota": 91,
+   "url": "https://www.metacritic.com/game/bayonetta-2/",
+   "plataforma": null
+  },
+  "manual:bayonetta-3": {
+   "nota": 86,
+   "url": "https://www.metacritic.com/game/bayonetta-3/",
+   "plataforma": null
+  },
+  "manual:bayonetta-origins-cereza-and-the-lost-demon": {
+   "nota": 80,
+   "url": "https://www.metacritic.com/game/bayonetta-origins-cereza-and-the-lost-demon/",
+   "plataforma": null
+  },
+  "manual:american-mcgee-s-alice": {
+   "nota": 85,
+   "url": "https://www.metacritic.com/game/american-mcgees-alice/",
+   "plataforma": null
+  },
+  "manual:ico": {
+   "nota": 90,
+   "url": "https://www.metacritic.com/game/ico/",
+   "plataforma": null
+  },
+  "manual:the-last-guardian": {
+   "nota": 82,
+   "url": "https://www.metacritic.com/game/the-last-guardian/",
+   "plataforma": null
+  },
+  "manual:ghostbusters-spirits-unleashed": {
+   "nota": 68,
+   "url": "https://www.metacritic.com/game/ghostbusters-spirits-unleashed/",
+   "plataforma": null
+  },
+  "manual:blacksite-area-51": {
+   "nota": 62,
+   "url": "https://www.metacritic.com/game/blacksite-area-51/",
+   "plataforma": null
+  },
+  "manual:mad-max": {
+   "nota": 69,
+   "url": "https://www.metacritic.com/game/mad-max/",
+   "plataforma": null
+  },
+  "manual:hulk": {
+   "nota": 71,
+   "url": "https://www.metacritic.com/game/hulk/",
+   "plataforma": null
+  },
+  "manual:the-incredible-hulk-ultimate-destruction": {
+   "nota": 84,
+   "url": "https://www.metacritic.com/game/the-incredible-hulk-ultimate-destruction/",
+   "plataforma": null
+  },
+  "manual:dc-s-justice-league-cosmic-chaos": {
+   "nota": 76,
+   "url": "https://www.metacritic.com/game/dcs-justice-league-cosmic-chaos/",
+   "plataforma": null
+  },
+  "manual:zatch-bell-mamodo-fury": {
+   "nota": 40,
+   "url": "https://www.metacritic.com/game/zatch-bell-mamodo-fury/",
+   "plataforma": null
+  },
+  "manual:mx-vs-atv-unleashed": {
+   "nota": 79,
+   "url": "https://www.metacritic.com/game/mx-vs-atv-unleashed/",
+   "plataforma": null
+  },
+  "manual:mx-vs-atv-reflex": {
+   "nota": 75,
+   "url": "https://www.metacritic.com/game/mx-vs-atv-reflex/",
+   "plataforma": null
+  },
+  "manual:mx-vs-atv-alive": {
+   "nota": 63,
+   "url": "https://www.metacritic.com/game/mx-vs-atv-alive/",
+   "plataforma": null
+  },
+  "manual:mx-vs-atv-legends": {
+   "nota": 55,
+   "url": "https://www.metacritic.com/game/mx-vs-atv-legends/",
+   "plataforma": null
+  },
+  "manual:urban-chaos": {
+   "nota": 52,
+   "url": "https://www.metacritic.com/game/urban-chaos/",
+   "plataforma": null
+  },
+  "manual:madagascar-escape-2-africa": {
+   "nota": 62,
+   "url": "https://www.metacritic.com/game/madagascar-escape-2-africa/",
+   "plataforma": null
+  },
+  "manual:madagascar-3-the-video-game": {
+   "nota": 45,
+   "url": "https://www.metacritic.com/game/madagascar-3-the-video-game/",
+   "plataforma": null
+  },
+  "manual:mafia": {
+   "nota": 88,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:mafia-iii": {
+   "nota": 68,
+   "url": "https://www.metacritic.com/game/mafia-iii/",
+   "plataforma": null
+  },
+  "manual:mafia-definitive-edition": {
+   "nota": 78,
+   "url": null,
+   "plataforma": "PC"
+  },
+  "manual:mafia-the-old-country": {
+   "nota": 73,
+   "url": "https://www.metacritic.com/game/mafia-the-old-country/",
+   "plataforma": null
   }
  },
  "fonte": "Metacritic via Steam appdetails (data.metacritic, plataforma PC) para os jogos Steam com nota; demais via Wikidata (P12054 Metacritic game ID / P444 review score do Metacritic) conferidos na pagina do jogo no metacritic.com (titulo, ano e plataforma do Metascore principal)",

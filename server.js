@@ -40,6 +40,9 @@ try { META = JSON.parse(fs.readFileSync(path.join(DIR, 'metacritic.json'), 'utf8
 // Sinopses de história em pt-BR pesquisadas pros jogos do dono.
 let SINOPSES = { porChave: {} };
 try { SINOPSES = JSON.parse(fs.readFileSync(path.join(DIR, 'sinopses.json'), 'utf8')); } catch {}
+// Empresa (desenvolvedora/publicadora) de biblioteca + franquias: Wikidata/Steam.
+let EMPRESAS = { porChave: {} };
+try { EMPRESAS = JSON.parse(fs.readFileSync(path.join(DIR, 'empresas-jogos.json'), 'utf8')); } catch {}
 // Tradução automática com cache pro catálogo fora da base (MyMemory, sem chave).
 async function traduzirPt(texto) {
   const t = String(texto || '').replace(/<[^>]*>/g, '').trim().slice(0, 900);
@@ -129,8 +132,22 @@ async function apiSearch(q) {
   };
 }
 
+// DLC duplicada por variante de nome (Phantom Liberty x Cyberpunk 2077:
+// Phantom Liberty) e pacote que nao e DLC jogavel fora da lista.
+function dedupeDlcs(lista, titulo) {
+  const base = normTitulo(titulo || '');
+  const vistos = new Set(); const saida = [];
+  for (const nome of lista || []) {
+    if (!nome || /toolkit|redmod|bonus content|premium bundle|tarnished pack|soundtrack|trilha sonora|artbook|wallpaper|season pass|passe de temporada|digital deluxe|deluxe edition|upgrade/i.test(nome)) continue;
+    let chave = normTitulo(nome);
+    if (base && chave.startsWith(base + ' ')) chave = chave.slice(base.length + 1);
+    if (vistos.has(chave)) continue;
+    vistos.add(chave); saida.push(nome);
+  }
+  return saida;
+}
 async function apiGame(id) {
-  const url = 'https://store.steampowered.com/api/appdetails?appids=' + id + '&cc=BR&l=brazilian&filters=basic,categories,genres,platforms,dlc,price_overview,release_date,screenshots,metacritic';
+  const url = 'https://store.steampowered.com/api/appdetails?appids=' + id + '&cc=BR&l=brazilian&filters=basic,categories,genres,platforms,dlc,price_overview,release_date,screenshots,metacritic,developers,publishers';
   const data = await buscarJson(url, 6 * 60 * 60 * 1000, 4000);
   const rec = data[String(id)];
   if (!rec || !rec.success || !rec.data) return null;
@@ -158,7 +175,7 @@ async function apiGame(id) {
         return r && r.success && r.data ? r.data.name : null;
       } catch { return null; }
     }));
-    dlcs = nomes.filter(n => n && !/soundtrack|trilha sonora|artbook|art book|wallpaper|season pass|passe de temporada|digital deluxe|deluxe edition|upgrade/i.test(n));
+    dlcs = dedupeDlcs(nomes, d.name);
   }
   return {
     dlcs, modes,
@@ -173,6 +190,7 @@ async function apiGame(id) {
     genres: (d.genres || []).map(g => g.description).filter(Boolean),
     platforms: plataformas,
     developer: (d.developers || [])[0] || '',
+    publisher: (d.publishers || [])[0] || '',
     description: (d.short_description || '').replace(/<[^>]*>/g, ''),
     coming_soon: Boolean(d.release_date && d.release_date.coming_soon),
     metacritic: d.metacritic && d.metacritic.score ? { nota: d.metacritic.score, url: d.metacritic.url || null } : null
@@ -248,14 +266,14 @@ function estimativaBase(q, gameKey, ano) {
       base = { id: c[1], main: c[2], extra: c[3], comp: c[4], dlcs: [], modos };
     }
   }
-  if (!base) return { found: false, ano: anoCatalogo(q, gameKey) };
+  if (!base) return { found: false, ano: anoCatalogo(q, gameKey), hltbId: null };
   aquecerHltb(base.id);
   const viva = vivaEmCache(base.id);
   const main = (viva && viva.main) || base.main;
   if (!main && !(viva && viva.dlcs.length) && !base.dlcs.length)
     return { found: false, ano: (viva && Number(viva.ano)) || anoCatalogo(q, gameKey) };
   return {
-    found: Boolean(main), title: (viva && viva.title) || q,
+    found: Boolean(main), title: (viva && viva.title) || q, hltbId: base.id,
     main, extra: (viva && viva.extra) || base.extra, comp: (viva && viva.comp) || base.comp,
     dlcs: [...new Set([...(base.dlcs || []), ...((viva && viva.dlcs) || [])])],
     modos: base.modos,
@@ -272,17 +290,40 @@ async function apiPalco(q, gameKey, ano, steamId) {
   let jogo = null;
   if (steamId) {
     const promessa = apiGame(steamId).catch(() => null);
-    jogo = await Promise.race([promessa, new Promise(r => setTimeout(() => r(null), 150))]);
+    jogo = await Promise.race([promessa, new Promise(r => setTimeout(() => r(null), 2500))]);
   }
   if (!metacritic && jogo && jogo.metacritic) metacritic = jogo.metacritic;
+  // DLC/modos reais: a base so tem DLC dos jogos do dono; fora dela vem da
+  // pagina viva do HLTB. Esperar (com teto) em vez de responder vazio e a
+  // pagina dizer "nenhuma DLC conhecida" pra jogo que tem DLC.
+  let viva = estimativa.hltbId ? vivaEmCache(estimativa.hltbId) : null;
+  if (!viva && estimativa.hltbId && !(estimativa.dlcs && estimativa.dlcs.length)) {
+    viva = await Promise.race([paginaHltb(estimativa.hltbId).catch(() => null),
+      new Promise(r => setTimeout(() => r(null), 3500))]);
+  }
+  if (viva) {
+    estimativa.dlcs = [...new Set([...(estimativa.dlcs || []), ...(viva.dlcs || [])])];
+    if (!estimativa.main && viva.main) { estimativa.main = viva.main; estimativa.extra = viva.extra; estimativa.comp = viva.comp; estimativa.found = true; }
+  }
+  if (jogo && jogo.dlcs && jogo.dlcs.length)
+    estimativa.dlcs = dedupeDlcs([...(estimativa.dlcs || []), ...jogo.dlcs], q);
+  if (jogo && jogo.modes && jogo.modes.length)
+    estimativa.modos = [...new Set([...(estimativa.modos || []), ...jogo.modes])];
   let sinopse = (gameKey && SINOPSES.porChave && SINOPSES.porChave[gameKey]) || null;
   if (!sinopse && jogo && jogo.description) {
-    // tradução em segundo plano se demorar: não trava o palco
-    sinopse = await Promise.race([traduzirPt(jogo.description), new Promise(r => setTimeout(() => r(null), 1200))]);
+    sinopse = await Promise.race([traduzirPt(jogo.description), new Promise(r => setTimeout(() => r(null), 1500))]);
   }
+  if (!sinopse && viva && viva.resumo) {
+    sinopse = await Promise.race([traduzirPt(viva.resumo), new Promise(r => setTimeout(() => r(null), 1500))]);
+  }
+  const daBase = (gameKey && EMPRESAS.porChave && EMPRESAS.porChave[gameKey]) || null;
+  const empresa = daBase && (daBase.desenvolvedora || daBase.publicadora)
+    ? { desenvolvedora: daBase.desenvolvedora || null, publicadora: daBase.publicadora || null }
+    : (jogo && (jogo.developer || jogo.publisher)
+      ? { desenvolvedora: jogo.developer || null, publicadora: jogo.publisher || null } : null);
   const anoOriginal = estimativa.ano || anoCatalogo(q, gameKey) ||
     (jogo && jogo.release_year) || null;
-  return { estimativa, jogo, metacritic, sinopse, ano: anoOriginal };
+  return { estimativa, jogo, metacritic, sinopse, empresa, ano: anoOriginal };
 }
 // Lote pros zerados/favoritos: base embutida, resposta imediata, sem rede.
 function apiEstimativasLote(keys) {

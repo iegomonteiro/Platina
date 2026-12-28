@@ -1903,6 +1903,2736 @@
     "switch2"
    ],
    "franquia": null
+  },
+  "manual:metal-gear": {
+   "franquia": "metal-gear",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "ps2",
+    "ps1",
+    "psvita",
+    "psp",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "xboxclassico",
+    "3ds",
+    "gamecube",
+    "nes",
+    "gameboy"
+   ]
+  },
+  "manual:metal-gear-2-solid-snake": {
+   "franquia": "metal-gear",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psvita",
+    "xbox360",
+    "celular"
+   ]
+  },
+  "manual:metal-gear-solid": {
+   "franquia": "metal-gear",
+   "plataformas": [
+    "ps1",
+    "psp",
+    "pc"
+   ]
+  },
+  "manual:metal-gear-solid-2-sons-of-liberty": {
+   "franquia": "metal-gear",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psvita",
+    "pc",
+    "xbox360",
+    "xboxclassico"
+   ]
+  },
+  "manual:metal-gear-solid-peace-walker": {
+   "franquia": "metal-gear",
+   "plataformas": [
+    "ps3",
+    "psp",
+    "xbox360"
+   ]
+  },
+  "manual:metal-gear-solid-snake-eater": {
+   "franquia": "metal-gear",
+   "plataformas": []
+  },
+  "manual:god-of-war-chains-of-olympus": {
+   "franquia": "god-of-war",
+   "plataformas": [
+    "ps3",
+    "psp"
+   ]
+  },
+  "manual:god-of-war-ghost-of-sparta": {
+   "franquia": "god-of-war",
+   "plataformas": [
+    "ps3",
+    "psp"
+   ]
+  },
+  "manual:god-of-war-ascension": {
+   "franquia": "god-of-war",
+   "plataformas": [
+    "ps3"
+   ]
+  },
+  "manual:resident-evil": {
+   "franquia": "resident-evil",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "ps3",
+    "ps2",
+    "ps1",
+    "psvita",
+    "psp",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "xbox360",
+    "switch",
+    "wiiu",
+    "wii",
+    "3ds",
+    "ds",
+    "gamecube",
+    "n64",
+    "gameboy",
+    "celular"
+   ]
+  },
+  "manual:resident-evil-2": {
+   "franquia": "resident-evil",
+   "plataformas": [
+    "ps1",
+    "pc",
+    "gamecube",
+    "n64"
+   ]
+  },
+  "manual:resident-evil-3-nemesis": {
+   "franquia": "resident-evil",
+   "plataformas": [
+    "ps3",
+    "ps1",
+    "pc",
+    "gamecube"
+   ]
+  },
+  "manual:resident-evil-code-veronica": {
+   "franquia": "resident-evil",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "ps2",
+    "psp",
+    "xboxone",
+    "xbox360"
+   ]
+  },
+  "manual:resident-evil-zero": {
+   "franquia": "resident-evil",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "switch",
+    "wii",
+    "gamecube"
+   ]
+  },
+  "manual:resident-evil-4": {
+   "franquia": "resident-evil",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "switch",
+    "wii",
+    "gamecube",
+    "celular"
+   ]
+  },
+  "manual:resident-evil-7-biohazard": {
+   "franquia": "resident-evil",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "switch2",
+    "switch",
+    "celular"
+   ]
+  },
+  "manual:resident-evil-2-remake": {
+   "franquia": "resident-evil",
+   "plataformas": [
+    "pc"
+   ]
+  },
+  "manual:resident-evil-3-remake": {
+   "franquia": "resident-evil",
+   "plataformas": [
+    "pc"
+   ]
+  },
+  "manual:devil-may-cry-5": {
+   "franquia": "devil-may-cry",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:assassin-s-creed-rogue": {
+   "franquia": "assassins-creed",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360"
+   ]
+  },
+  "manual:assassin-s-creed-unity": {
+   "franquia": "assassins-creed",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:assassin-s-creed-syndicate": {
+   "franquia": "assassins-creed",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:assassin-s-creed-origins": {
+   "franquia": "assassins-creed",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:assassin-s-creed-odyssey": {
+   "franquia": "assassins-creed",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone",
+    "switch"
+   ]
+  },
+  "manual:assassin-s-creed-valhalla": {
+   "franquia": "assassins-creed",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone"
+   ]
+  },
+  "manual:assassin-s-creed-mirage": {
+   "franquia": "assassins-creed",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "celular"
+   ]
+  },
+  "manual:assassin-s-creed-shadows": {
+   "franquia": "assassins-creed",
+   "plataformas": [
+    "ps5",
+    "pc",
+    "xboxseries",
+    "switch2"
+   ]
+  },
+  "manual:grand-theft-auto": {
+   "franquia": "gta",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "ps3",
+    "ps2",
+    "ps1",
+    "psp",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "xbox360",
+    "xboxclassico",
+    "switch",
+    "ds",
+    "gameboy",
+    "celular"
+   ]
+  },
+  "manual:grand-theft-auto-2": {
+   "franquia": "gta",
+   "plataformas": [
+    "ps1",
+    "pc",
+    "gameboy"
+   ]
+  },
+  "manual:grand-theft-auto-iii": {
+   "franquia": "gta",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "ps2",
+    "pc",
+    "xboxclassico",
+    "celular"
+   ]
+  },
+  "manual:grand-theft-auto-vice-city": {
+   "franquia": "gta",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "ps3",
+    "ps2",
+    "pc",
+    "xboxclassico",
+    "celular"
+   ]
+  },
+  "manual:grand-theft-auto-liberty-city-stories": {
+   "franquia": "gta",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psvita",
+    "psp",
+    "pc",
+    "celular"
+   ]
+  },
+  "manual:grand-theft-auto-vice-city-stories": {
+   "franquia": "gta",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psp"
+   ]
+  },
+  "manual:grand-theft-auto-iv": {
+   "franquia": "gta",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360"
+   ]
+  },
+  "manual:grand-theft-auto-chinatown-wars": {
+   "franquia": "gta",
+   "plataformas": [
+    "psp",
+    "ds",
+    "celular"
+   ]
+  },
+  "manual:grand-theft-auto-vi": {
+   "franquia": "gta",
+   "plataformas": [
+    "ps5",
+    "pc",
+    "xboxseries"
+   ]
+  },
+  "manual:uncharted-golden-abyss": {
+   "franquia": "uncharted",
+   "plataformas": [
+    "psvita"
+   ]
+  },
+  "manual:uncharted-4-a-thief-s-end": {
+   "franquia": "uncharted",
+   "plataformas": [
+    "ps4",
+    "pc"
+   ]
+  },
+  "manual:uncharted-the-lost-legacy": {
+   "franquia": "uncharted",
+   "plataformas": [
+    "ps4"
+   ]
+  },
+  "manual:death-stranding": {
+   "franquia": "death-stranding",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "celular"
+   ]
+  },
+  "manual:call-of-duty": {
+   "franquia": "call-of-duty",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "ps3",
+    "ps2",
+    "psvita",
+    "psp",
+    "pc",
+    "xbox360",
+    "wiiu",
+    "wii",
+    "ds",
+    "gamecube",
+    "celular"
+   ]
+  },
+  "manual:call-of-duty-2": {
+   "franquia": "call-of-duty",
+   "plataformas": [
+    "pc",
+    "xbox360"
+   ]
+  },
+  "manual:call-of-duty-3": {
+   "franquia": "call-of-duty",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "xbox360",
+    "xboxclassico",
+    "wii"
+   ]
+  },
+  "manual:call-of-duty-world-at-war": {
+   "franquia": "call-of-duty",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360",
+    "wii"
+   ]
+  },
+  "manual:call-of-duty-ghosts": {
+   "franquia": "call-of-duty",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "wiiu"
+   ]
+  },
+  "manual:call-of-duty-advanced-warfare": {
+   "franquia": "call-of-duty",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360"
+   ]
+  },
+  "manual:call-of-duty-infinite-warfare": {
+   "franquia": "call-of-duty",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:call-of-duty-wwii": {
+   "franquia": "call-of-duty",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:call-of-duty-black-ops-4": {
+   "franquia": "call-of-duty",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:call-of-duty-modern-warfare": {
+   "franquia": "call-of-duty",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:call-of-duty-vanguard": {
+   "franquia": "call-of-duty",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone"
+   ]
+  },
+  "manual:call-of-duty-modern-warfare-ii": {
+   "franquia": "call-of-duty",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone"
+   ]
+  },
+  "manual:call-of-duty-modern-warfare-iii": {
+   "franquia": "call-of-duty",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone"
+   ]
+  },
+  "manual:call-of-duty-black-ops-7": {
+   "franquia": "call-of-duty",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone"
+   ]
+  },
+  "manual:battlefield-1942": {
+   "franquia": "battlefield",
+   "plataformas": [
+    "pc"
+   ]
+  },
+  "manual:battlefield-vietnam": {
+   "franquia": "battlefield",
+   "plataformas": [
+    "pc"
+   ]
+  },
+  "manual:battlefield-2": {
+   "franquia": "battlefield",
+   "plataformas": [
+    "pc"
+   ]
+  },
+  "manual:battlefield-bad-company": {
+   "franquia": "battlefield",
+   "plataformas": [
+    "ps3",
+    "xbox360"
+   ]
+  },
+  "manual:battlefield-bad-company-2": {
+   "franquia": "battlefield",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360",
+    "celular"
+   ]
+  },
+  "manual:battlefield-hardline": {
+   "franquia": "battlefield",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360"
+   ]
+  },
+  "manual:battlefield-1": {
+   "franquia": "battlefield",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:battlefield-v": {
+   "franquia": "battlefield",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:battlefield-2042": {
+   "franquia": "battlefield",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone"
+   ]
+  },
+  "manual:battlefield-6": {
+   "franquia": "battlefield",
+   "plataformas": [
+    "ps5",
+    "pc",
+    "xboxseries"
+   ]
+  },
+  "manual:far-cry": {
+   "franquia": "far-cry",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "xbox360",
+    "xboxclassico",
+    "wii",
+    "arcade"
+   ]
+  },
+  "manual:far-cry-2": {
+   "franquia": "far-cry",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360"
+   ]
+  },
+  "manual:far-cry-primal": {
+   "franquia": "far-cry",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:far-cry-5": {
+   "franquia": "far-cry",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:far-cry-new-dawn": {
+   "franquia": "far-cry",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:far-cry-6": {
+   "franquia": "far-cry",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone"
+   ]
+  },
+  "manual:lego-batman-2-dc-super-heroes": {
+   "franquia": "lego-batman",
+   "plataformas": [
+    "ps3",
+    "psvita",
+    "psp",
+    "pc",
+    "xbox360",
+    "wiiu",
+    "wii",
+    "ds",
+    "celular"
+   ]
+  },
+  "manual:lego-batman-3-beyond-gotham": {
+   "franquia": "lego-batman",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "psvita",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "wiiu",
+    "3ds",
+    "celular"
+   ]
+  },
+  "manual:lego-star-wars-ii-the-original-trilogy": {
+   "franquia": "lego-star-wars",
+   "plataformas": [
+    "ps2",
+    "psp",
+    "pc",
+    "xbox360",
+    "xboxclassico",
+    "ds",
+    "gamecube",
+    "gameboy"
+   ]
+  },
+  "manual:lego-star-wars-iii-the-clone-wars": {
+   "franquia": "lego-star-wars",
+   "plataformas": [
+    "ps3",
+    "psp",
+    "pc",
+    "xbox360",
+    "wii",
+    "3ds",
+    "ds"
+   ]
+  },
+  "manual:lego-star-wars-the-force-awakens": {
+   "franquia": "lego-star-wars",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "psvita",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "wiiu",
+    "3ds",
+    "celular"
+   ]
+  },
+  "manual:lego-star-wars-the-skywalker-saga": {
+   "franquia": "lego-star-wars",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "switch"
+   ]
+  },
+  "manual:star-wars-battlefront": {
+   "franquia": "star-wars",
+   "plataformas": []
+  },
+  "manual:star-wars-the-force-unleashed-ii": {
+   "franquia": "star-wars",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360",
+    "wii",
+    "ds"
+   ]
+  },
+  "manual:star-wars-squadrons": {
+   "franquia": "star-wars",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:star-wars-jedi-survivor": {
+   "franquia": "star-wars",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone"
+   ]
+  },
+  "manual:star-wars-outlaws": {
+   "franquia": "star-wars",
+   "plataformas": [
+    "ps5",
+    "pc",
+    "xboxseries",
+    "switch2"
+   ]
+  },
+  "manual:mortal-kombat-ii": {
+   "franquia": "mortal-kombat",
+   "plataformas": [
+    "ps2",
+    "ps1",
+    "psp",
+    "pc",
+    "xboxclassico",
+    "snes",
+    "gameboy",
+    "arcade"
+   ]
+  },
+  "manual:mortal-kombat-3": {
+   "franquia": "mortal-kombat",
+   "plataformas": [
+    "ps1",
+    "pc",
+    "snes",
+    "gameboy",
+    "arcade"
+   ]
+  },
+  "manual:mortal-kombat-4": {
+   "franquia": "mortal-kombat",
+   "plataformas": [
+    "ps1",
+    "pc",
+    "n64",
+    "gameboy",
+    "arcade"
+   ]
+  },
+  "manual:mortal-kombat-vs-dc-universe": {
+   "franquia": "mortal-kombat",
+   "plataformas": [
+    "ps3",
+    "xbox360"
+   ]
+  },
+  "manual:mortal-kombat-x": {
+   "franquia": "mortal-kombat",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:mortal-kombat-11": {
+   "franquia": "mortal-kombat",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "switch"
+   ]
+  },
+  "manual:mortal-kombat-1": {
+   "franquia": "mortal-kombat",
+   "plataformas": [
+    "ps5",
+    "pc",
+    "xboxseries",
+    "switch"
+   ]
+  },
+  "manual:guitar-hero-world-tour": {
+   "franquia": "guitar-hero",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "pc",
+    "xbox360",
+    "wii"
+   ]
+  },
+  "manual:guitar-hero-live": {
+   "franquia": "guitar-hero",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "xboxone",
+    "xbox360",
+    "wiiu",
+    "celular"
+   ]
+  },
+  "manual:medal-of-honor": {
+   "franquia": "medal-of-honor",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "ps1",
+    "psp",
+    "pc",
+    "xbox360",
+    "xboxclassico",
+    "wii",
+    "gamecube",
+    "gameboy",
+    "celular"
+   ]
+  },
+  "manual:medal-of-honor-underground": {
+   "franquia": "medal-of-honor",
+   "plataformas": [
+    "ps1",
+    "gameboy"
+   ]
+  },
+  "manual:medal-of-honor-allied-assault": {
+   "franquia": "medal-of-honor",
+   "plataformas": [
+    "pc"
+   ]
+  },
+  "manual:medal-of-honor-frontline": {
+   "franquia": "medal-of-honor",
+   "plataformas": [
+    "ps2",
+    "psp",
+    "xboxclassico",
+    "gamecube"
+   ]
+  },
+  "manual:medal-of-honor-rising-sun": {
+   "franquia": "medal-of-honor",
+   "plataformas": [
+    "ps2",
+    "xboxclassico",
+    "gamecube"
+   ]
+  },
+  "manual:medal-of-honor-airborne": {
+   "franquia": "medal-of-honor",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360"
+   ]
+  },
+  "manual:medal-of-honor-warfighter": {
+   "franquia": "medal-of-honor",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360"
+   ]
+  },
+  "manual:the-need-for-speed": {
+   "franquia": "need-for-speed",
+   "plataformas": [
+    "ps1",
+    "pc"
+   ]
+  },
+  "manual:need-for-speed-ii": {
+   "franquia": "need-for-speed",
+   "plataformas": [
+    "ps1",
+    "pc"
+   ]
+  },
+  "manual:need-for-speed-iii-hot-pursuit": {
+   "franquia": "need-for-speed",
+   "plataformas": [
+    "ps1",
+    "pc"
+   ]
+  },
+  "manual:need-for-speed-high-stakes": {
+   "franquia": "need-for-speed",
+   "plataformas": [
+    "ps1",
+    "pc"
+   ]
+  },
+  "manual:need-for-speed-porsche-unleashed": {
+   "franquia": "need-for-speed",
+   "plataformas": [
+    "ps1",
+    "pc",
+    "gameboy"
+   ]
+  },
+  "manual:need-for-speed-hot-pursuit-2": {
+   "franquia": "need-for-speed",
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico",
+    "gamecube"
+   ]
+  },
+  "manual:need-for-speed-underground": {
+   "franquia": "need-for-speed",
+   "plataformas": [
+    "ps2",
+    "psp",
+    "pc",
+    "xboxclassico",
+    "gamecube",
+    "gameboy",
+    "arcade"
+   ]
+  },
+  "manual:need-for-speed-underground-2": {
+   "franquia": "need-for-speed",
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico",
+    "ds",
+    "gamecube",
+    "gameboy"
+   ]
+  },
+  "manual:need-for-speed-prostreet": {
+   "franquia": "need-for-speed",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "xbox360",
+    "wii",
+    "ds"
+   ]
+  },
+  "manual:need-for-speed-undercover": {
+   "franquia": "need-for-speed",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "xbox360",
+    "wii",
+    "ds",
+    "celular"
+   ]
+  },
+  "manual:need-for-speed-shift": {
+   "franquia": "need-for-speed",
+   "plataformas": [
+    "ps3",
+    "psp",
+    "pc",
+    "xbox360",
+    "celular"
+   ]
+  },
+  "manual:need-for-speed-hot-pursuit": {
+   "franquia": "need-for-speed",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360",
+    "wii",
+    "celular"
+   ]
+  },
+  "manual:need-for-speed-the-run": {
+   "franquia": "need-for-speed",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360",
+    "wii",
+    "3ds"
+   ]
+  },
+  "manual:need-for-speed-rivals": {
+   "franquia": "need-for-speed",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360"
+   ]
+  },
+  "manual:need-for-speed": {
+   "franquia": "need-for-speed",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "ps2",
+    "ps1",
+    "psvita",
+    "psp",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "xboxclassico",
+    "wiiu",
+    "wii",
+    "3ds",
+    "ds",
+    "gamecube",
+    "gameboy",
+    "celular",
+    "arcade"
+   ]
+  },
+  "manual:need-for-speed-payback": {
+   "franquia": "need-for-speed",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:need-for-speed-heat": {
+   "franquia": "need-for-speed",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:need-for-speed-unbound": {
+   "franquia": "need-for-speed",
+   "plataformas": [
+    "ps5",
+    "pc",
+    "xboxseries"
+   ]
+  },
+  "manual:burnout": {
+   "franquia": "burnout",
+   "plataformas": [
+    "ps2",
+    "xboxclassico",
+    "gamecube"
+   ]
+  },
+  "manual:burnout-2-point-of-impact": {
+   "franquia": "burnout",
+   "plataformas": [
+    "ps2",
+    "xboxclassico",
+    "gamecube"
+   ]
+  },
+  "manual:burnout-paradise": {
+   "franquia": "burnout",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxseries",
+    "xbox360",
+    "switch"
+   ]
+  },
+  "manual:fifa-10": {
+   "franquia": "fifa",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "xbox360",
+    "wii",
+    "ds",
+    "celular"
+   ]
+  },
+  "manual:fifa-11": {
+   "franquia": "fifa",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "xbox360",
+    "wii",
+    "ds",
+    "celular"
+   ]
+  },
+  "manual:fifa-12": {
+   "franquia": "fifa",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psvita",
+    "psp",
+    "pc",
+    "xbox360",
+    "wii",
+    "ds",
+    "celular"
+   ]
+  },
+  "manual:fifa-15": {
+   "franquia": "fifa",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "psvita",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "wii",
+    "3ds",
+    "celular"
+   ]
+  },
+  "manual:fifa-16": {
+   "franquia": "fifa",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "celular"
+   ]
+  },
+  "manual:fifa-17": {
+   "franquia": "fifa",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360"
+   ]
+  },
+  "manual:fifa-18": {
+   "franquia": "fifa",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "switch",
+    "celular"
+   ]
+  },
+  "manual:fifa-19": {
+   "franquia": "fifa",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "switch"
+   ]
+  },
+  "manual:fifa-20": {
+   "franquia": "fifa",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone",
+    "switch"
+   ]
+  },
+  "manual:fifa-21": {
+   "franquia": "fifa",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "switch"
+   ]
+  },
+  "manual:fifa-22": {
+   "franquia": "fifa",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "switch"
+   ]
+  },
+  "manual:fifa-23": {
+   "franquia": "fifa",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "switch"
+   ]
+  },
+  "manual:ea-sports-fc-24": {
+   "franquia": "fifa",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "switch"
+   ]
+  },
+  "manual:ea-sports-fc-25": {
+   "franquia": "fifa",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "switch"
+   ]
+  },
+  "manual:ea-sports-fc-26": {
+   "franquia": "fifa",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "switch2",
+    "switch"
+   ]
+  },
+  "manual:prince-of-persia": {
+   "franquia": "prince-of-persia",
+   "plataformas": [
+    "pc",
+    "snes",
+    "nes",
+    "celular"
+   ]
+  },
+  "manual:prince-of-persia-the-forgotten-sands": {
+   "franquia": "prince-of-persia",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360"
+   ]
+  },
+  "manual:prince-of-persia-the-lost-crown": {
+   "franquia": "prince-of-persia",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "switch",
+    "celular"
+   ]
+  },
+  "manual:tomb-raider": {
+   "franquia": "tomb-raider",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "ps2",
+    "ps1",
+    "psp",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "xboxclassico",
+    "wii",
+    "ds",
+    "gamecube",
+    "gameboy",
+    "celular"
+   ]
+  },
+  "manual:tomb-raider-ii": {
+   "franquia": "tomb-raider",
+   "plataformas": [
+    "ps1",
+    "pc",
+    "celular"
+   ]
+  },
+  "manual:tomb-raider-iii": {
+   "franquia": "tomb-raider",
+   "plataformas": [
+    "ps1",
+    "pc"
+   ]
+  },
+  "manual:tomb-raider-the-last-revelation": {
+   "franquia": "tomb-raider",
+   "plataformas": [
+    "ps1",
+    "pc"
+   ]
+  },
+  "manual:tomb-raider-chronicles": {
+   "franquia": "tomb-raider",
+   "plataformas": [
+    "ps1",
+    "pc"
+   ]
+  },
+  "manual:tomb-raider-the-angel-of-darkness": {
+   "franquia": "tomb-raider",
+   "plataformas": [
+    "ps2",
+    "pc"
+   ]
+  },
+  "manual:tomb-raider-legend": {
+   "franquia": "tomb-raider",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "xbox360",
+    "xboxclassico",
+    "gamecube"
+   ]
+  },
+  "manual:tomb-raider-anniversary": {
+   "franquia": "tomb-raider",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "xbox360",
+    "wii"
+   ]
+  },
+  "manual:tomb-raider-underworld": {
+   "franquia": "tomb-raider",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "pc",
+    "xbox360",
+    "wii",
+    "ds"
+   ]
+  },
+  "manual:rise-of-the-tomb-raider": {
+   "franquia": "tomb-raider",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone",
+    "xbox360"
+   ]
+  },
+  "manual:shadow-of-the-tomb-raider": {
+   "franquia": "tomb-raider",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:watch-dogs-2": {
+   "franquia": "watch-dogs",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:watch-dogs-legion": {
+   "franquia": "watch-dogs",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone"
+   ]
+  },
+  "manual:red-dead-redemption-2": {
+   "franquia": "red-dead",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:the-witcher": {
+   "franquia": "the-witcher",
+   "plataformas": [
+    "pc"
+   ]
+  },
+  "manual:the-witcher-2-assassins-of-kings": {
+   "franquia": "the-witcher",
+   "plataformas": [
+    "pc",
+    "xbox360"
+   ]
+  },
+  "manual:bioshock": {
+   "franquia": "bioshock",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "switch",
+    "celular"
+   ]
+  },
+  "manual:alan-wake-s-american-nightmare": {
+   "franquia": "alan-wake-control",
+   "plataformas": [
+    "pc",
+    "xboxone",
+    "xbox360"
+   ]
+  },
+  "manual:deus-ex": {
+   "franquia": "deus-ex",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "pc"
+   ]
+  },
+  "manual:deus-ex-invisible-war": {
+   "franquia": "deus-ex",
+   "plataformas": [
+    "pc",
+    "xboxclassico"
+   ]
+  },
+  "manual:deus-ex-mankind-divided": {
+   "franquia": "deus-ex",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:wolfenstein-3d": {
+   "franquia": "wolfenstein",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360",
+    "xboxclassico",
+    "snes",
+    "gameboy",
+    "celular"
+   ]
+  },
+  "manual:return-to-castle-wolfenstein": {
+   "franquia": "wolfenstein",
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico"
+   ]
+  },
+  "manual:wolfenstein": {
+   "franquia": "wolfenstein",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "ps2",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "xboxclassico",
+    "switch",
+    "snes",
+    "gameboy",
+    "celular"
+   ]
+  },
+  "manual:wolfenstein-the-old-blood": {
+   "franquia": "wolfenstein",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:wolfenstein-ii-the-new-colossus": {
+   "franquia": "wolfenstein",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone",
+    "switch"
+   ]
+  },
+  "manual:wolfenstein-youngblood": {
+   "franquia": "wolfenstein",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone",
+    "switch"
+   ]
+  },
+  "manual:crysis-warhead": {
+   "franquia": "crysis",
+   "plataformas": [
+    "pc"
+   ]
+  },
+  "manual:crysis-2": {
+   "franquia": "crysis",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360"
+   ]
+  },
+  "manual:crysis-3": {
+   "franquia": "crysis",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360"
+   ]
+  },
+  "manual:prototype-2": {
+   "franquia": "prototype",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360"
+   ]
+  },
+  "manual:infamous-2": {
+   "franquia": "infamous",
+   "plataformas": [
+    "ps3"
+   ]
+  },
+  "manual:infamous-festival-of-blood": {
+   "franquia": "infamous",
+   "plataformas": [
+    "ps3",
+    "psp"
+   ]
+  },
+  "manual:infamous-second-son": {
+   "franquia": "infamous",
+   "plataformas": [
+    "ps4"
+   ]
+  },
+  "manual:infamous-first-light": {
+   "franquia": "infamous",
+   "plataformas": [
+    "ps4"
+   ]
+  },
+  "manual:the-evil-within-2": {
+   "franquia": "the-evil-within",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:life-is-strange-before-the-storm": {
+   "franquia": "life-is-strange",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone",
+    "celular"
+   ]
+  },
+  "manual:life-is-strange-2": {
+   "franquia": "life-is-strange",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:life-is-strange-true-colors": {
+   "franquia": "life-is-strange",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "switch"
+   ]
+  },
+  "manual:life-is-strange-double-exposure": {
+   "franquia": "life-is-strange",
+   "plataformas": [
+    "ps5",
+    "pc",
+    "xboxseries"
+   ]
+  },
+  "manual:the-lord-of-the-rings-the-two-towers": {
+   "franquia": "terra-media",
+   "plataformas": [
+    "ps2",
+    "xboxclassico",
+    "gamecube",
+    "gameboy"
+   ]
+  },
+  "manual:the-lord-of-the-rings-the-third-age": {
+   "franquia": "terra-media",
+   "plataformas": [
+    "ps2",
+    "xboxclassico",
+    "gamecube"
+   ]
+  },
+  "manual:the-lord-of-the-rings-war-in-the-north": {
+   "franquia": "terra-media",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360"
+   ]
+  },
+  "manual:middle-earth-shadow-of-war": {
+   "franquia": "terra-media",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:spider-man": {
+   "franquia": "spider-man",
+   "plataformas": [
+    "ps1",
+    "pc",
+    "n64",
+    "gameboy"
+   ]
+  },
+  "manual:spider-man-2": {
+   "franquia": "spider-man",
+   "plataformas": [
+    "ps2",
+    "psp",
+    "pc",
+    "xboxclassico",
+    "ds",
+    "gamecube",
+    "gameboy"
+   ]
+  },
+  "manual:spider-man-shattered-dimensions": {
+   "franquia": "spider-man",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360",
+    "wii",
+    "ds"
+   ]
+  },
+  "manual:spider-man-edge-of-time": {
+   "franquia": "spider-man",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360",
+    "wii",
+    "3ds",
+    "ds"
+   ]
+  },
+  "manual:the-amazing-spider-man": {
+   "franquia": "spider-man",
+   "plataformas": [
+    "ps3",
+    "psvita",
+    "pc",
+    "xbox360",
+    "wiiu",
+    "wii",
+    "3ds",
+    "ds",
+    "celular"
+   ]
+  },
+  "manual:the-amazing-spider-man-2": {
+   "franquia": "spider-man",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360",
+    "wiiu",
+    "celular"
+   ]
+  },
+  "manual:marvel-s-spider-man": {
+   "franquia": "spider-man",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc"
+   ]
+  },
+  "manual:marvel-s-spider-man-miles-morales": {
+   "franquia": "spider-man",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc"
+   ]
+  },
+  "manual:marvel-s-spider-man-2": {
+   "franquia": "spider-man",
+   "plataformas": [
+    "ps5",
+    "pc"
+   ]
+  },
+  "manual:x-men-legends": {
+   "franquia": "x-men",
+   "plataformas": [
+    "ps2",
+    "xboxclassico",
+    "gamecube"
+   ]
+  },
+  "manual:marvel-ultimate-alliance-3-the-black-order": {
+   "franquia": "marvel-ultimate-alliance",
+   "plataformas": [
+    "switch"
+   ]
+  },
+  "manual:marvel-vs-capcom-clash-of-super-heroes": {
+   "franquia": "marvel-vs-capcom",
+   "plataformas": [
+    "ps1",
+    "arcade"
+   ]
+  },
+  "manual:marvel-vs-capcom-infinite": {
+   "franquia": "marvel-vs-capcom",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:injustice-2": {
+   "franquia": "injustice",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone",
+    "celular"
+   ]
+  },
+  "manual:naruto-ultimate-ninja": {
+   "franquia": "naruto",
+   "plataformas": [
+    "ps2"
+   ]
+  },
+  "manual:naruto-shippuden-ultimate-ninja-4": {
+   "franquia": "naruto",
+   "plataformas": [
+    "ps2"
+   ]
+  },
+  "manual:naruto-ultimate-ninja-storm": {
+   "franquia": "naruto",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "switch"
+   ]
+  },
+  "manual:naruto-shippuden-ultimate-ninja-storm-2": {
+   "franquia": "naruto",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xbox360",
+    "switch"
+   ]
+  },
+  "manual:naruto-shippuden-ultimate-ninja-storm-3": {
+   "franquia": "naruto",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360",
+    "switch"
+   ]
+  },
+  "manual:naruto-shippuden-ultimate-ninja-storm-4": {
+   "franquia": "naruto",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone",
+    "switch"
+   ]
+  },
+  "manual:naruto-x-boruto-ultimate-ninja-storm-connections": {
+   "franquia": "naruto",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "switch"
+   ]
+  },
+  "manual:dragon-ball-z-budokai": {
+   "franquia": "dragon-ball",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "xbox360",
+    "gamecube"
+   ]
+  },
+  "manual:dragon-ball-z-budokai-tenkaichi": {
+   "franquia": "dragon-ball",
+   "plataformas": [
+    "ps2"
+   ]
+  },
+  "manual:dragon-ball-z-budokai-tenkaichi-2": {
+   "franquia": "dragon-ball",
+   "plataformas": [
+    "ps2"
+   ]
+  },
+  "manual:dragon-ball-xenoverse": {
+   "franquia": "dragon-ball",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "pc",
+    "xboxone",
+    "xbox360"
+   ]
+  },
+  "manual:dragon-ball-xenoverse-2": {
+   "franquia": "dragon-ball",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone",
+    "switch"
+   ]
+  },
+  "manual:dragon-ball-fighterz": {
+   "franquia": "dragon-ball",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "switch"
+   ]
+  },
+  "manual:dragon-ball-z-kakarot": {
+   "franquia": "dragon-ball",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:one-piece-pirate-warriors": {
+   "franquia": "one-piece",
+   "plataformas": [
+    "ps3"
+   ]
+  },
+  "manual:one-piece-pirate-warriors-2": {
+   "franquia": "one-piece",
+   "plataformas": [
+    "ps3",
+    "psvita"
+   ]
+  },
+  "manual:one-piece-pirate-warriors-3": {
+   "franquia": "one-piece",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "psvita",
+    "pc",
+    "switch"
+   ]
+  },
+  "manual:one-piece-world-seeker": {
+   "franquia": "one-piece",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:one-piece-pirate-warriors-4": {
+   "franquia": "one-piece",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "switch2",
+    "switch"
+   ]
+  },
+  "manual:one-piece-odyssey": {
+   "franquia": "one-piece",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries"
+   ]
+  },
+  "manual:goldeneye-007": {
+   "franquia": "james-bond-007",
+   "plataformas": [
+    "n64"
+   ]
+  },
+  "manual:james-bond-007-everything-or-nothing": {
+   "franquia": "james-bond-007",
+   "plataformas": [
+    "ps2",
+    "xboxclassico",
+    "gamecube"
+   ]
+  },
+  "manual:james-bond-007-blood-stone": {
+   "franquia": "james-bond-007",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360",
+    "ds"
+   ]
+  },
+  "manual:007-legends": {
+   "franquia": "james-bond-007",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360",
+    "wiiu"
+   ]
+  },
+  "manual:metal-slug": {
+   "franquia": "metal-slug",
+   "plataformas": [
+    "ps2",
+    "ps1",
+    "psp",
+    "pc",
+    "switch",
+    "celular",
+    "arcade"
+   ]
+  },
+  "manual:metal-slug-2": {
+   "franquia": "metal-slug",
+   "plataformas": [
+    "ps1",
+    "pc",
+    "switch",
+    "celular",
+    "arcade"
+   ]
+  },
+  "manual:metal-slug-x": {
+   "franquia": "metal-slug",
+   "plataformas": [
+    "ps2",
+    "ps1",
+    "psp",
+    "pc",
+    "switch"
+   ]
+  },
+  "manual:metal-slug-3": {
+   "franquia": "metal-slug",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "xboxclassico",
+    "switch",
+    "celular"
+   ]
+  },
+  "manual:metal-slug-4": {
+   "franquia": "metal-slug",
+   "plataformas": [
+    "ps2",
+    "psp",
+    "xboxclassico",
+    "switch"
+   ]
+  },
+  "manual:metal-slug-5": {
+   "franquia": "metal-slug",
+   "plataformas": [
+    "ps2",
+    "psp",
+    "pc",
+    "xboxclassico",
+    "switch"
+   ]
+  },
+  "manual:metal-slug-6": {
+   "franquia": "metal-slug",
+   "plataformas": [
+    "ps2"
+   ]
+  },
+  "manual:metal-slug-7": {
+   "franquia": "metal-slug",
+   "plataformas": [
+    "ds"
+   ]
+  },
+  "manual:wwe-smackdown-vs-raw": {
+   "franquia": "wwe",
+   "plataformas": []
+  },
+  "manual:wwe-smackdown-vs-raw-2006": {
+   "franquia": "wwe",
+   "plataformas": [
+    "ps2",
+    "psp"
+   ]
+  },
+  "manual:wwe-smackdown-vs-raw-2007": {
+   "franquia": "wwe",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "ps2",
+    "psp",
+    "xbox360"
+   ]
+  },
+  "manual:wwe-smackdown-vs-raw-2008": {
+   "franquia": "wwe",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psp",
+    "xbox360",
+    "wii",
+    "ds"
+   ]
+  },
+  "manual:wwe-smackdown-vs-raw-2009": {
+   "franquia": "wwe",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psp",
+    "xbox360",
+    "wii",
+    "ds"
+   ]
+  },
+  "manual:wwe-smackdown-vs-raw-2010": {
+   "franquia": "wwe",
+   "plataformas": [
+    "ps4",
+    "ps3",
+    "ps2",
+    "psp",
+    "xbox360",
+    "switch",
+    "wii",
+    "3ds",
+    "ds",
+    "celular"
+   ]
+  },
+  "manual:wwe-12": {
+   "franquia": "wwe",
+   "plataformas": [
+    "ps3",
+    "ps1",
+    "psp",
+    "xbox360",
+    "wii"
+   ]
+  },
+  "manual:wwe-13": {
+   "franquia": "wwe",
+   "plataformas": [
+    "ps3",
+    "xbox360",
+    "wii"
+   ]
+  },
+  "manual:wwe-2k14": {
+   "franquia": "wwe",
+   "plataformas": [
+    "ps3",
+    "xbox360"
+   ]
+  },
+  "manual:wwe-2k22": {
+   "franquia": "wwe",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone"
+   ]
+  },
+  "manual:wwe-2k23": {
+   "franquia": "wwe",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone"
+   ]
+  },
+  "manual:wwe-2k24": {
+   "franquia": "wwe",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone"
+   ]
+  },
+  "manual:wwe-2k25": {
+   "franquia": "wwe",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "switch2"
+   ]
+  },
+  "manual:mercenaries-playground-of-destruction": {
+   "franquia": "mercenaries",
+   "plataformas": [
+    "ps2",
+    "xboxclassico"
+   ]
+  },
+  "manual:the-suffering": {
+   "franquia": "the-suffering",
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico"
+   ]
+  },
+  "manual:def-jam-vendetta": {
+   "franquia": "def-jam",
+   "plataformas": [
+    "ps2",
+    "gamecube"
+   ]
+  },
+  "manual:def-jam-icon": {
+   "franquia": "def-jam",
+   "plataformas": [
+    "ps3",
+    "xbox360"
+   ]
+  },
+  "manual:ace-combat-04-shattered-skies": {
+   "franquia": "ace-combat",
+   "plataformas": [
+    "ps2"
+   ]
+  },
+  "manual:ace-combat-zero-the-belkan-war": {
+   "franquia": "ace-combat",
+   "plataformas": [
+    "ps2",
+    "pc"
+   ]
+  },
+  "manual:ace-combat-6-fires-of-liberation": {
+   "franquia": "ace-combat",
+   "plataformas": [
+    "xbox360"
+   ]
+  },
+  "manual:ace-combat-assault-horizon": {
+   "franquia": "ace-combat",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360"
+   ]
+  },
+  "manual:ace-combat-7-skies-unknown": {
+   "franquia": "ace-combat",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:the-sims": {
+   "franquia": "the-sims",
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico"
+   ]
+  },
+  "manual:the-sims-2": {
+   "franquia": "the-sims",
+   "plataformas": [
+    "ps2",
+    "psp",
+    "pc",
+    "xboxclassico",
+    "ds",
+    "gameboy"
+   ]
+  },
+  "manual:the-sims-3": {
+   "franquia": "the-sims",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360",
+    "wii",
+    "3ds",
+    "ds",
+    "celular"
+   ]
+  },
+  "manual:the-sims-4": {
+   "franquia": "the-sims",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:the-matrix-path-of-neo": {
+   "franquia": "matrix",
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico"
+   ]
+  },
+  "manual:pirates-of-the-caribbean": {
+   "franquia": "piratas-do-caribe",
+   "plataformas": [
+    "pc",
+    "xboxclassico",
+    "gameboy"
+   ]
+  },
+  "manual:power-rangers-battle-for-the-grid": {
+   "franquia": "power-rangers",
+   "plataformas": [
+    "pc"
+   ]
+  },
+  "manual:mighty-morphin-power-rangers-rita-s-rewind": {
+   "franquia": "power-rangers",
+   "plataformas": [
+    "pc"
+   ]
+  },
+  "manual:harry-potter-and-the-philosopher-s-stone": {
+   "franquia": "harry-potter",
+   "plataformas": [
+    "ps2",
+    "ps1",
+    "pc",
+    "xboxclassico"
+   ]
+  },
+  "manual:harry-potter-and-the-chamber-of-secrets": {
+   "franquia": "harry-potter",
+   "plataformas": [
+    "ps2",
+    "ps1",
+    "pc",
+    "xboxclassico",
+    "gamecube",
+    "gameboy"
+   ]
+  },
+  "manual:harry-potter-and-the-prisoner-of-azkaban": {
+   "franquia": "harry-potter",
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico",
+    "gamecube",
+    "gameboy"
+   ]
+  },
+  "manual:harry-potter-and-the-goblet-of-fire": {
+   "franquia": "harry-potter",
+   "plataformas": [
+    "ps2",
+    "psp",
+    "pc",
+    "xboxclassico",
+    "ds",
+    "gamecube",
+    "gameboy"
+   ]
+  },
+  "manual:harry-potter-and-the-order-of-the-phoenix": {
+   "franquia": "harry-potter",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "xbox360",
+    "wii"
+   ]
+  },
+  "manual:harry-potter-and-the-half-blood-prince": {
+   "franquia": "harry-potter",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "psp",
+    "pc",
+    "xbox360",
+    "wii",
+    "ds"
+   ]
+  },
+  "manual:harry-potter-and-the-deathly-hallows-part-1": {
+   "franquia": "harry-potter",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360",
+    "wii",
+    "ds"
+   ]
+  },
+  "manual:harry-potter-and-the-deathly-hallows-part-2": {
+   "franquia": "harry-potter",
+   "plataformas": [
+    "ps3",
+    "xbox360",
+    "wii",
+    "ds"
+   ]
+  },
+  "manual:aliens-vs-predator": {
+   "franquia": "alien",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360"
+   ]
+  },
+  "manual:aliens-colonial-marines": {
+   "franquia": "alien",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360"
+   ]
+  },
+  "manual:aliens-fireteam-elite": {
+   "franquia": "alien",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone"
+   ]
+  },
+  "manual:alien-rogue-incursion": {
+   "franquia": "alien",
+   "plataformas": [
+    "ps5",
+    "pc",
+    "quest"
+   ]
+  },
+  "manual:south-park-the-fractured-but-whole": {
+   "franquia": "south-park",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone",
+    "switch"
+   ]
+  },
+  "manual:south-park-snow-day": {
+   "franquia": "south-park",
+   "plataformas": [
+    "ps5",
+    "pc",
+    "xboxseries",
+    "switch"
+   ]
+  },
+  "manual:bayonetta-2": {
+   "franquia": "bayonetta",
+   "plataformas": [
+    "switch",
+    "wiiu"
+   ]
+  },
+  "manual:bayonetta-3": {
+   "franquia": "bayonetta",
+   "plataformas": [
+    "switch"
+   ]
+  },
+  "manual:bayonetta-origins-cereza-and-the-lost-demon": {
+   "franquia": "bayonetta",
+   "plataformas": [
+    "switch"
+   ]
+  },
+  "manual:american-mcgee-s-alice": {
+   "franquia": "alice",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360"
+   ]
+  },
+  "manual:ico": {
+   "franquia": "team-ico",
+   "plataformas": [
+    "ps3",
+    "ps2"
+   ]
+  },
+  "manual:the-last-guardian": {
+   "franquia": "team-ico",
+   "plataformas": [
+    "ps4"
+   ]
+  },
+  "manual:ghostbusters-spirits-unleashed": {
+   "franquia": "ghostbusters",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone"
+   ]
+  },
+  "manual:area-51": {
+   "franquia": "area-51",
+   "plataformas": []
+  },
+  "manual:blacksite-area-51": {
+   "franquia": "area-51",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360"
+   ]
+  },
+  "manual:mad-max": {
+   "franquia": "mad-max",
+   "plataformas": [
+    "nes"
+   ]
+  },
+  "manual:hulk": {
+   "franquia": "hulk",
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico",
+    "gamecube"
+   ]
+  },
+  "manual:the-incredible-hulk-ultimate-destruction": {
+   "franquia": "hulk",
+   "plataformas": []
+  },
+  "manual:dc-s-justice-league-cosmic-chaos": {
+   "franquia": "liga-da-justica",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "pc",
+    "xboxseries",
+    "xboxone",
+    "switch"
+   ]
+  },
+  "manual:zatch-bell-mamodo-fury": {
+   "franquia": "zatch-bell",
+   "plataformas": [
+    "ps2",
+    "gamecube"
+   ]
+  },
+  "manual:mx-vs-atv-unleashed": {
+   "franquia": "mx-vs-atv",
+   "plataformas": [
+    "ps2",
+    "pc",
+    "xboxclassico"
+   ]
+  },
+  "manual:mx-vs-atv-reflex": {
+   "franquia": "mx-vs-atv",
+   "plataformas": [
+    "ps3",
+    "pc",
+    "xbox360",
+    "ds"
+   ]
+  },
+  "manual:mx-vs-atv-alive": {
+   "franquia": "mx-vs-atv",
+   "plataformas": [
+    "ps3",
+    "xbox360"
+   ]
+  },
+  "manual:mx-vs-atv-legends": {
+   "franquia": "mx-vs-atv",
+   "plataformas": [
+    "pc"
+   ]
+  },
+  "manual:urban-chaos": {
+   "franquia": "urban-chaos",
+   "plataformas": [
+    "ps1",
+    "pc"
+   ]
+  },
+  "manual:madagascar-escape-2-africa": {
+   "franquia": "madagascar",
+   "plataformas": [
+    "ps3",
+    "ps2",
+    "pc",
+    "xbox360",
+    "wii",
+    "ds"
+   ]
+  },
+  "manual:madagascar-3-the-video-game": {
+   "franquia": "madagascar",
+   "plataformas": [
+    "ps3",
+    "xbox360",
+    "wii",
+    "3ds",
+    "ds"
+   ]
+  },
+  "manual:mafia": {
+   "franquia": "mafia",
+   "plataformas": [
+    "pc"
+   ]
+  },
+  "manual:mafia-iii": {
+   "franquia": "mafia",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:mafia-definitive-edition": {
+   "franquia": "mafia",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone"
+   ]
+  },
+  "manual:mafia-the-old-country": {
+   "franquia": "mafia",
+   "plataformas": [
+    "ps5",
+    "pc",
+    "xboxseries"
+   ]
+  },
+  "manual:g-i-joe": {
+   "franquia": "gi-joe",
+   "plataformas": [
+    "nes"
+   ]
+  },
+  "manual:g-i-joe-operation-blackout": {
+   "franquia": "gi-joe",
+   "plataformas": [
+    "ps4",
+    "pc",
+    "xboxone",
+    "switch"
+   ]
   }
  },
  "franquias": {

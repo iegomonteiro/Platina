@@ -1,0 +1,2411 @@
+{
+ "porChave": {
+  "steam:3280350": {
+   "desenvolvedora": "KOJIMA PRODUCTIONS",
+   "publicadora": "PlayStation Publishing LLC",
+   "fonte": "Steam"
+  },
+  "steam:2050650": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "manual:downhill-domination": {
+   "desenvolvedora": "Incognito Entertainment",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "steam:2746680": {
+   "desenvolvedora": "High Moon Studios",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "manual:metal-slug-anthology": {
+   "desenvolvedora": "Terminal Reality",
+   "publicadora": "SNK",
+   "fonte": "Wikidata"
+  },
+  "manual:the-punisher": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Marvel Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:wwe-smackdown-vs-raw-2011": {
+   "desenvolvedora": "Yuke's",
+   "publicadora": "THQ",
+   "fonte": "Wikidata"
+  },
+  "manual:burnout-revenge": {
+   "desenvolvedora": "Criterion Games",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:need-for-speed-most-wanted": {
+   "desenvolvedora": "EA Black Box",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:naruto-shippuden-ultimate-ninja-5": {
+   "desenvolvedora": "CyberConnect2",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:the-lord-of-the-rings-the-return-of-the-king": {
+   "desenvolvedora": "Visceral Games",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:ultimate-spider-man": {
+   "desenvolvedora": null,
+   "publicadora": "Marvel Comics",
+   "fonte": "Wikidata"
+  },
+  "manual:lego-star-wars-the-video-game": {
+   "desenvolvedora": "Traveller's Tales",
+   "publicadora": "Eidos Interactive",
+   "fonte": "Wikidata"
+  },
+  "steam:13600": {
+   "desenvolvedora": "Ubisoft Montreal",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "steam:202970": {
+   "desenvolvedora": "Treyarch",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:uncharted-3-drake-s-deception": {
+   "desenvolvedora": "Naughty Dog",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:uncharted-2-among-thieves": {
+   "desenvolvedora": "Naughty Dog",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:god-of-war-ii": {
+   "desenvolvedora": "Studios Santa Monica",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:devil-may-cry-3-dante-s-awakening": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "steam:12200": {
+   "desenvolvedora": "Rockstar New England",
+   "publicadora": "Rockstar Games",
+   "fonte": "Steam"
+  },
+  "steam:2531310": {
+   "desenvolvedora": "Naughty Dog LLC",
+   "publicadora": "PlayStation Publishing LLC",
+   "fonte": "Steam"
+  },
+  "steam:1888930": {
+   "desenvolvedora": "Naughty Dog",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:star-wars-the-force-unleashed": {
+   "desenvolvedora": "Lucasfilm Games",
+   "publicadora": "Lucasfilm Games",
+   "fonte": "Wikidata"
+  },
+  "manual:shadow-of-the-colossus": {
+   "desenvolvedora": "Team Ico",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:dragon-ball-z-budokai-tenkaichi-3": {
+   "desenvolvedora": "Spike",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:metal-gear-solid-3-snake-eater": {
+   "desenvolvedora": "Konami",
+   "publicadora": "Konami",
+   "fonte": "Wikidata"
+  },
+  "steam:242050": {
+   "desenvolvedora": "Ubisoft Montreal",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "steam:220240": {
+   "desenvolvedora": "Massive Entertainment",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:gun": {
+   "desenvolvedora": "Neversoft",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:guitar-hero-iii-legends-of-rock": {
+   "desenvolvedora": "Neversoft",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:guitar-hero-encore-rocks-the-80s": {
+   "desenvolvedora": "Harmonix Music Systems",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:guitar-hero-ii": {
+   "desenvolvedora": "Harmonix Music Systems",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:guitar-hero": {
+   "desenvolvedora": "Harmonix Music Systems",
+   "publicadora": "RedOctane",
+   "fonte": "Wikidata"
+  },
+  "manual:medal-of-honor-european-assault": {
+   "desenvolvedora": "Danger Close Games",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "steam:1593500": {
+   "desenvolvedora": "Studios Santa Monica",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "steam:1426210": {
+   "desenvolvedora": "Hazelight Studios",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "steam:3764200": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "steam:1238860": {
+   "desenvolvedora": "DICE",
+   "publicadora": "Electronic Arts",
+   "fonte": "Steam"
+  },
+  "manual:peter-jackson-s-king-kong-the-official-game-of-the-movie": {
+   "desenvolvedora": "Ubisoft Montpellier",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "steam:200260": {
+   "desenvolvedora": "Rocksteady Studios",
+   "publicadora": "WB Games",
+   "fonte": "Steam"
+  },
+  "manual:mortal-kombat-shaolin-monks": {
+   "desenvolvedora": "Midway Studios – Los Angeles",
+   "publicadora": "Midway Games",
+   "fonte": "Wikidata"
+  },
+  "manual:god-of-war-2005": {
+   "desenvolvedora": "Studios Santa Monica",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:urban-chaos-riot-response": {
+   "desenvolvedora": "Rocksteady Studios",
+   "publicadora": "Eidos Interactive",
+   "fonte": "Wikidata"
+  },
+  "manual:red-dead-revolver": {
+   "desenvolvedora": "Rockstar San Diego",
+   "publicadora": "Rockstar Games",
+   "fonte": "Wikidata"
+  },
+  "manual:guitar-hero-aerosmith": {
+   "desenvolvedora": "Neversoft",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:guitar-hero-5": {
+   "desenvolvedora": "Neversoft",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:medal-of-honor-vanguard": {
+   "desenvolvedora": "Budcat Creations",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "steam:1196590": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "steam:3768760": {
+   "desenvolvedora": "IO Interactive",
+   "publicadora": "IO Interactive",
+   "fonte": "Wikidata"
+  },
+  "steam:21690": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "manual:ghost-rider": {
+   "desenvolvedora": "Climax Group",
+   "publicadora": "2K",
+   "fonte": "Wikidata"
+  },
+  "manual:burnout-3-takedown": {
+   "desenvolvedora": "Criterion Games",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "steam:1030830": {
+   "desenvolvedora": "Hangar 13",
+   "publicadora": "2K",
+   "fonte": "Steam"
+  },
+  "steam:35140": {
+   "desenvolvedora": "Rocksteady Studios",
+   "publicadora": "Eidos Interactive",
+   "fonte": "Wikidata"
+  },
+  "manual:uncharted-drake-s-fortune": {
+   "desenvolvedora": "Naughty Dog",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:x-men-origins-wolverine": {
+   "desenvolvedora": "Raven Software",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:guitar-hero-metallica": {
+   "desenvolvedora": "Neversoft",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:guitar-hero-warriors-of-rock": {
+   "desenvolvedora": "Neversoft",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:mortal-kombat-armageddon": {
+   "desenvolvedora": "Midway Games",
+   "publicadora": "Midway Games",
+   "fonte": "Wikidata"
+  },
+  "manual:devil-may-cry-2": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "steam:4423180": {
+   "desenvolvedora": "Midway Austin",
+   "publicadora": "Midway Games",
+   "fonte": "Wikidata"
+  },
+  "manual:guitar-hero-smash-hits": {
+   "desenvolvedora": "Beenox",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:mercenaries-2-world-in-flames": {
+   "desenvolvedora": "Pandemic Studios",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:secret-service": {
+   "desenvolvedora": "Fun Labs",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:x-men-origins-wolverine-uncaged-edition": {
+   "desenvolvedora": null,
+   "publicadora": "Marvel Comics",
+   "fonte": "Wikidata"
+  },
+  "steam:1449280": {
+   "desenvolvedora": "Saber Interactive",
+   "publicadora": "Mad Dog Games, LLC",
+   "fonte": "Steam"
+  },
+  "manual:need-for-speed-carbon": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "steam:1715130": {
+   "desenvolvedora": "Crytek",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:marvel-vs-capcom-3-fate-of-two-worlds": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "steam:357190": {
+   "desenvolvedora": "CAPCOM CO., LTD.",
+   "publicadora": "CAPCOM U.S.A., INC.",
+   "fonte": "Steam"
+  },
+  "steam:10150": {
+   "desenvolvedora": "Radical Entertainment",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "steam:19680": {
+   "desenvolvedora": "Spicy Horse",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:infamous": {
+   "desenvolvedora": "Sucker Punch Productions",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "steam:268050": {
+   "desenvolvedora": "Tango Gameworks",
+   "publicadora": "Bethesda Softworks",
+   "fonte": "Wikidata"
+  },
+  "manual:mortal-kombat": {
+   "desenvolvedora": "Midway Games",
+   "publicadora": "Midway Games",
+   "fonte": "Wikidata"
+  },
+  "steam:242700": {
+   "desenvolvedora": "NetherRealm Studios",
+   "publicadora": "Warner Bros. Games",
+   "fonte": "Wikidata"
+  },
+  "steam:1238820": {
+   "desenvolvedora": "DICE",
+   "publicadora": "Electronic Arts",
+   "fonte": "Steam"
+  },
+  "steam:311340": {
+   "desenvolvedora": "Kojima Productions",
+   "publicadora": "Konami",
+   "fonte": "Wikidata"
+  },
+  "steam:21000": {
+   "desenvolvedora": "Traveller's Tales",
+   "publicadora": "Warner Bros. Games",
+   "fonte": "Wikidata"
+  },
+  "steam:209000": {
+   "desenvolvedora": "Warner Bros. Games",
+   "publicadora": "Warner Bros. Games",
+   "fonte": "Wikidata"
+  },
+  "manual:god-of-war-iii": {
+   "desenvolvedora": "Studios Santa Monica",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "steam:241930": {
+   "desenvolvedora": "Monolith Productions",
+   "publicadora": "Warner Bros. Games",
+   "fonte": "Wikidata"
+  },
+  "steam:32440": {
+   "desenvolvedora": "Traveller's Tales",
+   "publicadora": "Lucasfilm Games",
+   "fonte": "Wikidata"
+  },
+  "steam:42680": {
+   "desenvolvedora": "Infinity Ward",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "steam:298110": {
+   "desenvolvedora": "Ubisoft Montreal",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "steam:243470": {
+   "desenvolvedora": "Ubisoft Montreal",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "steam:7940": {
+   "desenvolvedora": "Infinity Ward",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "steam:287700": {
+   "desenvolvedora": "Kojima Productions",
+   "publicadora": "Konami",
+   "fonte": "Wikidata"
+  },
+  "steam:911400": {
+   "desenvolvedora": "Ubisoft Entertainment",
+   "publicadora": "Ubisoft Entertainment\t\t\t\t",
+   "fonte": "Steam"
+  },
+  "steam:10180": {
+   "desenvolvedora": "Infinity Ward",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "steam:1265920": {
+   "desenvolvedora": "Dontnod Entertainment",
+   "publicadora": "Square Enix",
+   "fonte": "Wikidata"
+  },
+  "steam:203160": {
+   "desenvolvedora": "Crystal Dynamics",
+   "publicadora": "Square Enix",
+   "fonte": "Wikidata"
+  },
+  "steam:1547000": {
+   "desenvolvedora": "Rockstar North",
+   "publicadora": "Rockstar Games",
+   "fonte": "Wikidata"
+  },
+  "steam:3240220": {
+   "desenvolvedora": "Rockstar North",
+   "publicadora": "Rockstar Games",
+   "fonte": "Steam"
+  },
+  "manual:fifa-soccer-13": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "EA Sports",
+   "fonte": "Wikidata"
+  },
+  "manual:zathura": {
+   "desenvolvedora": "High Voltage Software",
+   "publicadora": "2K",
+   "fonte": "Wikidata"
+  },
+  "steam:1172380": {
+   "desenvolvedora": "Respawn Entertainment",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:jumper-griffin-s-story": {
+   "desenvolvedora": "Redtribe",
+   "publicadora": "Brash Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:fifa-14": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "EA Sports",
+   "fonte": "Wikidata"
+  },
+  "manual:x-men-the-official-game": {
+   "desenvolvedora": "Underground Development",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:sega-genesis-collection": {
+   "desenvolvedora": "Backbone Entertainment",
+   "publicadora": "Sega",
+   "fonte": "Wikidata"
+  },
+  "manual:one-piece-pirates-carnival": {
+   "desenvolvedora": "H.a.n.d.",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:g-i-joe-the-rise-of-cobra": {
+   "desenvolvedora": "Double Helix Games",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:mx-unleashed": {
+   "desenvolvedora": "Rainbow Studios",
+   "publicadora": "THQ",
+   "fonte": "Wikidata"
+  },
+  "manual:tna-impact": {
+   "desenvolvedora": "Midway Studios – Los Angeles",
+   "publicadora": "Midway Games",
+   "fonte": "Wikidata"
+  },
+  "steam:7010": {
+   "desenvolvedora": "Chloe Sagal",
+   "publicadora": "Chloe Sagal",
+   "fonte": "Wikidata"
+  },
+  "manual:the-suffering-ties-that-bind": {
+   "desenvolvedora": "Surreal Software",
+   "publicadora": "Midway Games",
+   "fonte": "Wikidata"
+  },
+  "manual:spider-man-web-of-shadows-amazing-allies-edition": {
+   "desenvolvedora": "Shaba Games",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:x2-wolverine-s-revenge": {
+   "desenvolvedora": "GenePool Software",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:one-piece-grand-adventure": {
+   "desenvolvedora": "Ganbarion",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:van-helsing": {
+   "desenvolvedora": "Saffire",
+   "publicadora": "Vivendi",
+   "fonte": "Wikidata"
+  },
+  "manual:power-rangers-super-legends": {
+   "desenvolvedora": "Behaviour Interactive",
+   "publicadora": "Disney Interactive Studios",
+   "fonte": "Wikidata"
+  },
+  "manual:marvel-ultimate-alliance": {
+   "desenvolvedora": "Raven Software",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:jackass-the-game": {
+   "desenvolvedora": "Sidhe Interactive",
+   "publicadora": "Empire Interactive",
+   "fonte": "Wikidata"
+  },
+  "manual:james-bond-007-from-russia-with-love": {
+   "desenvolvedora": "Visceral Games",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:star-wars-the-clone-wars": {
+   "desenvolvedora": "Pandemic Studios",
+   "publicadora": "Lucasfilm Games",
+   "fonte": "Wikidata"
+  },
+  "manual:justice-league-heroes": {
+   "desenvolvedora": "Snowblind Studios",
+   "publicadora": "Warner Bros. Games",
+   "fonte": "Wikidata"
+  },
+  "manual:spider-man-3": {
+   "desenvolvedora": "Blizzard Albany",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:burnout-dominator": {
+   "desenvolvedora": "Electronic Arts",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:total-overdose-a-gunslinger-s-tale-in-mexico": {
+   "desenvolvedora": "Deadline Games",
+   "publicadora": "Square Enix Europe",
+   "fonte": "Wikidata"
+  },
+  "manual:ace-combat-5-the-unsung-war": {
+   "desenvolvedora": "Namco",
+   "publicadora": "Namco",
+   "fonte": "Wikidata"
+  },
+  "manual:x-men-legends-ii-rise-of-apocalypse": {
+   "desenvolvedora": "Raven Software",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:call-of-duty-finest-hour": {
+   "desenvolvedora": "Exakt Entertainment",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:pirates-of-the-caribbean-at-world-s-end": {
+   "desenvolvedora": "Eurocom",
+   "publicadora": "Disney Interactive Studios",
+   "fonte": "Wikidata"
+  },
+  "manual:call-of-duty-2-big-red-one": {
+   "desenvolvedora": "Treyarch",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:batman-begins": {
+   "desenvolvedora": "Eurocom",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:the-sims-2-castaway": {
+   "desenvolvedora": "Electronic Arts",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:naruto-ultimate-ninja-2": {
+   "desenvolvedora": "CyberConnect2",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:the-incredible-hulk": {
+   "desenvolvedora": "Edge of Reality",
+   "publicadora": "Sega",
+   "fonte": "Wikidata"
+  },
+  "manual:james-bond-007-nightfire": {
+   "desenvolvedora": "Eurocom",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:mortal-kombat-deadly-alliance": {
+   "desenvolvedora": "Midway Games",
+   "publicadora": "Midway Games",
+   "fonte": "Wikidata"
+  },
+  "manual:enter-the-matrix": {
+   "desenvolvedora": "Shiny Entertainment",
+   "publicadora": "Atari, Inc. (1993–presente)",
+   "fonte": "Wikidata"
+  },
+  "manual:mortal-kombat-deception": {
+   "desenvolvedora": "Midway Games",
+   "publicadora": "Midway Games",
+   "fonte": "Wikidata"
+  },
+  "manual:def-jam-fight-for-ny": {
+   "desenvolvedora": "Syn Sophia",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:naruto-ultimate-ninja-3": {
+   "desenvolvedora": "CyberConnect2",
+   "publicadora": "Bandai",
+   "fonte": "Wikidata"
+  },
+  "manual:star-wars-episode-iii-revenge-of-the-sith": {
+   "desenvolvedora": "The Collective, Inc.",
+   "publicadora": "Lucasfilm Games",
+   "fonte": "Wikidata"
+  },
+  "manual:marvel-ultimate-alliance-2": {
+   "desenvolvedora": "Blizzard Albany",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:madagascar": {
+   "desenvolvedora": "Toys for Bob",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:marvel-vs-capcom-2-new-age-of-heroes": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "steam:13530": {
+   "desenvolvedora": "Ubisoft Montreal",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "steam:13500": {
+   "desenvolvedora": "Ubisoft Montreal",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:star-wars-battlefront-ii": {
+   "desenvolvedora": "Pandemic Studios",
+   "publicadora": "Lucasfilm Games",
+   "fonte": "Wikidata"
+  },
+  "manual:devil-may-cry": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "steam:4384550": {
+   "desenvolvedora": "Treyarch",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "steam:1985810": {
+   "desenvolvedora": "Infinity Ward",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "steam:311210": {
+   "desenvolvedora": "Treyarch",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "steam:42700": {
+   "desenvolvedora": "N-Space",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "steam:3669870": {
+   "desenvolvedora": "Remedy Entertainment",
+   "publicadora": "Remedy Entertainment",
+   "fonte": "Wikidata"
+  },
+  "steam:870780": {
+   "desenvolvedora": "Remedy Entertainment",
+   "publicadora": "505 Games",
+   "fonte": "Wikidata"
+  },
+  "steam:2322010": {
+   "desenvolvedora": "Studios Santa Monica",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "steam:222480": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "steam:202170": {
+   "desenvolvedora": "United Front Games",
+   "publicadora": "Square Enix",
+   "fonte": "Wikidata"
+  },
+  "steam:3321460": {
+   "desenvolvedora": "Pearl Abyss",
+   "publicadora": "Pearl Abyss",
+   "fonte": "Steam"
+  },
+  "steam:287290": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "steam:329050": {
+   "desenvolvedora": "CAPCOM Co., Ltd.",
+   "publicadora": "CAPCOM Co., Ltd. ",
+   "fonte": "Steam"
+  },
+  "steam:304240": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "steam:208650": {
+   "desenvolvedora": "Rocksteady Studios",
+   "publicadora": "Warner Bros. Games",
+   "fonte": "Wikidata"
+  },
+  "steam:108710": {
+   "desenvolvedora": "Remedy Entertainment",
+   "publicadora": "Remedy Entertainment",
+   "fonte": "Steam"
+  },
+  "steam:631510": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "steam:1790600": {
+   "desenvolvedora": "Spike Chunsoft",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "steam:201810": {
+   "desenvolvedora": "MachineGames",
+   "publicadora": "Bethesda Softworks",
+   "fonte": "Wikidata"
+  },
+  "steam:221040": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "steam:292030": {
+   "desenvolvedora": "CD Projekt RED",
+   "publicadora": "CD Projekt RED",
+   "fonte": "Wikidata"
+  },
+  "steam:234140": {
+   "desenvolvedora": "Avalanche Studios",
+   "publicadora": "Warner Bros. Games",
+   "fonte": "Wikidata"
+  },
+  "steam:990080": {
+   "desenvolvedora": "Portkey Games",
+   "publicadora": "Warner Bros. Games",
+   "fonte": "Wikidata"
+  },
+  "manual:alan-wake-ii": {
+   "desenvolvedora": "Remedy Entertainment",
+   "publicadora": "Epic Games",
+   "fonte": "Wikidata"
+  },
+  "manual:deadpool": {
+   "desenvolvedora": "High Moon Studios",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:the-last-of-us-left-behind": {
+   "desenvolvedora": "Naughty Dog",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "steam:238010": {
+   "desenvolvedora": "Ion Storm",
+   "publicadora": "Eidos Interactive",
+   "fonte": "Wikidata"
+  },
+  "steam:110800": {
+   "desenvolvedora": "Team Bondi",
+   "publicadora": "Rockstar Games",
+   "fonte": "Wikidata"
+  },
+  "steam:220440": {
+   "desenvolvedora": "Ninja Theory",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "manual:metal-gear-solid-4-guns-of-the-patriots": {
+   "desenvolvedora": "Kojima Productions",
+   "publicadora": "Konami",
+   "fonte": "Wikidata"
+  },
+  "steam:214490": {
+   "desenvolvedora": "The Creative Assembly",
+   "publicadora": "Sega",
+   "fonte": "Wikidata"
+  },
+  "steam:960910": {
+   "desenvolvedora": "Quantic Dream",
+   "publicadora": "Quantic Dream",
+   "fonte": "Steam"
+  },
+  "steam:8850": {
+   "desenvolvedora": "2K Marin",
+   "publicadora": "2K",
+   "fonte": "Wikidata"
+  },
+  "steam:460790": {
+   "desenvolvedora": "Platinum Games",
+   "publicadora": "SEGA",
+   "fonte": "Wikidata"
+  },
+  "steam:201870": {
+   "desenvolvedora": "Ubisoft Montreal",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "steam:213670": {
+   "desenvolvedora": "Obsidian Entertainment",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "steam:48190": {
+   "desenvolvedora": "Ubisoft Montreal",
+   "publicadora": "Ubisoft",
+   "fonte": "Steam"
+  },
+  "steam:235460": {
+   "desenvolvedora": "PlatinumGames",
+   "publicadora": "KONAMI",
+   "fonte": "Steam"
+  },
+  "manual:assassin-s-creed": {
+   "desenvolvedora": "Ubisoft Montreal",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "steam:2668510": {
+   "desenvolvedora": "Rockstar San Diego",
+   "publicadora": "Rockstar Games",
+   "fonte": "Wikidata"
+  },
+  "steam:8870": {
+   "desenvolvedora": "Irrational Games",
+   "publicadora": "2K",
+   "fonte": "Wikidata"
+  },
+  "steam:33230": {
+   "desenvolvedora": "Ubisoft Montreal",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "steam:1903340": {
+   "desenvolvedora": "Sandfall Interactive",
+   "publicadora": "Kepler Interactive",
+   "fonte": "Wikidata"
+  },
+  "steam:2416450": {
+   "desenvolvedora": "Fumi Games",
+   "publicadora": "PlaySide Studios",
+   "fonte": "Wikidata"
+  },
+  "steam:3357650": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "manual:metal-gear": {
+   "desenvolvedora": "Kojima Productions",
+   "publicadora": "Konami",
+   "fonte": "Wikidata"
+  },
+  "manual:metal-gear-2-solid-snake": {
+   "desenvolvedora": "Konami",
+   "publicadora": "Konami",
+   "fonte": "Wikidata"
+  },
+  "manual:metal-gear-solid": {
+   "desenvolvedora": "Konami",
+   "publicadora": "Konami",
+   "fonte": "Wikidata"
+  },
+  "manual:metal-gear-solid-2-sons-of-liberty": {
+   "desenvolvedora": "Konami",
+   "publicadora": "Konami",
+   "fonte": "Wikidata"
+  },
+  "manual:metal-gear-solid-peace-walker": {
+   "desenvolvedora": "Kojima Productions",
+   "publicadora": "Konami",
+   "fonte": "Wikidata"
+  },
+  "manual:god-of-war-chains-of-olympus": {
+   "desenvolvedora": "Ready at Dawn",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:god-of-war-ghost-of-sparta": {
+   "desenvolvedora": "Ready at Dawn",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:god-of-war-ascension": {
+   "desenvolvedora": "Studios Santa Monica",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:resident-evil": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "manual:resident-evil-2": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "manual:resident-evil-3-nemesis": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "manual:resident-evil-code-veronica": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "manual:resident-evil-zero": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "manual:resident-evil-4": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "manual:resident-evil-7-biohazard": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "manual:resident-evil-2-remake": {
+   "desenvolvedora": "CAPCOM Co., Ltd.",
+   "publicadora": "CAPCOM Co., Ltd.",
+   "fonte": "Steam"
+  },
+  "manual:resident-evil-3-remake": {
+   "desenvolvedora": "CAPCOM Co., Ltd.",
+   "publicadora": "CAPCOM Co., Ltd.",
+   "fonte": "Steam"
+  },
+  "manual:devil-may-cry-5": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "manual:assassin-s-creed-rogue": {
+   "desenvolvedora": "Ubisoft Sofia",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:assassin-s-creed-unity": {
+   "desenvolvedora": "Ubisoft Montreal",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:assassin-s-creed-syndicate": {
+   "desenvolvedora": "Ubisoft Quebec",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:assassin-s-creed-origins": {
+   "desenvolvedora": "Ubisoft Montreal",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:assassin-s-creed-odyssey": {
+   "desenvolvedora": "Ubisoft Quebec",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:assassin-s-creed-valhalla": {
+   "desenvolvedora": "Ubisoft Montreal",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:assassin-s-creed-mirage": {
+   "desenvolvedora": "Ubisoft Bordeaux",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:assassin-s-creed-shadows": {
+   "desenvolvedora": "Ubisoft Quebec",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:grand-theft-auto": {
+   "desenvolvedora": "Rockstar North",
+   "publicadora": "Rockstar Games",
+   "fonte": "Wikidata"
+  },
+  "manual:grand-theft-auto-2": {
+   "desenvolvedora": "Rockstar North",
+   "publicadora": "Rockstar Games",
+   "fonte": "Wikidata"
+  },
+  "manual:grand-theft-auto-iii": {
+   "desenvolvedora": "Rockstar North",
+   "publicadora": "Rockstar Games",
+   "fonte": "Wikidata"
+  },
+  "manual:grand-theft-auto-vice-city": {
+   "desenvolvedora": "Rockstar North",
+   "publicadora": "Rockstar Games",
+   "fonte": "Wikidata"
+  },
+  "manual:grand-theft-auto-liberty-city-stories": {
+   "desenvolvedora": "Rockstar Leeds",
+   "publicadora": "Rockstar Games",
+   "fonte": "Wikidata"
+  },
+  "manual:grand-theft-auto-vice-city-stories": {
+   "desenvolvedora": "Rockstar Leeds",
+   "publicadora": "Rockstar Games",
+   "fonte": "Wikidata"
+  },
+  "manual:grand-theft-auto-iv": {
+   "desenvolvedora": "Rockstar North",
+   "publicadora": "Rockstar Games",
+   "fonte": "Wikidata"
+  },
+  "manual:grand-theft-auto-chinatown-wars": {
+   "desenvolvedora": "Rockstar Leeds",
+   "publicadora": "Rockstar Games",
+   "fonte": "Wikidata"
+  },
+  "manual:grand-theft-auto-vi": {
+   "desenvolvedora": "Rockstar Games",
+   "publicadora": "Rockstar Games",
+   "fonte": "Wikidata"
+  },
+  "manual:uncharted-golden-abyss": {
+   "desenvolvedora": "Sony Bend",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:uncharted-4-a-thief-s-end": {
+   "desenvolvedora": "Naughty Dog",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:uncharted-the-lost-legacy": {
+   "desenvolvedora": "Naughty Dog",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:death-stranding": {
+   "desenvolvedora": "Kojima Productions",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:call-of-duty": {
+   "desenvolvedora": "Infinity Ward",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:call-of-duty-2": {
+   "desenvolvedora": "Infinity Ward",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:call-of-duty-3": {
+   "desenvolvedora": "Treyarch",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:call-of-duty-world-at-war": {
+   "desenvolvedora": "Treyarch",
+   "publicadora": "Activision Blizzard",
+   "fonte": "Wikidata"
+  },
+  "manual:call-of-duty-ghosts": {
+   "desenvolvedora": "Infinity Ward",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:call-of-duty-advanced-warfare": {
+   "desenvolvedora": "Sledgehammer Games",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:call-of-duty-infinite-warfare": {
+   "desenvolvedora": "Infinity Ward",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:call-of-duty-wwii": {
+   "desenvolvedora": "Sledgehammer Games",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:call-of-duty-black-ops-4": {
+   "desenvolvedora": "Treyarch",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:call-of-duty-modern-warfare": {
+   "desenvolvedora": "Infinity Ward",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:call-of-duty-vanguard": {
+   "desenvolvedora": "Sledgehammer Games",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:call-of-duty-modern-warfare-ii": {
+   "desenvolvedora": "Infinity Ward",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:call-of-duty-modern-warfare-iii": {
+   "desenvolvedora": "Sledgehammer Games",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:call-of-duty-black-ops-7": {
+   "desenvolvedora": "Treyarch",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:battlefield-1942": {
+   "desenvolvedora": "DICE",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:battlefield-vietnam": {
+   "desenvolvedora": "DICE",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:battlefield-2": {
+   "desenvolvedora": "DICE",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:battlefield-bad-company": {
+   "desenvolvedora": "DICE",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:battlefield-bad-company-2": {
+   "desenvolvedora": "DICE",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:battlefield-hardline": {
+   "desenvolvedora": "Visceral Games",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:battlefield-1": {
+   "desenvolvedora": "DICE",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:battlefield-v": {
+   "desenvolvedora": "DICE",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:battlefield-2042": {
+   "desenvolvedora": "DICE",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:battlefield-6": {
+   "desenvolvedora": "DICE",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:far-cry": {
+   "desenvolvedora": "Crytek",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:far-cry-2": {
+   "desenvolvedora": "Ubisoft Montreal",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:far-cry-primal": {
+   "desenvolvedora": "Ubisoft Montreal",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:far-cry-5": {
+   "desenvolvedora": "Ubisoft Montreal",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:far-cry-new-dawn": {
+   "desenvolvedora": "Ubisoft Montreal",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:far-cry-6": {
+   "desenvolvedora": "Ubisoft Toronto",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:lego-batman-2-dc-super-heroes": {
+   "desenvolvedora": "Traveller's Tales",
+   "publicadora": "Warner Bros. Games",
+   "fonte": "Wikidata"
+  },
+  "manual:lego-batman-3-beyond-gotham": {
+   "desenvolvedora": "Traveller's Tales",
+   "publicadora": "Warner Bros. Games",
+   "fonte": "Wikidata"
+  },
+  "manual:lego-star-wars-ii-the-original-trilogy": {
+   "desenvolvedora": "Traveller's Tales",
+   "publicadora": "Lucasfilm Games",
+   "fonte": "Wikidata"
+  },
+  "manual:lego-star-wars-iii-the-clone-wars": {
+   "desenvolvedora": "Traveller's Tales",
+   "publicadora": "Lucasfilm Games",
+   "fonte": "Wikidata"
+  },
+  "manual:lego-star-wars-the-force-awakens": {
+   "desenvolvedora": "TT Fusion",
+   "publicadora": "Warner Bros. Games",
+   "fonte": "Wikidata"
+  },
+  "manual:lego-star-wars-the-skywalker-saga": {
+   "desenvolvedora": "Traveller's Tales",
+   "publicadora": "Warner Bros. Games",
+   "fonte": "Wikidata"
+  },
+  "manual:star-wars-battlefront": {
+   "desenvolvedora": null,
+   "publicadora": "Lucasfilm Games",
+   "fonte": "Wikidata"
+  },
+  "manual:star-wars-the-force-unleashed-ii": {
+   "desenvolvedora": "Lucasfilm Games",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:star-wars-squadrons": {
+   "desenvolvedora": "Motive Studios",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:star-wars-jedi-survivor": {
+   "desenvolvedora": "Respawn Entertainment",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:star-wars-outlaws": {
+   "desenvolvedora": "Massive Entertainment",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:mortal-kombat-ii": {
+   "desenvolvedora": "Midway Games",
+   "publicadora": "Acclaim Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:mortal-kombat-3": {
+   "desenvolvedora": "Midway Games",
+   "publicadora": "Williams Electronics",
+   "fonte": "Wikidata"
+  },
+  "manual:mortal-kombat-4": {
+   "desenvolvedora": "Midway Games",
+   "publicadora": "Midway Games",
+   "fonte": "Wikidata"
+  },
+  "manual:mortal-kombat-vs-dc-universe": {
+   "desenvolvedora": "Midway Games",
+   "publicadora": "Midway Games",
+   "fonte": "Wikidata"
+  },
+  "manual:mortal-kombat-x": {
+   "desenvolvedora": "NetherRealm Studios",
+   "publicadora": "Warner Bros. Games",
+   "fonte": "Wikidata"
+  },
+  "manual:mortal-kombat-11": {
+   "desenvolvedora": "NetherRealm Studios",
+   "publicadora": "Warner Bros. Games",
+   "fonte": "Wikidata"
+  },
+  "manual:mortal-kombat-1": {
+   "desenvolvedora": "NetherRealm Studios",
+   "publicadora": "Warner Bros. Games",
+   "fonte": "Wikidata"
+  },
+  "manual:guitar-hero-world-tour": {
+   "desenvolvedora": "Neversoft",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:guitar-hero-live": {
+   "desenvolvedora": "Ubisoft Leamington",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:medal-of-honor": {
+   "desenvolvedora": "Danger Close Games",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:medal-of-honor-underground": {
+   "desenvolvedora": "Dreamworks Interactive",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:medal-of-honor-allied-assault": {
+   "desenvolvedora": "2015, Inc.",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:medal-of-honor-frontline": {
+   "desenvolvedora": "Danger Close Games",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:medal-of-honor-rising-sun": {
+   "desenvolvedora": "Danger Close Games",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:medal-of-honor-airborne": {
+   "desenvolvedora": "Danger Close Games",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:medal-of-honor-warfighter": {
+   "desenvolvedora": "Danger Close Games",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:the-need-for-speed": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:need-for-speed-ii": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:need-for-speed-iii-hot-pursuit": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:need-for-speed-high-stakes": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:need-for-speed-porsche-unleashed": {
+   "desenvolvedora": "Eden Games",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:need-for-speed-hot-pursuit-2": {
+   "desenvolvedora": "EA Black Box",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:need-for-speed-underground": {
+   "desenvolvedora": "EA Black Box",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:need-for-speed-underground-2": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:need-for-speed-prostreet": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:need-for-speed-undercover": {
+   "desenvolvedora": "EA Black Box",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:need-for-speed-shift": {
+   "desenvolvedora": "Slightly Mad Studios",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:need-for-speed-hot-pursuit": {
+   "desenvolvedora": "Criterion Games",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:need-for-speed-the-run": {
+   "desenvolvedora": "EA Black Box",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:need-for-speed-rivals": {
+   "desenvolvedora": "EA Gothenburg",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:need-for-speed": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:need-for-speed-payback": {
+   "desenvolvedora": "EA Gothenburg",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:need-for-speed-heat": {
+   "desenvolvedora": "EA Gothenburg",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:need-for-speed-unbound": {
+   "desenvolvedora": "Criterion Games",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:burnout": {
+   "desenvolvedora": "Criterion Games",
+   "publicadora": "Acclaim Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:burnout-2-point-of-impact": {
+   "desenvolvedora": "Criterion Games",
+   "publicadora": "Acclaim Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:burnout-paradise": {
+   "desenvolvedora": "Criterion Games",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:fifa-10": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "EA Sports",
+   "fonte": "Wikidata"
+  },
+  "manual:fifa-11": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "EA Sports",
+   "fonte": "Wikidata"
+  },
+  "manual:fifa-12": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "EA Sports",
+   "fonte": "Wikidata"
+  },
+  "manual:fifa-15": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "EA Sports",
+   "fonte": "Wikidata"
+  },
+  "manual:fifa-16": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "EA Sports",
+   "fonte": "Wikidata"
+  },
+  "manual:fifa-17": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "EA Sports",
+   "fonte": "Wikidata"
+  },
+  "manual:fifa-18": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "EA Sports",
+   "fonte": "Wikidata"
+  },
+  "manual:fifa-19": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "EA Sports",
+   "fonte": "Wikidata"
+  },
+  "manual:fifa-20": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "EA Sports",
+   "fonte": "Wikidata"
+  },
+  "manual:fifa-21": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "EA Sports",
+   "fonte": "Wikidata"
+  },
+  "manual:fifa-22": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:fifa-23": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:ea-sports-fc-24": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:ea-sports-fc-25": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:ea-sports-fc-26": {
+   "desenvolvedora": "EA Vancouver",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:prince-of-persia": {
+   "desenvolvedora": "Brøderbund",
+   "publicadora": "Brøderbund",
+   "fonte": "Wikidata"
+  },
+  "manual:prince-of-persia-the-forgotten-sands": {
+   "desenvolvedora": "Ubisoft Montreal",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:prince-of-persia-the-lost-crown": {
+   "desenvolvedora": "Ubisoft Montpellier",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:tomb-raider": {
+   "desenvolvedora": "Core Design",
+   "publicadora": "Eidos Interactive",
+   "fonte": "Wikidata"
+  },
+  "manual:tomb-raider-ii": {
+   "desenvolvedora": "Core Design",
+   "publicadora": "Eidos Interactive",
+   "fonte": "Wikidata"
+  },
+  "manual:tomb-raider-iii": {
+   "desenvolvedora": "Core Design",
+   "publicadora": "Eidos Interactive",
+   "fonte": "Wikidata"
+  },
+  "manual:tomb-raider-the-last-revelation": {
+   "desenvolvedora": "Core Design",
+   "publicadora": "Eidos Interactive",
+   "fonte": "Wikidata"
+  },
+  "manual:tomb-raider-chronicles": {
+   "desenvolvedora": "Core Design",
+   "publicadora": "Eidos Interactive",
+   "fonte": "Wikidata"
+  },
+  "manual:tomb-raider-the-angel-of-darkness": {
+   "desenvolvedora": "Core Design",
+   "publicadora": "Eidos Interactive",
+   "fonte": "Wikidata"
+  },
+  "manual:tomb-raider-legend": {
+   "desenvolvedora": "Crystal Dynamics",
+   "publicadora": "Eidos Interactive",
+   "fonte": "Wikidata"
+  },
+  "manual:tomb-raider-anniversary": {
+   "desenvolvedora": "Crystal Dynamics",
+   "publicadora": "Eidos Interactive",
+   "fonte": "Wikidata"
+  },
+  "manual:tomb-raider-underworld": {
+   "desenvolvedora": "Crystal Dynamics",
+   "publicadora": "Eidos Interactive",
+   "fonte": "Wikidata"
+  },
+  "manual:rise-of-the-tomb-raider": {
+   "desenvolvedora": "Crystal Dynamics",
+   "publicadora": "Square Enix",
+   "fonte": "Wikidata"
+  },
+  "manual:shadow-of-the-tomb-raider": {
+   "desenvolvedora": "Eidos Montreal",
+   "publicadora": "Square Enix",
+   "fonte": "Wikidata"
+  },
+  "manual:watch-dogs-2": {
+   "desenvolvedora": "Ubisoft Montreal",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:watch-dogs-legion": {
+   "desenvolvedora": "Ubisoft Toronto",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:red-dead-redemption-2": {
+   "desenvolvedora": "Rockstar San Diego",
+   "publicadora": "Rockstar Games",
+   "fonte": "Wikidata"
+  },
+  "manual:the-witcher": {
+   "desenvolvedora": "CD Projekt RED",
+   "publicadora": "Atari, Inc. (1993–presente)",
+   "fonte": "Wikidata"
+  },
+  "manual:the-witcher-2-assassins-of-kings": {
+   "desenvolvedora": "CD Projekt RED",
+   "publicadora": "cdp.pl",
+   "fonte": "Wikidata"
+  },
+  "manual:bioshock": {
+   "desenvolvedora": "Irrational Games",
+   "publicadora": "2K",
+   "fonte": "Wikidata"
+  },
+  "manual:alan-wake-s-american-nightmare": {
+   "desenvolvedora": "Remedy Entertainment",
+   "publicadora": "Remedy Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:deus-ex": {
+   "desenvolvedora": "Ion Storm",
+   "publicadora": "Eidos Interactive",
+   "fonte": "Wikidata"
+  },
+  "manual:deus-ex-invisible-war": {
+   "desenvolvedora": "Ion Storm",
+   "publicadora": "Eidos Interactive",
+   "fonte": "Wikidata"
+  },
+  "manual:deus-ex-mankind-divided": {
+   "desenvolvedora": "Eidos Montreal",
+   "publicadora": "Square Enix",
+   "fonte": "Wikidata"
+  },
+  "manual:wolfenstein-3d": {
+   "desenvolvedora": "id Software",
+   "publicadora": "3D Realms",
+   "fonte": "Wikidata"
+  },
+  "manual:return-to-castle-wolfenstein": {
+   "desenvolvedora": "Gray Matter Interactive",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:wolfenstein": {
+   "desenvolvedora": "Muse Software",
+   "publicadora": "Muse Software",
+   "fonte": "Wikidata"
+  },
+  "manual:wolfenstein-the-old-blood": {
+   "desenvolvedora": "MachineGames",
+   "publicadora": "Bethesda Softworks",
+   "fonte": "Wikidata"
+  },
+  "manual:wolfenstein-ii-the-new-colossus": {
+   "desenvolvedora": "MachineGames",
+   "publicadora": "Bethesda Softworks",
+   "fonte": "Wikidata"
+  },
+  "manual:wolfenstein-youngblood": {
+   "desenvolvedora": "MachineGames",
+   "publicadora": "Bethesda Softworks",
+   "fonte": "Wikidata"
+  },
+  "manual:crysis-warhead": {
+   "desenvolvedora": "Crytek",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:crysis-2": {
+   "desenvolvedora": "Crytek",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:crysis-3": {
+   "desenvolvedora": "Crytek",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:prototype-2": {
+   "desenvolvedora": "Radical Entertainment",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:infamous-2": {
+   "desenvolvedora": "Sucker Punch Productions",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:infamous-festival-of-blood": {
+   "desenvolvedora": "Sucker Punch Productions",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:infamous-second-son": {
+   "desenvolvedora": "Sucker Punch Productions",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:infamous-first-light": {
+   "desenvolvedora": "Sucker Punch Productions",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:the-evil-within-2": {
+   "desenvolvedora": "Tango Gameworks",
+   "publicadora": "Bethesda Softworks",
+   "fonte": "Wikidata"
+  },
+  "manual:life-is-strange-before-the-storm": {
+   "desenvolvedora": "Deck Nine",
+   "publicadora": "Square Enix",
+   "fonte": "Wikidata"
+  },
+  "manual:life-is-strange-2": {
+   "desenvolvedora": "Dontnod Entertainment",
+   "publicadora": "Square Enix",
+   "fonte": "Wikidata"
+  },
+  "manual:life-is-strange-true-colors": {
+   "desenvolvedora": "Deck Nine",
+   "publicadora": "Square Enix",
+   "fonte": "Wikidata"
+  },
+  "manual:life-is-strange-double-exposure": {
+   "desenvolvedora": "Deck Nine",
+   "publicadora": "Square Enix",
+   "fonte": "Wikidata"
+  },
+  "manual:the-lord-of-the-rings-the-two-towers": {
+   "desenvolvedora": "Stormfront Studios",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:the-lord-of-the-rings-the-third-age": {
+   "desenvolvedora": "Visceral Games",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:the-lord-of-the-rings-war-in-the-north": {
+   "desenvolvedora": "Snowblind Studios",
+   "publicadora": "Warner Bros. Games",
+   "fonte": "Wikidata"
+  },
+  "manual:middle-earth-shadow-of-war": {
+   "desenvolvedora": "Monolith Productions",
+   "publicadora": "Warner Bros. Games",
+   "fonte": "Wikidata"
+  },
+  "manual:spider-man": {
+   "desenvolvedora": "Neversoft",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:spider-man-2": {
+   "desenvolvedora": "Treyarch",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:spider-man-shattered-dimensions": {
+   "desenvolvedora": "Beenox",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:spider-man-edge-of-time": {
+   "desenvolvedora": "Beenox",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:the-amazing-spider-man": {
+   "desenvolvedora": "Beenox",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:the-amazing-spider-man-2": {
+   "desenvolvedora": "Beenox",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:marvel-s-spider-man": {
+   "desenvolvedora": "Insomniac Games",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:marvel-s-spider-man-miles-morales": {
+   "desenvolvedora": "Insomniac Games",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:marvel-s-spider-man-2": {
+   "desenvolvedora": "Insomniac Games",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:x-men-legends": {
+   "desenvolvedora": "Raven Software",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:marvel-ultimate-alliance-3-the-black-order": {
+   "desenvolvedora": "Team Ninja",
+   "publicadora": "Nintendo",
+   "fonte": "Wikidata"
+  },
+  "manual:marvel-vs-capcom-clash-of-super-heroes": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "manual:marvel-vs-capcom-infinite": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "manual:injustice-2": {
+   "desenvolvedora": "NetherRealm Studios",
+   "publicadora": "Warner Bros. Games",
+   "fonte": "Wikidata"
+  },
+  "manual:naruto-ultimate-ninja": {
+   "desenvolvedora": "CyberConnect2",
+   "publicadora": "Bandai",
+   "fonte": "Wikidata"
+  },
+  "manual:naruto-shippuden-ultimate-ninja-4": {
+   "desenvolvedora": "CyberConnect2",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:naruto-ultimate-ninja-storm": {
+   "desenvolvedora": "CyberConnect2",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:naruto-shippuden-ultimate-ninja-storm-2": {
+   "desenvolvedora": "CyberConnect2",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:naruto-shippuden-ultimate-ninja-storm-3": {
+   "desenvolvedora": "CyberConnect2",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:naruto-shippuden-ultimate-ninja-storm-4": {
+   "desenvolvedora": "CyberConnect2",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:naruto-x-boruto-ultimate-ninja-storm-connections": {
+   "desenvolvedora": "CyberConnect2",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:dragon-ball-z-budokai": {
+   "desenvolvedora": "Dimps",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:dragon-ball-z-budokai-tenkaichi": {
+   "desenvolvedora": "Spike",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:dragon-ball-z-budokai-tenkaichi-2": {
+   "desenvolvedora": "Spike",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:dragon-ball-xenoverse": {
+   "desenvolvedora": "Dimps",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:dragon-ball-xenoverse-2": {
+   "desenvolvedora": "Dimps",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:dragon-ball-fighterz": {
+   "desenvolvedora": "Arc System Works",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:dragon-ball-z-kakarot": {
+   "desenvolvedora": "CyberConnect2",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:one-piece-pirate-warriors": {
+   "desenvolvedora": "Koei Tecmo Holdings",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:one-piece-pirate-warriors-2": {
+   "desenvolvedora": "Koei Tecmo Holdings",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:one-piece-pirate-warriors-3": {
+   "desenvolvedora": "Koei Tecmo Holdings",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:one-piece-world-seeker": {
+   "desenvolvedora": "Ganbarion",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:one-piece-pirate-warriors-4": {
+   "desenvolvedora": "Koei Tecmo Games",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:one-piece-odyssey": {
+   "desenvolvedora": "ILCA",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:goldeneye-007": {
+   "desenvolvedora": "Rare Ltd.",
+   "publicadora": "Nintendo",
+   "fonte": "Wikidata"
+  },
+  "manual:james-bond-007-everything-or-nothing": {
+   "desenvolvedora": "Visceral Games",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:james-bond-007-blood-stone": {
+   "desenvolvedora": "Bizarre Creations",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:007-legends": {
+   "desenvolvedora": "Eurocom",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:metal-slug": {
+   "desenvolvedora": "Nazca Corporation",
+   "publicadora": "SNK",
+   "fonte": "Wikidata"
+  },
+  "manual:metal-slug-2": {
+   "desenvolvedora": "SNK",
+   "publicadora": "D4 Enterprise",
+   "fonte": "Wikidata"
+  },
+  "manual:metal-slug-x": {
+   "desenvolvedora": "SNK",
+   "publicadora": "SNK",
+   "fonte": "Wikidata"
+  },
+  "manual:metal-slug-3": {
+   "desenvolvedora": "SNK",
+   "publicadora": "D4 Enterprise",
+   "fonte": "Wikidata"
+  },
+  "manual:metal-slug-4": {
+   "desenvolvedora": "Mega Enterprise",
+   "publicadora": "SNK",
+   "fonte": "Wikidata"
+  },
+  "manual:metal-slug-5": {
+   "desenvolvedora": "Noise Factory",
+   "publicadora": "SNK",
+   "fonte": "Wikidata"
+  },
+  "manual:metal-slug-6": {
+   "desenvolvedora": "SNK",
+   "publicadora": "Sega",
+   "fonte": "Wikidata"
+  },
+  "manual:metal-slug-7": {
+   "desenvolvedora": "SNK",
+   "publicadora": "SNK",
+   "fonte": "Wikidata"
+  },
+  "manual:wwe-smackdown-vs-raw-2006": {
+   "desenvolvedora": "Yuke's",
+   "publicadora": "THQ",
+   "fonte": "Wikidata"
+  },
+  "manual:wwe-smackdown-vs-raw-2007": {
+   "desenvolvedora": "Yuke's",
+   "publicadora": "THQ",
+   "fonte": "Wikidata"
+  },
+  "manual:wwe-smackdown-vs-raw-2008": {
+   "desenvolvedora": "Yuke's",
+   "publicadora": "THQ",
+   "fonte": "Wikidata"
+  },
+  "manual:wwe-smackdown-vs-raw-2009": {
+   "desenvolvedora": "Yuke's",
+   "publicadora": "THQ",
+   "fonte": "Wikidata"
+  },
+  "manual:wwe-smackdown-vs-raw-2010": {
+   "desenvolvedora": "Yuke's",
+   "publicadora": "THQ",
+   "fonte": "Wikidata"
+  },
+  "manual:wwe-12": {
+   "desenvolvedora": "Yuke's",
+   "publicadora": "THQ",
+   "fonte": "Wikidata"
+  },
+  "manual:wwe-13": {
+   "desenvolvedora": "Yuke's",
+   "publicadora": "THQ",
+   "fonte": "Wikidata"
+  },
+  "manual:wwe-2k14": {
+   "desenvolvedora": "Yuke's",
+   "publicadora": "2K Sports",
+   "fonte": "Wikidata"
+  },
+  "manual:wwe-2k22": {
+   "desenvolvedora": "Visual Concepts",
+   "publicadora": "2K",
+   "fonte": "Wikidata"
+  },
+  "manual:wwe-2k23": {
+   "desenvolvedora": "Visual Concepts",
+   "publicadora": "2K Sports",
+   "fonte": "Wikidata"
+  },
+  "manual:wwe-2k24": {
+   "desenvolvedora": "Visual Concepts",
+   "publicadora": "2K Sports",
+   "fonte": "Wikidata"
+  },
+  "manual:wwe-2k25": {
+   "desenvolvedora": "Visual Concepts",
+   "publicadora": "2K",
+   "fonte": "Wikidata"
+  },
+  "manual:mercenaries-playground-of-destruction": {
+   "desenvolvedora": "Pandemic Studios",
+   "publicadora": "Lucasfilm Games",
+   "fonte": "Wikidata"
+  },
+  "manual:the-suffering": {
+   "desenvolvedora": "Surreal Software",
+   "publicadora": "Midway Games",
+   "fonte": "Wikidata"
+  },
+  "manual:def-jam-vendetta": {
+   "desenvolvedora": "Syn Sophia",
+   "publicadora": "EA Sports BIG",
+   "fonte": "Wikidata"
+  },
+  "manual:def-jam-icon": {
+   "desenvolvedora": "Electronic Arts Chicago",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:ace-combat-04-shattered-skies": {
+   "desenvolvedora": "Namco",
+   "publicadora": "Namco",
+   "fonte": "Wikidata"
+  },
+  "manual:ace-combat-zero-the-belkan-war": {
+   "desenvolvedora": "Namco",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:ace-combat-6-fires-of-liberation": {
+   "desenvolvedora": "Namco",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:ace-combat-assault-horizon": {
+   "desenvolvedora": "Namco",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:ace-combat-7-skies-unknown": {
+   "desenvolvedora": "Bandai Namco Studios",
+   "publicadora": "Bandai Namco Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:the-sims": {
+   "desenvolvedora": "Maxis",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:the-sims-2": {
+   "desenvolvedora": "Maxis",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:the-sims-3": {
+   "desenvolvedora": "The Sims Studio",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:the-sims-4": {
+   "desenvolvedora": "Maxis",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:the-matrix-path-of-neo": {
+   "desenvolvedora": "Shiny Entertainment",
+   "publicadora": "Atari, Inc. (1993–presente)",
+   "fonte": "Wikidata"
+  },
+  "manual:pirates-of-the-caribbean": {
+   "desenvolvedora": "Akella",
+   "publicadora": "Bethesda Softworks",
+   "fonte": "Wikidata"
+  },
+  "manual:power-rangers-battle-for-the-grid": {
+   "desenvolvedora": "DIG Games",
+   "publicadora": "DIG Games",
+   "fonte": "Steam"
+  },
+  "manual:mighty-morphin-power-rangers-rita-s-rewind": {
+   "desenvolvedora": "Digital Eclipse",
+   "publicadora": "Digital Eclipse",
+   "fonte": "Wikidata"
+  },
+  "manual:harry-potter-and-the-philosopher-s-stone": {
+   "desenvolvedora": "KnowWonder",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:harry-potter-and-the-chamber-of-secrets": {
+   "desenvolvedora": "KnowWonder",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:harry-potter-and-the-prisoner-of-azkaban": {
+   "desenvolvedora": "KnowWonder",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:harry-potter-and-the-goblet-of-fire": {
+   "desenvolvedora": "Electronic Arts",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:harry-potter-and-the-order-of-the-phoenix": {
+   "desenvolvedora": "Electronic Arts",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:harry-potter-and-the-half-blood-prince": {
+   "desenvolvedora": "Electronic Arts",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:harry-potter-and-the-deathly-hallows-part-1": {
+   "desenvolvedora": "Electronic Arts",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:harry-potter-and-the-deathly-hallows-part-2": {
+   "desenvolvedora": "EA Bright Light",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:aliens-vs-predator": {
+   "desenvolvedora": "Rebellion Developments",
+   "publicadora": "Sega",
+   "fonte": "Wikidata"
+  },
+  "manual:aliens-colonial-marines": {
+   "desenvolvedora": "Gearbox Software",
+   "publicadora": "Sega",
+   "fonte": "Wikidata"
+  },
+  "manual:aliens-fireteam-elite": {
+   "desenvolvedora": "Cold Iron Studios",
+   "publicadora": "Focus Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:alien-rogue-incursion": {
+   "desenvolvedora": "Survios",
+   "publicadora": "20th Century Games",
+   "fonte": "Wikidata"
+  },
+  "manual:south-park-the-fractured-but-whole": {
+   "desenvolvedora": "Ubisoft San Francisco",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:south-park-snow-day": {
+   "desenvolvedora": "Question",
+   "publicadora": "THQ Nordic",
+   "fonte": "Wikidata"
+  },
+  "manual:bayonetta-2": {
+   "desenvolvedora": "Platinum Games",
+   "publicadora": "Nintendo",
+   "fonte": "Wikidata"
+  },
+  "manual:bayonetta-3": {
+   "desenvolvedora": "Platinum Games",
+   "publicadora": "Nintendo",
+   "fonte": "Wikidata"
+  },
+  "manual:bayonetta-origins-cereza-and-the-lost-demon": {
+   "desenvolvedora": "Platinum Games",
+   "publicadora": "Nintendo",
+   "fonte": "Wikidata"
+  },
+  "manual:american-mcgee-s-alice": {
+   "desenvolvedora": "Rogue Entertainment",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:ico": {
+   "desenvolvedora": "Team Ico",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:the-last-guardian": {
+   "desenvolvedora": "Japan Studio",
+   "publicadora": "Sony Interactive Entertainment",
+   "fonte": "Wikidata"
+  },
+  "manual:ghostbusters-spirits-unleashed": {
+   "desenvolvedora": "IllFonic",
+   "publicadora": "IllFonic",
+   "fonte": "Wikidata"
+  },
+  "manual:area-51": {
+   "desenvolvedora": "Midway Austin",
+   "publicadora": "Atari Games",
+   "fonte": "Wikidata"
+  },
+  "manual:blacksite-area-51": {
+   "desenvolvedora": "Midway Austin",
+   "publicadora": "Midway Games",
+   "fonte": "Wikidata"
+  },
+  "manual:mad-max": {
+   "desenvolvedora": "Mindscape",
+   "publicadora": "Mindscape",
+   "fonte": "Wikidata"
+  },
+  "manual:hulk": {
+   "desenvolvedora": "Radical Entertainment",
+   "publicadora": "Vivendi Games",
+   "fonte": "Wikidata"
+  },
+  "manual:dc-s-justice-league-cosmic-chaos": {
+   "desenvolvedora": "PHL Collective",
+   "publicadora": "Outright Games",
+   "fonte": "Wikidata"
+  },
+  "manual:zatch-bell-mamodo-fury": {
+   "desenvolvedora": "Mechanic Arms",
+   "publicadora": "Bandai",
+   "fonte": "Wikidata"
+  },
+  "manual:mx-vs-atv-unleashed": {
+   "desenvolvedora": "Rainbow Studios",
+   "publicadora": "THQ",
+   "fonte": "Wikidata"
+  },
+  "manual:mx-vs-atv-reflex": {
+   "desenvolvedora": "Rainbow Studios",
+   "publicadora": "THQ",
+   "fonte": "Wikidata"
+  },
+  "manual:mx-vs-atv-alive": {
+   "desenvolvedora": "Rainbow Studios",
+   "publicadora": "THQ",
+   "fonte": "Wikidata"
+  },
+  "manual:mx-vs-atv-legends": {
+   "desenvolvedora": "Rainbow Studios",
+   "publicadora": "THQ Nordic",
+   "fonte": "Steam"
+  },
+  "manual:urban-chaos": {
+   "desenvolvedora": "Mucky Foot Productions",
+   "publicadora": "Eidos Interactive",
+   "fonte": "Wikidata"
+  },
+  "manual:madagascar-escape-2-africa": {
+   "desenvolvedora": "Toys for Bob",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:madagascar-3-the-video-game": {
+   "desenvolvedora": "Monkey Bar Games",
+   "publicadora": "D3 Publisher",
+   "fonte": "Wikidata"
+  },
+  "manual:mafia": {
+   "desenvolvedora": "Illusion Softworks",
+   "publicadora": "2K",
+   "fonte": "Steam"
+  },
+  "manual:mafia-iii": {
+   "desenvolvedora": "Hangar 13",
+   "publicadora": "2K",
+   "fonte": "Wikidata"
+  },
+  "manual:mafia-definitive-edition": {
+   "desenvolvedora": "2K Czech",
+   "publicadora": "2K",
+   "fonte": "Wikidata"
+  },
+  "manual:mafia-the-old-country": {
+   "desenvolvedora": "Hangar 13",
+   "publicadora": "2K",
+   "fonte": "Wikidata"
+  },
+  "manual:g-i-joe": {
+   "desenvolvedora": "KID",
+   "publicadora": "Taxan",
+   "fonte": "Wikidata"
+  },
+  "manual:g-i-joe-operation-blackout": {
+   "desenvolvedora": "IguanaBee",
+   "publicadora": "GameMill Publishing",
+   "fonte": "Wikidata"
+  }
+ },
+ "fonte": "Wikidata (desenvolvedora P178, publicadora P123) e Steam, coletado 28/12/2026",
+ "gerado": "2026-12-28"
+}
