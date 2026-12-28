@@ -2311,7 +2311,7 @@
    "fonte": "Wikidata"
   },
   "manual:area-51": {
-   "desenvolvedora": "Midway Austin",
+   "desenvolvedora": "Atari Games",
    "publicadora": "Atari Games",
    "fonte": "Wikidata"
   },
@@ -2403,6 +2403,56 @@
   "manual:g-i-joe-operation-blackout": {
    "desenvolvedora": "IguanaBee",
    "publicadora": "GameMill Publishing",
+   "fonte": "Wikidata"
+  },
+  "manual:star-wars-battlefront-2004": {
+   "desenvolvedora": "Pandemic Studios",
+   "publicadora": "LucasArts",
+   "fonte": "Wikidata"
+  },
+  "manual:star-wars-battlefront-ii-2017": {
+   "desenvolvedora": "DICE",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:mortal-kombat-1992": {
+   "desenvolvedora": "Midway",
+   "publicadora": "Midway",
+   "fonte": "Wikidata"
+  },
+  "manual:medal-of-honor-1999": {
+   "desenvolvedora": "DreamWorks Interactive",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:need-for-speed-most-wanted-2012": {
+   "desenvolvedora": "Criterion Games",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:prince-of-persia-2008": {
+   "desenvolvedora": "Ubisoft Montreal",
+   "publicadora": "Ubisoft",
+   "fonte": "Wikidata"
+  },
+  "manual:the-punisher-1993": {
+   "desenvolvedora": "Capcom",
+   "publicadora": "Capcom",
+   "fonte": "Wikidata"
+  },
+  "manual:black": {
+   "desenvolvedora": "Criterion Games",
+   "publicadora": "Electronic Arts",
+   "fonte": "Wikidata"
+  },
+  "manual:james-bond-007-quantum-of-solace": {
+   "desenvolvedora": "Treyarch",
+   "publicadora": "Activision",
+   "fonte": "Wikidata"
+  },
+  "manual:zatch-bell-mamodo-battles": {
+   "desenvolvedora": "Eighting",
+   "publicadora": "Bandai",
    "fonte": "Wikidata"
   }
  },

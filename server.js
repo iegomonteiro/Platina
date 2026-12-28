@@ -43,6 +43,17 @@ try { SINOPSES = JSON.parse(fs.readFileSync(path.join(DIR, 'sinopses.json'), 'ut
 // Empresa (desenvolvedora/publicadora) de biblioteca + franquias: Wikidata/Steam.
 let EMPRESAS = { porChave: {} };
 try { EMPRESAS = JSON.parse(fs.readFileSync(path.join(DIR, 'empresas-jogos.json'), 'utf8')); } catch {}
+// Identidade canonica: o mesmo jogo tem chave manual (base pesquisada),
+// chave Steam (busca/catalogo) e entrada na grade da franquia. Os aliases
+// ligam steam:<id> -> chave canonica; sem isso o Spider-Man abria pela
+// busca como "Remastered 2022" so-PC, ignorando a base certa (PS5/PS4/PC).
+let FRANQ = { porChave: {}, franquias: {}, aliases: {} };
+try { FRANQ = JSON.parse(fs.readFileSync(path.join(DIR, 'franquias-plataformas.json'), 'utf8')); } catch {}
+const GRADE_POR_CHAVE = new Map();
+for (const [fid, f] of Object.entries(FRANQ.franquias || {}))
+  for (const j of f.jogos || [])
+    if (j.chave) GRADE_POR_CHAVE.set(j.chave, { titulo: j.titulo, ano: j.ano || null, capa: j.capa || '', franquia: fid });
+const canonica = k => (k && FRANQ.aliases && FRANQ.aliases[k]) || k || '';
 // Tradução automática com cache pro catálogo fora da base (MyMemory, sem chave).
 async function traduzirPt(texto) {
   const t = String(texto || '').replace(/<[^>]*>/g, '').trim().slice(0, 900);
@@ -68,8 +79,11 @@ const slugTitulo = t => normTitulo(t).replace(/ /g, '-');
 // procurar tambem pelo titulo, senao empresa/Metacritic/sinopse somem.
 function daBasePorTitulo(base, gameKey, titulo) {
   if (!base || !base.porChave) return null;
-  return (gameKey && base.porChave[gameKey]) ||
-    base.porChave['manual:' + slugTitulo(limparTitulo(titulo))] || null;
+  const semEdicao = slugTitulo(limparTitulo(titulo))
+    .replace(/-(remastered|remake|definitive-edition|complete-edition|goty-edition|game-of-the-year-edition|enhanced-edition|directors-cut|uncaged-edition)$/, '');
+  return base.porChave[canonica(gameKey)] || (gameKey && base.porChave[gameKey]) ||
+    base.porChave['manual:' + slugTitulo(limparTitulo(titulo))] ||
+    base.porChave['manual:' + semEdicao] || null;
 }
 const catalogoPorNome = new Map();
 const catalogoPorId = new Map();
@@ -134,21 +148,28 @@ async function apiSearch(q) {
     encodeURIComponent(q) + '&l=brazilian&cc=BR';
   const data = await buscarJson(url, 10 * 60 * 1000);
   const items = (data.items || []).filter(i => i.type === 'app' || i.type === 'game' || !i.type).slice(0, 12);
-  return {
-    results: items.map(i => ({
-      game_key: 'steam:' + i.id,
+  const vistos = new Set();
+  const results = [];
+  for (const i of items) {
+    const chave = canonica('steam:' + i.id);
+    if (vistos.has(chave)) continue;
+    vistos.add(chave);
+    const grade = GRADE_POR_CHAVE.get(chave);
+    results.push({
+      game_key: chave,
       steam_id: i.id,
-      title: limparTitulo(i.name),
-      cover_url: capaSteam(i.id),
+      title: grade ? grade.titulo : limparTitulo(i.name),
+      cover_url: grade && grade.capa ? grade.capa : capaSteam(i.id),
       backdrop_url: fundoSteam(i.id),
-      release_year: anoCatalogo(limparTitulo(i.name), 'steam:' + i.id),
+      release_year: grade && grade.ano ? grade.ano : anoCatalogo(limparTitulo(i.name), chave),
       genres: [],
       platforms: [],
       developer: '',
       description: '',
       coming_soon: false
-    }))
-  };
+    });
+  }
+  return { results };
 }
 
 // DLC duplicada por variante de nome (Phantom Liberty x Cyberpunk 2077:
@@ -197,17 +218,20 @@ async function apiGame(id) {
     }));
     dlcs = dedupeDlcs(nomes, d.name);
   }
+  const chaveCanon = canonica('steam:' + id);
+  const gradeCanon = GRADE_POR_CHAVE.get(chaveCanon);
+  const generos = (d.genres || []).map(g => g.description).filter(Boolean);
   return {
     dlcs, modes,
     is_free: Boolean(d.is_free),
     price: d.price_overview ? { final: d.price_overview.final / 100, initial: d.price_overview.initial / 100, discount: d.price_overview.discount_percent } : null,
-    game_key: 'steam:' + id,
+    game_key: chaveCanon,
     steam_id: Number(id),
-    title: limparTitulo(d.name || ''),
-    cover_url: capaSteam(id),
+    title: gradeCanon ? gradeCanon.titulo : limparTitulo(d.name || ''),
+    cover_url: gradeCanon && gradeCanon.capa ? gradeCanon.capa : capaSteam(id),
     backdrop_url: ((d.screenshots && (d.screenshots[1] || d.screenshots[0])) || {}).path_full || d.background_raw || d.header_image || fundoSteam(id),
-    release_year: ano ? Number(ano) : null,
-    genres: (d.genres || []).map(g => g.description).filter(Boolean),
+    release_year: gradeCanon && gradeCanon.ano ? gradeCanon.ano : (ano ? Number(ano) : null),
+    genres: generos.length > 1 ? generos.filter(g => !/^casual$/i.test(g)) : generos,
     platforms: plataformas,
     developer: (d.developers || [])[0] || '',
     publisher: (d.publishers || [])[0] || '',
@@ -463,7 +487,10 @@ async function apiFranquiaWikidata(qid) {
 // detalhes Steam só se já estiverem em cache ou chegarem em 150ms (senão o
 // cliente busca depois sem travar as seções).
 async function apiPalco(q, gameKey, ano, steamId) {
-  q = limparTitulo(q);
+  gameKey = canonica(gameKey);
+  const grade = GRADE_POR_CHAVE.get(gameKey);
+  q = grade ? grade.titulo : limparTitulo(q);
+  if (grade && grade.ano) ano = grade.ano;
   const estimativa = estimativaBase(q, gameKey, ano);
   let metacritic = daBasePorTitulo(META, gameKey, q);
   let jogo = null;
@@ -517,7 +544,14 @@ async function apiPalco(q, gameKey, ano, steamId) {
       : (catalogo && catalogo.empresa) || null);
   const anoOriginal = estimativa.ano || anoCatalogo(q, gameKey) ||
     (catalogo && catalogo.ano) || (jogo && jogo.release_year) || null;
+  if (jogo && grade) {
+    jogo.title = grade.titulo;
+    if (grade.capa) jogo.cover_url = grade.capa;
+    if (grade.ano) jogo.release_year = grade.ano;
+    if (sinopse) jogo.description = sinopse;
+  }
   return { estimativa, jogo, metacritic, sinopse, empresa, ano: anoOriginal,
+    chaveCanonica: gameKey, titulo: q, capa: grade ? grade.capa : null,
     catalogo: catalogo ? { plataformas: catalogo.plataformas, franquia: catalogo.franquia,
       modos: catalogo.modos, liveService: catalogo.liveService, fonte: catalogo.fonte } : null };
 }

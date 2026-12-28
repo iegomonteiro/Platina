@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop data-desktop-centralizado data-imagens-desktop data-fps-idiomas data-perfil-desktop data-imagens-maximas data-perfil-baixo-desktop data-qualidade-excelente data-menu-superior data-fps-pc data-vibe-musica-esporte data-clique-relacionados data-anos-jogos data-busca-topo data-sem-duplicados data-empresa-jogos data-franquia-conectada data-releitura-completa data-catalogo-completo data-plataformas-revisadas data-sinopse-ptbr>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop data-desktop-centralizado data-imagens-desktop data-fps-idiomas data-perfil-desktop data-imagens-maximas data-perfil-baixo-desktop data-qualidade-excelente data-menu-superior data-fps-pc data-vibe-musica-esporte data-clique-relacionados data-anos-jogos data-busca-topo data-sem-duplicados data-empresa-jogos data-franquia-conectada data-releitura-completa data-catalogo-completo data-plataformas-revisadas data-sinopse-ptbr data-identidade-canonica>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -446,7 +446,22 @@ function dataLabel(e){
   if(e.date_precision==='mes') return meses[Number(p[1])-1]+' de '+ano;
   return Number(p[2])+' de '+meses[Number(p[1])-1]+' de '+ano;
 }
-function entradaDe(gameKey){return S.entries.find(e=>e.game_key===gameKey)||null;}
+/* Identidade canonica: steam:<id> da busca e a chave manual da base sao o
+   mesmo jogo (aliases na base de franquias). Sem isso o Spider-Man abria
+   pela busca como Remastered so-PC e nao casava com a biblioteca/franquia. */
+function chaveCanonica(k){return (k&&typeof FRANQ!=='undefined'&&FRANQ&&FRANQ.aliases&&FRANQ.aliases[k])||k||'';}
+function gradePorChave(k){
+  if(typeof FRANQ==='undefined'||!FRANQ||!FRANQ.franquias)return null;
+  for(const [fid,f] of Object.entries(FRANQ.franquias)){
+    const j=(f.jogos||[]).find(j=>j.chave===k);
+    if(j)return Object.assign({franquiaVibe:fid},j);
+  }
+  return null;
+}
+function entradaDe(gameKey){
+  const canon=chaveCanonica(gameKey);
+  return S.entries.find(e=>e.game_key===gameKey||e.game_key===canon||chaveCanonica(e.game_key)===canon)||null;
+}
 /* Ano de lancamento ORIGINAL: a entrada importada so tinha ano em 84/191
    (e nos jogos Steam e o ano do port/remaster, ex. GTA San Andreas 2023).
    A base de franquias tem o ano original; ANOS_EXTRA cobre os da estante
@@ -473,6 +488,7 @@ function montarAnos(){
 function anoDe(g){
   if(!g)return null;
   if(ANOS_EXTRA[g.game_key])return ANOS_EXTRA[g.game_key];
+  if(anosPorChave[chaveCanonica(g.game_key)])return anosPorChave[chaveCanonica(g.game_key)];
   if(anosPorChave[g.game_key])return anosPorChave[g.game_key];
   const porTitulo=g.title?anosPorTitulo[slug(g.title)]:null;
   if(porTitulo)return porTitulo;
@@ -568,6 +584,10 @@ function linhaEntrada(e){
     date_precision:e.date_precision||'dia',favorite:Boolean(e.favorite),updated_at:new Date().toISOString()};
 }
 async function salvarEntrada(e){
+  if(typeof carregarFranquias==='function')await carregarFranquias();
+  e=Object.assign({},e,{game_key:chaveCanonica(e.game_key)});
+  const grade=gradePorChave(e.game_key);
+  if(grade){e.title=grade.titulo;if(grade.capa)e.cover_url=grade.capa;if(grade.ano)e.release_year=grade.ano;}
   const existente=entradaDe(e.game_key);
   const dados=Object.assign({},existente||{},e);
   if(S.user){
@@ -718,6 +738,8 @@ function capaDe(g){
   if(!g)return '';
   const arte=ARTES_EXCELENTES[g.game_key];
   if(arte)return arte.capa;
+  const grade=gradePorChave(chaveCanonica(g.game_key));
+  if(grade&&grade.capa&&/steam\/apps\//.test(g.cover_url||'')&&grade.capa!==g.cover_url)return grade.capa;
   if(ehHeaderLargo(g.cover_url)&&g.backdrop_url&&!ehHeaderLargo(g.backdrop_url))return g.backdrop_url;
   return g.cover_url||'';
 }
@@ -1762,13 +1784,14 @@ const catalogoPorChave={};
    relacionados (pool/franquias) e listas. Jogo de franquia fora da estante
    tem chave manual: e antes o clique morria aqui em silêncio. */
 function jogoPorChave(gameKey){
+  gameKey=chaveCanonica(gameKey);
   let g=entradaDe(gameKey)||catalogoPorChave[gameKey]||
     S.recs.find(r=>r.game_key===gameKey)||
     Object.values(S.topicosCache).flat().find(r=>r.game_key===gameKey)||
     (typeof poolCandidatos==='function'?poolCandidatos().find(r=>r.game_key===gameKey):null);
   if(!g&&typeof FRANQ!=='undefined'&&FRANQ&&FRANQ.franquias){
     for(const [fid,f] of Object.entries(FRANQ.franquias)){
-      const j=f.jogos.find(j=>(j.chave||('manual:'+slug(j.titulo)))===gameKey);
+      const j=f.jogos.find(j=>j.chave===gameKey);
       if(j){g={game_key:gameKey,title:j.titulo,cover_url:j.capa||'',backdrop_url:'',
         release_year:j.ano||null,genres:[],platforms:[],developer:'',description:'',franquiaVibe:fid};break;}
     }
@@ -1785,8 +1808,9 @@ function mesclarPalco(base,ent){
   return Object.assign({},base,limpo);
 }
 async function abrirPalco(gameKey){
+  if(typeof carregarFranquias==='function')await carregarFranquias();
+  gameKey=chaveCanonica(gameKey);
   let g=jogoPorChave(gameKey);
-  if(!g&&typeof carregarFranquias==='function'){await carregarFranquias();g=jogoPorChave(gameKey);}
   if(!g&&gameKey.startsWith('steam:')){
     g={game_key:gameKey,steam_id:Number(gameKey.slice(6)),title:'Carregando…',
        cover_url:'https://cdn.cloudflare.steamstatic.com/steam/apps/'+gameKey.slice(6)+'/library_600x900.jpg',
@@ -1892,7 +1916,7 @@ function infoJogoBase(g){
   const cat=S.catalogoInfo[g.game_key]||null;
   let base=null;
   if(FRANQ){
-    const direto=FRANQ.porChave?FRANQ.porChave[g.game_key]:null;
+    const direto=FRANQ.porChave?FRANQ.porChave[chaveCanonica(g.game_key)]:null;
     if(direto&&(direto.franquia||(direto.plataformas||[]).length))base=direto;
     else if(FRANQ.franquias)for(const [fid,f] of Object.entries(FRANQ.franquias)){
       const j=f.jogos.find(j=>(j.chave||('manual:'+slug(j.titulo)))===g.game_key||
@@ -2034,18 +2058,18 @@ async function abrirPlataforma(platId){
     '<p class="muted small">'+esc(tituloLimpo(g.title))+(minha?' · você tem essa plataforma':'')+'</p>'+
     '<div class="platinfo" id="platinfo-corpo"><div class="linha"><span class="rot">Buscando…</span></div></div>');
   const [base,basePc]=await Promise.all([carregarFpsIdiomas(),platId==='pc'?carregarFpsPc():Promise.resolve(null)]);
-  let d=(base.porChave[g.game_key]||{})[platId]||null;
+  let d=(base.porChave[chaveCanonica(g.game_key)]||base.porChave[g.game_key]||{})[platId]||null;
   /* fora da base: idioma do PC direto da Steam, ao vivo */
-  if((!d||(d.leg==null&&d.dub==null))&&platId==='pc'&&String(g.game_key).startsWith('steam:')){
+  if((!d||(d.leg==null&&d.dub==null))&&platId==='pc'&&steamIdDe(g)){
     try{
-      const r=await fetch('/api/idiomas?id='+encodeURIComponent(g.game_key.split(':')[1]));
+      const r=await fetch('/api/idiomas?id='+encodeURIComponent(steamIdDe(g)));
       if(r.ok){const v=await r.json(); if(v&&v.found)d=Object.assign({},d||{},{leg:v.leg,dub:v.dub,nota:(d&&d.nota)||v.nota||'',fonte:'Steam'});}
     }catch(e){}
   }
   const corpo=document.getElementById('platinfo-corpo'); if(!corpo)return;
   d=d||{};
   let fpsHtml,blocoPc='';
-  const gPc=platId==='pc'&&basePc?((basePc.porChave[g.game_key]&&!basePc.porChave[g.game_key].semPc)?basePc.porChave[g.game_key]
+  const gPc=platId==='pc'&&basePc?((basePc.porChave[chaveCanonica(g.game_key)]&&!basePc.porChave[chaveCanonica(g.game_key)].semPc)?basePc.porChave[chaveCanonica(g.game_key)]
     :(basePc.porTitulo||{})[slug(g.title).replace(/-/g,' ')]||null):null;
   if(gPc){
     const r=estimarFpsPc(gPc,0,2);
@@ -2273,9 +2297,12 @@ const POOL_CURADO=[
   backdrop_url:'https://cdn.cloudflare.steamstatic.com/steam/apps/'+id+'/header.jpg',genres:[],platforms:['PC'],developer:'',description:''}));
 function poolCandidatos(){
   const mapa=new Map();
-  const por=(g)=>{if(!g||!g.title)return;const k=g.game_key||('manual:'+slug(g.title));
+  const por=(g)=>{if(!g||!g.title)return;const k=chaveCanonica(g.game_key||('manual:'+slug(g.title)));
+    const grade=gradePorChave(k);
     const atual=mapa.get(k)||{};mapa.set(k,Object.assign({},atual,g,{game_key:k,
-      cover_url:g.cover_url||atual.cover_url||'',release_year:g.release_year||atual.release_year||null}));};
+      title:grade?grade.titulo:g.title,
+      cover_url:(grade&&grade.capa)||g.cover_url||atual.cover_url||'',
+      release_year:(grade&&grade.ano)||g.release_year||atual.release_year||null}));};
   POOL_CURADO.forEach(por);
   if(FRANQ&&FRANQ.franquias)for(const [fid,f] of Object.entries(FRANQ.franquias))
     f.jogos.forEach(j=>por({game_key:j.chave||('manual:'+slug(j.titulo)),title:j.titulo,cover_url:j.capa||'',release_year:j.ano||null,franquiaVibe:fid,genres:[],platforms:[],developer:'',description:''}));
@@ -2308,7 +2335,7 @@ function mesmaVibeDe(dados,mesmoJogo){
   const recentes=new Set(antiRep(dados.game_key));
   const anoAtual=new Date().getFullYear();
   const pontuados=poolCandidatos()
-    .filter(c=>c.game_key!==dados.game_key&&slug(c.title)!==slug(dados.title)&&!S.dismissed.includes(c.game_key)
+    .filter(c=>chaveCanonica(c.game_key)!==chaveCanonica(dados.game_key)&&!ehMesmoJogo(c,dados)&&slug(c.title)!==slug(dados.title)&&!S.dismissed.includes(c.game_key)
       &&(!c.release_year||c.release_year<=anoAtual))
     .map(c=>{const e=entradaDe(c.game_key)||S.entries.find(x=>ehMesmoJogo(x,c));
       const {pts,motivo}=pontuarSimilar(dados,Object.assign({},c,e||{}));

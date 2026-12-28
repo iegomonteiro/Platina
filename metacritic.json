@@ -2319,6 +2319,11 @@
    "nota": 73,
    "url": "https://www.metacritic.com/game/mafia-the-old-country/",
    "plataforma": null
+  },
+  "manual:medal-of-honor-1999": {
+   "nota": 92,
+   "url": "https://www.metacritic.com/game/medal-of-honor-1999/",
+   "plataforma": "PS1"
   }
  },
  "fonte": "Metacritic via Steam appdetails (data.metacritic, plataforma PC) para os jogos Steam com nota; demais via Wikidata (P12054 Metacritic game ID / P444 review score do Metacritic) conferidos na pagina do jogo no metacritic.com (titulo, ano e plataforma do Metascore principal)",
