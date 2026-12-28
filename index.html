@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop data-desktop-centralizado data-imagens-desktop>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -292,8 +292,10 @@ button.platbadge{cursor:pointer}button.platbadge:active{transform:scale(.96)}
 .topnav{display:none}
 @media(min-width:900px){
   .tabbar{display:none}
-  .wrap{max-width:1180px;padding:calc(40px + env(safe-area-inset-top)) 56px 56px}
-  .topnav{display:flex;align-items:center;gap:32px;height:80px;padding:0 56px;border-bottom:1px solid var(--line);font-size:14px;font-weight:500;max-width:1180px;margin:0 auto}
+  /* coluna máxima única centrada: margens iguais dos dois lados em toda
+     página e superfície, nada encostado na esquerda com vazio do outro */
+  .wrap{width:100%;max-width:1180px;margin-left:auto;margin-right:auto;padding:calc(40px + env(safe-area-inset-top)) 56px 56px}
+  .topnav{display:flex;align-items:center;gap:32px;height:80px;padding:0 56px;border-bottom:1px solid var(--line);font-size:14px;font-weight:500;width:100%;max-width:1180px;margin-left:auto;margin-right:auto}
   .topnav .brand{font-size:20px;margin-right:24px}
   .topnav a.link{min-height:44px;display:flex;align-items:center;color:var(--dim);border-bottom:2px solid transparent;transition:color .2s,border-color .25s}
   .topnav a.link:hover{color:var(--text)}
@@ -304,26 +306,32 @@ button.platbadge{cursor:pointer}button.platbadge:active{transform:scale(.96)}
   .head-home{display:none}
   .head .brand{font-size:24px}
   .head .avatarbtn,.head .chip{display:none}
-  .phrase{font-size:20px;max-width:720px;margin-top:8px}
-  .hero,.hero img,.hero .bgblur{height:320px}
+  /* nada com teto menor encostado na esquerda dentro da coluna: frase,
+     busca e cartões ocupam a largura inteira da coluna centrada */
+  .phrase{font-size:20px;max-width:none;margin-top:8px}
+  .hero,.hero img,.hero .bgblur{height:320px;width:100%}
   .hero .t{font-size:24px}
-  .grid3{grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 18px}
-  .grid4{grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 18px}
-  .searchbar{max-width:640px}
+  /* grades centradas de verdade: fileira incompleta (4 capas, favoritos,
+     última fileira da biblioteca) centra como grupo, sem vazio só na
+     direita; célula uniforme de 1/6 da coluna, bases alinhadas */
+  .wrap .grid3,.wrap .grid4{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 18px}
+  .wrap .grid3 .cell,.wrap .grid4 .cell{flex:0 0 calc((100% - 90px)/6);min-width:0}
+  .searchbar{max-width:none;width:100%}
   .banner{height:200px;margin:0 -56px}
-  .sheet{max-width:640px}
+  .sheet{max-width:640px;margin-left:auto;margin-right:auto}
   .toast{bottom:28px}
   .palco .band{height:360px}
-  .palco .in{max-width:880px;padding:0 24px 64px}
+  .palco .in{width:100%;max-width:1180px;margin-left:auto;margin-right:auto;padding:0 56px 64px}
   .palco .toprow{margin-top:-128px;gap:24px}
   .palco .pcover{width:160px}
   .palco h1{font-size:36px}
-  .palco .close{top:20px;right:24px;width:40px;height:40px}
+  .palco .close{top:20px;right:max(24px,calc((100vw - 1180px)/2 + 56px));width:40px;height:40px}
   .actgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .nextcard,.rowline{max-width:720px}
+  .nextcard,.rowline{max-width:none;width:100%}
+  .empty,.card,.franqcard,.retrocard,.topic{width:100%}
+  .credit{text-align:center}
 }
-@media(min-width:1050px){.grid3{grid-template-columns:repeat(6,minmax(0,1fr))}}
-@media(min-width:900px) and (max-width:1120px){.topnav{gap:18px;padding:0 32px}.topnav .brand{margin-right:0}.wrap{padding-left:32px;padding-right:32px}.banner{margin:0 -32px}}
+@media(min-width:900px) and (max-width:1120px){.topnav{gap:18px;padding:0 32px}.topnav .brand{margin-right:0}.wrap{padding-left:32px;padding-right:32px}.banner{margin:0 -32px}.palco .in{padding-left:32px;padding-right:32px}.palco .close{right:32px}}
 </style>
 </head>
 <body>
@@ -565,26 +573,60 @@ async function recomendacoes(){
 </script>
 <script>
 /* ---------- componentes ---------- */
-function capaLeve(url,largura){
+function capaLeve(url,largura,qualidade){
   // Miniatura de verdade: grade no iPhone tem ~110px CSS, 200px webp q55 basta
   // (~6KB contra ~23KB do 360 q padrao e ~50KB do original Steam 600x900).
+  // No desktop o srcset pede 360px q78: capa de ~165px CSS nítida em retina,
+  // sem pesar o celular, que continua na miniatura leve em cache.
   if(!url||/^data:/.test(url))return url;
-  const w=Math.min(largura||200,360);
+  const w=Math.min(largura||200,720);
   const limpa=String(url).replace(/^https?:\/\//,'').split('?')[0];
-  return 'https://wsrv.nl/?url=ssl:'+limpa+'&w='+w+'&h='+Math.round(w*4/3)+'&fit=cover&output=webp&q=55';
+  return 'https://wsrv.nl/?url=ssl:'+limpa+'&w='+w+'&h='+Math.round(w*4/3)+'&fit=cover&output=webp&q='+(qualidade||55);
 }
-function arteLarga(url){
+function arteLarga(url,largura){
   // Arte horizontal (heroi/banda): recorte LARGO, nunca o vertical da capa (ampliava e borrava: "TROL NANT").
+  // Desktop exibe ~1068px (herói) até a largura da tela (banda): 720px q60
+  // esticava e borrava. Agora srcset 720/1280/1920 q82, celular fica no leve.
   if(/(steamstatic\.com|upload\.wikimedia\.org)/.test(url)&&!/^data:/.test(url)){
+    const w=largura||720;
     const limpa=url.replace(/^https?:\/\//,'').split('?')[0];
-    return 'https://wsrv.nl/?url=ssl:'+limpa+'&w=720&h=360&fit=cover&a=attention&output=webp&q=60';
+    return 'https://wsrv.nl/?url=ssl:'+limpa+'&w='+w+'&h='+Math.round(w*0.36)+'&fit=cover&a=attention&output=webp&q=82';
   }
   return url;
+}
+function arteSrcset(url){
+  if(!/(steamstatic\.com|upload\.wikimedia\.org)/.test(url)||/^data:/.test(url))return '';
+  return ' srcset="'+esc(arteLarga(url,720))+' 720w, '+esc(arteLarga(url,1280))+' 1280w, '+esc(arteLarga(url,1920))+' 1920w" sizes="(min-width:900px) 1180px, 100vw"';
 }
 function fundoVertical(g){
   const fundo=g.backdrop_url||'',capa=g.cover_url||'';
   if(/library_600x900|portrait/i.test(fundo))return true;
   return !fundo||(fundo===capa&&!/header|capsule|hero|screenshot/i.test(capa));
+}
+const arteHeroiCache={};
+async function melhorarArteHeroi(){
+  // O backdrop salvo costuma ser o header.jpg da Steam (460x215): esticado
+  // no heroi do desktop borra. Busca o screenshot 1920 do jogo e troca a
+  // arte; no celular o srcset continua servindo a largura leve.
+  const img=document.querySelector('.hero-arte');if(!img)return;
+  const id=img.dataset.steam,chave=img.dataset.chave;
+  if(!id)return;
+  const aplicar=url=>{
+    if(!url||!img.isConnected)return;
+    img.srcset=arteLarga(url,720)+' 720w, '+arteLarga(url,1280)+' 1280w, '+arteLarga(url,1920)+' 1920w';
+    img.sizes='(min-width:900px) 1180px, 100vw';
+    img.src=arteLarga(url,1280);
+    const ent=entradaDe(chave);if(ent)ent.backdrop_url=url;
+  };
+  if(arteHeroiCache[id]){aplicar(arteHeroiCache[id]);return;}
+  const ent=entradaDe(chave);
+  if(ent&&ent.backdrop_url&&!/header\.jpg/.test(ent.backdrop_url))return;
+  try{
+    const r=await fetch('/api/game?id='+id);
+    if(!r.ok)return;
+    const d=await r.json();
+    if(d&&d.backdrop_url&&!/header\.jpg/.test(d.backdrop_url)){arteHeroiCache[id]=d.backdrop_url;aplicar(d.backdrop_url);}
+  }catch(e){}
 }
 function heroiHtml(heroi){
   const info='<span class="grad"></span><span class="info"><span class="cont">▶ Continuar</span>'+
@@ -594,16 +636,16 @@ function heroiHtml(heroi){
   if(fundoVertical(heroi)&&heroi.cover_url){
     return '<button class="hero vertical press rise" '+abrir+'>'+
       '<img class="bgblur" src="'+esc(capaLeve(heroi.cover_url,240))+'" alt="" fetchpriority="high" loading="eager" decoding="async" onerror="this.remove()">'+
-      '<img class="capalado" src="'+esc(capaLeve(heroi.cover_url,240))+'" alt="" fetchpriority="high" loading="eager" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\''+esc(heroi.cover_url)+'\'}else this.remove()">'+info+'</button>';
+      '<img class="capalado" src="'+esc(capaLeve(heroi.cover_url,240))+'" srcset="'+esc(capaLeve(heroi.cover_url,240))+' 240w, '+esc(capaLeve(heroi.cover_url,480,78))+' 480w" sizes="(min-width:900px) 160px, 104px" alt="" fetchpriority="high" loading="eager" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(heroi.cover_url)+'\'}else this.remove()">'+info+'</button>';
   }
   const arte=heroi.backdrop_url||heroi.cover_url;
   return '<button class="hero press rise" '+abrir+'>'+
-    (arte?'<img src="'+esc(arteLarga(arte))+'" alt="" fetchpriority="high" loading="eager" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\''+esc(arte)+'\'}else this.remove()">':'<div style="height:176px;background:linear-gradient(160deg,#26262f,#121218)"></div>')+info+'</button>';
+    (arte?'<img class="hero-arte" data-steam="'+(heroi.steam_id||'')+'" data-chave="'+esc(heroi.game_key)+'" src="'+esc(arteLarga(arte))+'"'+arteSrcset(arte)+' alt="" fetchpriority="high" loading="eager" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(arte)+'\'}else this.remove()">':'<div style="height:176px;background:linear-gradient(160deg,#26262f,#121218)"></div>')+info+'</button>';
 }
 function bandaHtml(dados){
   const arte=dados.backdrop_url||dados.cover_url;
   const vertical=fundoVertical(dados);
-  return '<div class="band'+(vertical?' vertical':'')+'">'+(arte?'<img src="'+esc(vertical?capaLeve(arte,320):arteLarga(arte))+'" alt="" fetchpriority="high" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\''+esc(arte)+'\'}else this.remove()">':'')+
+  return '<div class="band'+(vertical?' vertical':'')+'">'+(arte?'<img src="'+esc(vertical?capaLeve(arte,320):arteLarga(arte))+'"'+(vertical?' srcset="'+esc(capaLeve(arte,320))+' 320w, '+esc(capaLeve(arte,720,78))+' 720w" sizes="100vw"':arteSrcset(arte))+' alt="" fetchpriority="high" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(arte)+'\'}else this.remove()">':'')+
     '<span class="grad"></span><div class="grab" aria-hidden="true" style="position:absolute;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:40px;height:4px;border-radius:99px;background:rgba(255,255,255,.45);z-index:3"></div><button class="close press" onclick="fecharPalco()" aria-label="Voltar">✕</button></div>';
 }
 function capaFalhou(img){
@@ -617,7 +659,7 @@ function capaHtml(g,extra,opts){
   if(!g.cover_url)return '<span class="cover">'+fb+(extra||'')+'</span>';
   const reserva=g.backdrop_url&&g.backdrop_url!==g.cover_url?esc(g.backdrop_url):'';
   const leve=capaLeve(g.cover_url,opts.largura||200);
-  const srcset='';
+  const srcset=/^data:/.test(g.cover_url)?'':' srcset="'+esc(leve)+' 200w, '+esc(capaLeve(g.cover_url,360,78))+' 360w" sizes="(min-width:900px) 175px, 33vw"';
   const prio=opts.prioridade?' fetchpriority="high" loading="eager"':' loading="lazy"';
   // Sem título atrás da capa: o fallback só aparece se a imagem falhar de verdade.
   return '<span class="cover"><img width="240" height="320" src="'+esc(leve)+'"'+srcset+' alt="" data-titulo="'+esc(g.title)+'"'+prio+' decoding="async"'+
@@ -699,6 +741,7 @@ function render(){
   else if(S.rota==='topicos')corpo=viewTopicos();
   else if(S.rota==='perfil')corpo=viewPerfil();
   app.innerHTML=navSuperior()+corpo+navInferior();
+  if(S.rota==='inicio')melhorarArteHeroi();
   if(S.rota==='topicos')carregarTopico(S.topicoAberto);
   if(S.rota==='perfil')buscarEstimativasPerfil();
 }
@@ -1532,7 +1575,7 @@ async function abrirPalco(gameKey){
       if(d.sinopse)guardarSinopse(gameKey,d.sinopse);
       if(d.jogo){catalogoPorChave[gameKey]=d.jogo;
         if(S.palco&&S.palco.game_key===gameKey){const ent=entradaDe(gameKey)||{};S.palco=Object.assign({},d.jogo,ent);
-          if(d.jogo.backdrop_url&&(!ent.backdrop_url||ent.backdrop_url===ent.cover_url))S.palco.backdrop_url=d.jogo.backdrop_url;
+          if(d.jogo.backdrop_url&&(!ent.backdrop_url||ent.backdrop_url===ent.cover_url||/header\.jpg/.test(ent.backdrop_url)))S.palco.backdrop_url=d.jogo.backdrop_url;
           if(d.jogo.description&&!ent.description)S.palco.description=d.jogo.description;}}
       if(S.palco&&S.palco.game_key===gameKey)renderPalco();
       if((d.jogo||!precisaDet)&&S.metacritic[gameKey]!==undefined)return;
@@ -1810,7 +1853,7 @@ function renderPalco(){
   div.innerHTML=
     bandaHtml(dados)+
     '<div class="in"><div class="toprow">'+
-      '<span class="pcover">'+(dados.cover_url?'<img src="'+esc(capaLeve(dados.cover_url,280))+'" alt="" fetchpriority="high" decoding="async" onload="this.classList.add(\'ok\')" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\''+esc(dados.cover_url)+'\'}"else this.remove()">':'<span class="fallback">'+esc(dados.title)+'</span>')+'</span>'+
+      '<span class="pcover">'+(dados.cover_url?'<img src="'+esc(capaLeve(dados.cover_url,280))+'" srcset="'+esc(capaLeve(dados.cover_url,280))+' 280w, '+esc(capaLeve(dados.cover_url,480,80))+' 480w" sizes="(min-width:900px) 160px, 118px" alt="" fetchpriority="high" decoding="async" onload="this.classList.add(\'ok\')" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(dados.cover_url)+'\'}else this.remove()">':'<span class="fallback">'+esc(dados.title)+'</span>')+'</span>'+
       '<span style="flex:1;min-width:0;padding-bottom:4px"><h1>'+esc(dados.title)+'</h1>'+
       '<div class="muted small" style="margin-top:6px">'+esc([dados.release_year,(dados.genres||[]).join(', ')].filter(Boolean).join(' · '))+'</div>'+
       ((dados.platforms||[]).length||dados.developer?'<div class="muted small">'+esc([dados.developer,(dados.platforms||[]).join(' · ')].filter(Boolean).join(' · '))+'</div>':'')+
@@ -1978,7 +2021,7 @@ function folhaDlcHtml(nome,d){
        '<div class="skel" style="height:64px;margin-top:10px" aria-hidden="true"></div>';
     return h+segDlcHtml(nome);
   }
-  if(d.imagem)h+='<img class="dlc-img" src="'+esc(capaLeve(d.imagem,360))+'" alt="" loading="lazy" onerror="this.remove()" style="margin-top:14px">';
+  if(d.imagem)h+='<img class="dlc-img" src="'+esc(capaLeve(d.imagem,360))+'" srcset="'+esc(capaLeve(d.imagem,360))+' 360w, '+esc(capaLeve(d.imagem,720,80))+' 720w" sizes="(min-width:900px) 600px, 100vw" alt="" loading="lazy" onerror="this.remove()" style="margin-top:14px">';
   const meta=[];
   if(d.ano)meta.push(String(d.ano));
   if(d.gratis)meta.push('Grátis');
