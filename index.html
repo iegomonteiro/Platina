@@ -1822,6 +1822,17 @@ async function abrirPalco(gameKey){
           if(d.jogo.cover_url&&ehHeaderLargo(ent.cover_url)&&!ehHeaderLargo(d.jogo.cover_url))S.palco.cover_url=d.jogo.cover_url;
           if(d.jogo.description&&!ent.description)S.palco.description=d.jogo.description;}}
       if(S.palco&&S.palco.game_key===gameKey)renderPalco();
+      /* DLC vem da pagina viva do HLTB: se a fonte demorou e veio vazia,
+         busca de novo uma vez em vez de dizer que nao tem DLC conhecida */
+      if(d.estimativa&&d.estimativa.found&&!(d.estimativa.dlcs||[]).length){
+        setTimeout(async()=>{
+          if(!S.palco||S.palco.game_key!==gameKey)return;
+          try{const r2=await fetch('/api/palco?q='+encodeURIComponent(g.title)+'&key='+encodeURIComponent(gameKey)+'&ano='+(g.release_year||'')+'&id='+(steamIdDe(g)||''));
+            if(r2.ok){const d2=await r2.json();
+              if(d2.estimativa&&(d2.estimativa.dlcs||[]).length){guardarEstimativa(gameKey,valorEstimativa(d2.estimativa));
+                if(S.palco&&S.palco.game_key===gameKey)renderPalco();}}}catch(e){}
+        },4000);
+      }
       if((d.jogo||!precisaDet)&&S.metacritic[gameKey]!==undefined&&!precisaEmp)return;
       if(d.empresa&&S.metacritic[gameKey]!==undefined)return;
     }
