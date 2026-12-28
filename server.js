@@ -57,9 +57,20 @@ async function traduzirPt(texto) {
     const v = d && d.responseData && d.responseData.translatedText;
     if (v && !/MYMEMORY WARNING|INVALID/i.test(v)) { cache.set(chave, { t: Date.now(), v }); return v; }
   } catch {}
-  return t;
+  // sem traducao confirmada, melhor vazio do que ingles vazando na pagina
+  return /\b(the|and|with|your|you|must|story|world|journey|game)\b/i.test(t) ? '' : t;
 }
 const normTitulo = t => String(t || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+// Titulo de catalogo vem com marca registrada: "Call of Duty(R): Warzone(TM)".
+const limparTitulo = t => String(t || '').replace(/[®™©]/g, '').replace(/\s+/g, ' ').trim();
+const slugTitulo = t => normTitulo(t).replace(/ /g, '-');
+// Chave da base pode diferir da chave salva (manual:<slug> x steam:<id>):
+// procurar tambem pelo titulo, senao empresa/Metacritic/sinopse somem.
+function daBasePorTitulo(base, gameKey, titulo) {
+  if (!base || !base.porChave) return null;
+  return (gameKey && base.porChave[gameKey]) ||
+    base.porChave['manual:' + slugTitulo(limparTitulo(titulo))] || null;
+}
 const catalogoPorNome = new Map();
 const catalogoPorId = new Map();
 for (const linha of DADOS.catalogo || []) {
@@ -91,6 +102,14 @@ async function buscarJson(url, ttlMs, timeoutMs = 4500) {
         signal: ctrl.signal,
         headers: { 'User-Agent': 'beaten/1.0 (diario pessoal de jogos)', 'Accept': 'application/json' }
       });
+      if (r.status === 429 && /wikidata|wikipedia/.test(url)) {
+        await new Promise(r2 => setTimeout(r2, 900));
+        const r3 = await fetch(url, { headers: { 'User-Agent': 'beaten/1.0 (diario pessoal de jogos)', 'Accept': 'application/json' } });
+        if (!r3.ok) throw new Error('HTTP ' + r3.status);
+        const v3 = await r3.json();
+        cache.set(url, { t: Date.now(), v: v3 });
+        return v3;
+      }
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const v = await r.json();
       cache.set(url, { t: Date.now(), v });
@@ -119,10 +138,10 @@ async function apiSearch(q) {
     results: items.map(i => ({
       game_key: 'steam:' + i.id,
       steam_id: i.id,
-      title: i.name,
+      title: limparTitulo(i.name),
       cover_url: capaSteam(i.id),
       backdrop_url: fundoSteam(i.id),
-      release_year: anoCatalogo(i.name, 'steam:' + i.id),
+      release_year: anoCatalogo(limparTitulo(i.name), 'steam:' + i.id),
       genres: [],
       platforms: [],
       developer: '',
@@ -137,8 +156,9 @@ async function apiSearch(q) {
 function dedupeDlcs(lista, titulo) {
   const base = normTitulo(titulo || '');
   const vistos = new Set(); const saida = [];
-  for (const nome of lista || []) {
-    if (!nome || /toolkit|redmod|bonus content|premium bundle|tarnished pack|soundtrack|trilha sonora|artbook|wallpaper|season pass|passe de temporada|digital deluxe|deluxe edition|upgrade/i.test(nome)) continue;
+  for (let nome of lista || []) {
+    nome = limparTitulo(nome);
+    if (!nome || /toolkit|redmod|bonus content|premium bundle|tarnished pack|soundtrack|trilha sonora|artbook|wallpaper|season pass|passe de temporada|digital deluxe|deluxe edition|upgrade|blackcell|pacote de equipe|team pack|league.*pack|pontos do|points pack|currency|moedas|starter pack|pacote inicial/i.test(nome)) continue;
     let chave = normTitulo(nome);
     if (base && chave.startsWith(base + ' ')) chave = chave.slice(base.length + 1);
     if (vistos.has(chave)) continue;
@@ -183,7 +203,7 @@ async function apiGame(id) {
     price: d.price_overview ? { final: d.price_overview.final / 100, initial: d.price_overview.initial / 100, discount: d.price_overview.discount_percent } : null,
     game_key: 'steam:' + id,
     steam_id: Number(id),
-    title: d.name || '',
+    title: limparTitulo(d.name || ''),
     cover_url: capaSteam(id),
     backdrop_url: ((d.screenshots && (d.screenshots[1] || d.screenshots[0])) || {}).path_full || d.background_raw || d.header_image || fundoSteam(id),
     release_year: ano ? Number(ano) : null,
@@ -281,17 +301,178 @@ function estimativaBase(q, gameKey, ano) {
   };
 }
 
+
+// Enriquecimento de catalogo/busca fora das bases (biblioteca+franquias):
+// jogo vindo da Steam abria com dado cru — plataforma so PC (veio da Steam),
+// modos genericos das categorias, sem franquia, sem Metacritic, sinopse de
+// marketing. A Wikidata completa ao vivo (cache 30d): plataformas reais,
+// serie/franquia, modos, empresa, ano original, Metacritic (P444) e
+// sinopse da Wikipedia em portugues. Sem fonte, ausencia honesta.
+const PLATAFORMA_Q = {
+  Q1406: 'pc', Q5014725: 'ps4', Q13361286: 'xboxone', Q10683: 'ps3',
+  Q48263: 'xbox360', Q63184502: 'ps5', Q98973368: 'xboxseries',
+  Q19610114: 'switch', Q122761124: 'switch2', Q56942: 'wiiu',
+  Q203597: '3ds', Q170323: 'ds', Q48493: 'celular', Q94: 'celular'
+};
+const MODO_Q = { Q208850: 'Campanha', Q6895044: 'Multiplayer',
+  Q1758804: 'Cooperativo', Q719798: 'Multiplayer' };
+async function rotuloWikidata(qid) {
+  try {
+    const d = await buscarJson('https://www.wikidata.org/wiki/Special:EntityData/' + qid + '.json',
+      30 * 24 * 3600 * 1000, 3500);
+    const e = d.entities && d.entities[qid];
+    const l = e && e.labels || {};
+    const latino = ['en', 'pt', 'es', 'de', 'fr', 'it'].map(k => l[k] && l[k].value).find(Boolean);
+    if (latino) return latino;
+    const sitelink = e && e.sitelinks && e.sitelinks.enwiki && e.sitelinks.enwiki.title;
+    return sitelink || '';
+  } catch { return ''; }
+}
+function pontosCandidato(c, titulo, ano) {
+  const rot = normTitulo(c.label), alvo = normTitulo(titulo);
+  const desc = String(c.description || '').toLowerCase();
+  let p = 0;
+  if (rot === alvo) p += 100;
+  else if (rot.startsWith(alvo) || alvo.startsWith(rot)) p += 40;
+  if (/video game|jogo eletr|jogo de video/.test(desc)) p += 30;
+  if (ano && desc.includes(String(ano))) p += 35;
+  else if (ano && /\b(19|20)\d{2}\b/.test(desc)) p -= 45; // mesmo nome, outro ano = outro jogo
+  if (/disambiguation|desambig/.test(desc)) p -= 100;
+  if (/\b(film|song|album|book|novel|single|band)\b/.test(desc)) p -= 60;
+  return p;
+}
+async function entidadeWikidata(titulo, ano) {
+  const limpo = limparTitulo(titulo);
+  const semEdicao = limpo.replace(/\s*[-:]?\s*(enhanced edition|enhanced|remastered|definitive edition|complete edition|game of the year edition|goty edition|directors cut|director's cut).*$/i, '').trim();
+  const termos = [...new Set([limpo, semEdicao].filter(Boolean))];
+  let candidatos = [];
+  for (const termo of termos) {
+    try {
+      const d = await buscarJson('https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=en&type=item&limit=6&search=' +
+        encodeURIComponent(termo), 30 * 24 * 3600 * 1000, 3500);
+      candidatos = candidatos.concat(d.search || []);
+    } catch {}
+    if (candidatos.some(c => normTitulo(c.label) === normTitulo(termo))) break;
+  }
+  const vistos = new Set();
+  candidatos = candidatos.filter(c => !vistos.has(c.id) && vistos.add(c.id))
+    .map(c => ({ c, p: Math.max(...termos.map(t => pontosCandidato(c, t, ano))) }))
+    .filter(x => x.p >= 40).sort((a, b) => b.p - a.p).slice(0, 3);
+  for (const { c } of candidatos) {
+    try {
+      const d = await buscarJson('https://www.wikidata.org/wiki/Special:EntityData/' + c.id + '.json',
+        30 * 24 * 3600 * 1000, 3500);
+      const e = d.entities && d.entities[c.id];
+      if (!e) continue;
+      const tipos = ((e.claims && e.claims.P31) || [])
+        .map(x => x.mainsnak.datavalue && x.mainsnak.datavalue.value && x.mainsnak.datavalue.value.id);
+      if (!tipos.includes('Q7889')) continue; // so jogo de verdade
+      return e;
+    } catch {}
+  }
+  return null;
+}
+async function sinopseWikipedia(e) {
+  const links = e.sitelinks || {};
+  for (const [wiki, lang] of [['ptwiki', 'pt'], ['enwiki', 'en']]) {
+    const titulo = links[wiki] && links[wiki].title;
+    if (!titulo) continue;
+    try {
+      const d = await buscarJson('https://' + lang + '.wikipedia.org/api/rest_v1/page/summary/' +
+        encodeURIComponent(titulo.replace(/ /g, '_')), 30 * 24 * 3600 * 1000, 3500);
+      let texto = String(d.extract || '').replace(/\s+/g, ' ').trim();
+      if (!texto) continue;
+      if (texto.length > 620) texto = texto.slice(0, 620).replace(/\s+\S*$/, '') + '…';
+      if (lang === 'pt') return texto;
+      const traduzido = await traduzirPt(texto);
+      if (traduzido) return traduzido;
+    } catch {}
+  }
+  return '';
+}
+async function enriquecerCatalogo(titulo, ano) {
+  const chave = 'wikidata:' + normTitulo(titulo) + '|' + (ano || '');
+  const hit = cache.get(chave);
+  if (hit && Date.now() - hit.t < (hit.v ? 30 * 24 : 1) * 3600 * 1000) return hit.v;
+  let v = null;
+  try {
+    const e = await entidadeWikidata(titulo, ano);
+    if (e) {
+      const cl = e.claims || {};
+      const ids = p => (cl[p] || []).map(x => x.mainsnak.datavalue && x.mainsnak.datavalue.value)
+        .filter(Boolean);
+      const plataformas = [...new Set(ids('P400').map(x => PLATAFORMA_Q[x.id]).filter(Boolean))];
+      const modos = [...new Set(ids('P404').map(x => MODO_Q[x.id]).filter(Boolean))];
+      const serieId = (ids('P179')[0] || {}).id || null;
+      const generos = ids('P136').map(x => x.id);
+      const anos = ids('P577').map(x => Number(String(x.time || '').slice(1, 5))).filter(Boolean);
+      let metacritic = null;
+      for (const nota of cl.P444 || []) {
+        const q = nota.qualifiers || {};
+        const fonte = ((q.P447 || [])[0] || {}).datavalue;
+        if (!fonte || !fonte.value || fonte.value.id !== 'Q21039459') continue;
+        const valor = Number(String(nota.mainsnak.datavalue.value).split('/')[0]);
+        if (!valor) continue;
+        const reviews = Number((((q.P7887 || [])[0] || {}).datavalue || {}).value?.amount || 0);
+        if (!metacritic || reviews > metacritic.reviews) metacritic = { nota: valor, reviews };
+      }
+      const [serieNome, dev, pub, sinopse] = await Promise.all([
+        serieId ? rotuloWikidata(serieId) : '',
+        (ids('P178')[0] || {}).id ? rotuloWikidata(ids('P178')[0].id) : '',
+        (ids('P123')[0] || {}).id ? rotuloWikidata(ids('P123')[0].id) : '',
+        sinopseWikipedia(e)
+      ]);
+      v = {
+        plataformas, modos,
+        franquia: serieId && serieNome ? { qid: serieId, nome: serieNome } : null,
+        empresa: dev || pub ? { desenvolvedora: dev || null, publicadora: pub || null } : null,
+        metacritic: metacritic ? { nota: metacritic.nota, url: null } : null,
+        ano: anos.length ? Math.min(...anos) : null,
+        sinopse: sinopse || null,
+        // battle royale / servico continuo: nao tem "zerar"
+        liveService: generos.includes('Q30607131') ||
+          (modos.length === 1 && modos[0] === 'Multiplayer' && !anos.length ? false : generos.includes('Q30607131')),
+        fonte: 'Wikidata'
+      };
+    }
+  } catch {}
+  cache.set(chave, { t: Date.now(), v });
+  return v;
+}
+// Jogos da franquia (serie) na Wikidata, pra faixa conectar nos dois sentidos
+// mesmo quando a franquia nao esta na base pesquisada.
+async function apiFranquiaWikidata(qid) {
+  const query = 'SELECT ?item ?itemLabel (MIN(?data) AS ?ano) WHERE { ' +
+    '?item wdt:P179 wd:' + qid + '. OPTIONAL { ?item wdt:P577 ?data. } ' +
+    'SERVICE wikibase:label { bd:serviceParam wikibase:language "en,pt". } } ' +
+    'GROUP BY ?item ?itemLabel ORDER BY ?ano LIMIT 80';
+  const d = await buscarJson('https://query.wikidata.org/sparql?format=json&query=' +
+    encodeURIComponent(query), 7 * 24 * 3600 * 1000, 8000);
+  const jogos = ((d.results && d.results.bindings) || []).map(b => ({
+    titulo: limparTitulo(b.itemLabel && b.itemLabel.value),
+    ano: b.ano && b.ano.value ? Number(String(b.ano.value).slice(0, 4)) : null
+  })).filter(j => j.titulo && !/^Q\d+$/.test(j.titulo));
+  const vistos = new Set();
+  return { jogos: jogos.filter(j => {
+    const k = normTitulo(j.titulo) + '|' + (j.ano || '');
+    return !vistos.has(k) && vistos.add(k);
+  }) };
+}
+
 // Uma chamada só pra página do jogo: estimativa/DLC/modos da base na hora +
 // detalhes Steam só se já estiverem em cache ou chegarem em 150ms (senão o
 // cliente busca depois sem travar as seções).
 async function apiPalco(q, gameKey, ano, steamId) {
+  q = limparTitulo(q);
   const estimativa = estimativaBase(q, gameKey, ano);
-  let metacritic = (gameKey && META.porChave && META.porChave[gameKey]) || null;
+  let metacritic = daBasePorTitulo(META, gameKey, q);
   let jogo = null;
   if (steamId) {
     const promessa = apiGame(steamId).catch(() => null);
     jogo = await Promise.race([promessa, new Promise(r => setTimeout(() => r(null), 2500))]);
   }
+  const promessaCatalogo = enriquecerCatalogo(q,
+    ano || estimativa.ano || (jogo && jogo.release_year)).catch(() => null);
   if (!metacritic && jogo && jogo.metacritic) metacritic = jogo.metacritic;
   // DLC/modos reais: a base so tem DLC dos jogos do dono; fora dela vem da
   // pagina viva do HLTB. Esperar (com teto) em vez de responder vazio e a
@@ -309,21 +490,36 @@ async function apiPalco(q, gameKey, ano, steamId) {
     estimativa.dlcs = dedupeDlcs([...(estimativa.dlcs || []), ...jogo.dlcs], q);
   if (jogo && jogo.modes && jogo.modes.length)
     estimativa.modos = [...new Set([...(estimativa.modos || []), ...jogo.modes])];
-  let sinopse = (gameKey && SINOPSES.porChave && SINOPSES.porChave[gameKey]) || null;
+  const catalogo = await Promise.race([promessaCatalogo,
+    new Promise(r => setTimeout(() => r(null), 4000))]);
+  if (!metacritic && catalogo && catalogo.metacritic) metacritic = catalogo.metacritic;
+  if (catalogo && catalogo.modos && catalogo.modos.length) {
+    estimativa.modos = catalogo.modos;
+    if (jogo && (jogo.genres || []).some(g => /esporte|corrida|sports|racing/i.test(g)))
+      estimativa.modos = estimativa.modos.map(m => m === 'Campanha' ? 'Um jogador' : m);
+    catalogo.modos = estimativa.modos;
+  }
+  let sinopse = daBasePorTitulo(SINOPSES, gameKey, q);
+  if (sinopse && /\b(the|and|with|your|you|must|story|world|journey)\b/i.test(sinopse) &&
+      !/[ãõçáéíóúâêô]/i.test(sinopse)) sinopse = null; // base antiga em ingles nao vaza
+  if (!sinopse && catalogo && catalogo.sinopse) sinopse = catalogo.sinopse;
   if (!sinopse && jogo && jogo.description) {
     sinopse = await Promise.race([traduzirPt(jogo.description), new Promise(r => setTimeout(() => r(null), 1500))]);
   }
   if (!sinopse && viva && viva.resumo) {
     sinopse = await Promise.race([traduzirPt(viva.resumo), new Promise(r => setTimeout(() => r(null), 1500))]);
   }
-  const daBase = (gameKey && EMPRESAS.porChave && EMPRESAS.porChave[gameKey]) || null;
+  const daBase = daBasePorTitulo(EMPRESAS, gameKey, q);
   const empresa = daBase && (daBase.desenvolvedora || daBase.publicadora)
     ? { desenvolvedora: daBase.desenvolvedora || null, publicadora: daBase.publicadora || null }
     : (jogo && (jogo.developer || jogo.publisher)
-      ? { desenvolvedora: jogo.developer || null, publicadora: jogo.publisher || null } : null);
+      ? { desenvolvedora: jogo.developer || null, publicadora: jogo.publisher || null }
+      : (catalogo && catalogo.empresa) || null);
   const anoOriginal = estimativa.ano || anoCatalogo(q, gameKey) ||
-    (jogo && jogo.release_year) || null;
-  return { estimativa, jogo, metacritic, sinopse, empresa, ano: anoOriginal };
+    (catalogo && catalogo.ano) || (jogo && jogo.release_year) || null;
+  return { estimativa, jogo, metacritic, sinopse, empresa, ano: anoOriginal,
+    catalogo: catalogo ? { plataformas: catalogo.plataformas, franquia: catalogo.franquia,
+      modos: catalogo.modos, liveService: catalogo.liveService, fonte: catalogo.fonte } : null };
 }
 // Lote pros zerados/favoritos: base embutida, resposta imediata, sem rede.
 function apiEstimativasLote(keys) {
@@ -345,7 +541,7 @@ async function detalheSteamDlc(id) {
     if (!r || !r.success || !r.data) return null;
     const d = r.data;
     return {
-      nomeSteam: d.name || '',
+      nomeSteam: limparTitulo(d.name || ''),
       sinopse: (d.short_description || '').replace(/<[^>]*>/g, '').trim(),
       gratis: Boolean(d.is_free),
       preco: d.price_overview ? { final: d.price_overview.final / 100, desconto: d.price_overview.discount_percent } : null,
@@ -479,6 +675,11 @@ const server = http.createServer(async (req, res) => {
       const q = (u.searchParams.get('q') || '').trim();
       const steamId = (u.searchParams.get('id') || '').replace(/\D/g, '');
       return json(res, 200, await apiPalco(q, u.searchParams.get('key') || '', Number(u.searchParams.get('ano')) || null, steamId), 300);
+    }
+    if (u.pathname === '/api/franquia') {
+      const qid = (u.searchParams.get('qid') || '').trim();
+      if (!/^Q\d+$/.test(qid)) return json(res, 400, { error: 'qid invalido' });
+      return json(res, 200, await apiFranquiaWikidata(qid), 3600);
     }
     if (u.pathname === '/api/estimativas') {
       const keys = (u.searchParams.get('keys') || '').split(',').map(k => k.trim()).filter(Boolean);

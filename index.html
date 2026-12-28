@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop data-desktop-centralizado data-imagens-desktop data-fps-idiomas data-perfil-desktop data-imagens-maximas data-perfil-baixo-desktop data-qualidade-excelente data-menu-superior data-fps-pc data-vibe-musica-esporte data-clique-relacionados data-anos-jogos data-busca-topo data-sem-duplicados data-empresa-jogos data-franquia-conectada data-releitura-completa>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop data-desktop-centralizado data-imagens-desktop data-fps-idiomas data-perfil-desktop data-imagens-maximas data-perfil-baixo-desktop data-qualidade-excelente data-menu-superior data-fps-pc data-vibe-musica-esporte data-clique-relacionados data-anos-jogos data-busca-topo data-sem-duplicados data-empresa-jogos data-franquia-conectada data-releitura-completa data-catalogo-completo data-plataformas-revisadas data-sinopse-ptbr>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -429,11 +429,12 @@ const S={
   rota:'inicio', user:null, carregando:true,
   entries:[], sessions:[], lists:[], listItems:[], favorites:[null,null,null,null],
   profile:{display_name:'',username:'',bio:'',avatar_url:'',banner_url:'',accent:'',plataformas:[],pc_config:{}},
-  extras:[], estimativas:{}, metacritic:{}, sinopses:{}, dismissed:[], frase:null, recs:[], recsCarregando:false,
+  extras:[], estimativas:{}, metacritic:{}, sinopses:{}, catalogoInfo:{}, dismissed:[], frase:null, recs:[], recsCarregando:false,
   buscaBiblio:'', filtroStatus:'todos', biblioLimite:36, filtroGenero:'', ordena:'recentes', soFav:false,
   topicoAberto:'chorar', topicosCache:{}, editandoFav:false, retroAberta:false,
   palco:null, sheet:null, toastTimer:null
 };
+function tituloLimpo(t){return String(t||'').replace(/[®™©]/g,'').replace(/\s+/g,' ').trim();}
 function embaralha(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function fmtNota(n){return n==null?'':String(Number(n)).replace('.',',');}
 function fmtHoras(h){if(h==null||h==='')return '—';const n=Number(h);return (Number.isInteger(n)?n:String(n).replace('.',','))+'h';}
@@ -783,7 +784,7 @@ async function melhorarArteHeroi(){
 }
 function heroiHtml(heroi){
   const info='<span class="grad"></span><span class="info"><span class="cont">▶ Continuar</span>'+
-    '<div class="t">'+esc(heroi.title)+'</div>'+
+    '<div class="t">'+esc(tituloLimpo(heroi.title))+'</div>'+
     '<div class="s">'+esc([anoDe(heroi),heroi.hours!=null?fmtHoras(heroi.hours)+' jogadas':'',heroi.played_where].filter(Boolean).join(' · ')||'Boa sessão')+'</div></span>';
   const abrir='onpointerdown="prefetchPalco(\''+esc(heroi.game_key)+'\')" onclick="abrirPalco(\''+esc(heroi.game_key)+'\')"';
   if(fundoVertical(heroi)&&capaDe(heroi)){
@@ -808,7 +809,7 @@ function capaFalhou(img){
 }
 function capaHtml(g,extra,opts){
   opts=opts||{};
-  const fb='<span class="fallback">'+esc(g.title)+'</span>';
+  const fb='<span class="fallback">'+esc(tituloLimpo(g.title))+'</span>';
   const capa=capaDe(g);
   if(!capa)return '<span class="cover">'+fb+(extra||'')+'</span>';
   const reserva=fundoDe(g)&&fundoDe(g)!==capa?esc(fundoDe(g)):'';
@@ -816,7 +817,7 @@ function capaHtml(g,extra,opts){
   const srcset=/^data:/.test(capa)?'':' srcset="'+esc(leve)+' 200w, '+esc(capaLeve(capa,360,92))+' 360w, '+esc(capaLeve(capa,600,92))+' 600w, '+esc(capaLeve(capa,900,92))+' 900w, '+esc(capaLeve(capa,1200,92))+' 1200w" sizes="(min-width:900px) 900px, 33vw"';
   const prio=opts.prioridade?' fetchpriority="high" loading="eager"':' loading="lazy"';
   // Sem título atrás da capa: o fallback só aparece se a imagem falhar de verdade.
-  return '<span class="cover"><img width="240" height="320" src="'+esc(leve)+'"'+srcset+' alt="" data-titulo="'+esc(g.title)+'"'+prio+' decoding="async"'+
+  return '<span class="cover"><img width="240" height="320" src="'+esc(leve)+'"'+srcset+' alt="" data-titulo="'+esc(tituloLimpo(g.title))+'"'+prio+' decoding="async"'+
     ' onload="this.classList.add(\'ok\')"'+
     ' onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(capa)+'\' }'+
     (reserva?'else if(!this.dataset.r2){this.dataset.r2=1;this.src=\''+reserva+'\'}':'')+
@@ -833,7 +834,7 @@ function cartao(g,opts){
   const meta=nota!=null?'<span class="star">★</span> '+fmtNota(nota)+(ano?' · '+ano:''):(ano?String(ano):'');
   return '<div class="cell"><button class="covercard press" onpointerdown="prefetchPalco(\''+esc(g.game_key)+'\')" onmouseenter="prefetchPalco(\''+esc(g.game_key)+'\')" onclick="abrirPalco(\''+esc(g.game_key)+'\')">'+
     capaHtml(g,extra,{prioridade:opts.prioridade})+
-    '<span class="ctitle">'+esc(g.title)+'</span>'+
+    '<span class="ctitle">'+esc(tituloLimpo(g.title))+'</span>'+
     '<span class="cmeta">'+meta+'</span>'+
     (opts.selo&&e?'<span class="selo '+e.status+'">'+STATUS[e.status]+'</span>':'')+
     '</button>'+((opts.motivo===true?g.motivoVibe:opts.motivo)?'<div class="motivo">'+esc(opts.motivo===true?g.motivoVibe:opts.motivo)+'</div>':'')+'</div>';
@@ -924,7 +925,7 @@ function buscarTopo(q){
       const meta=[anoDe(g),e?('Na sua estante · '+STATUS[e.status]):'Catálogo'].filter(Boolean).join(' · ');
       return '<button class="result press" onclick="abrirResultadoBusca('+i+')">'+
         (capaDe(g)?'<img src="'+esc(capaLeve(capaDe(g),160))+'" alt="" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">':'<span style="width:36px;height:48px;border-radius:6px;background:var(--surface);flex:none"></span>')+
-        '<span style="flex:1;min-width:0"><b style="font-size:14px">'+esc(g.title)+'</b>'+
+        '<span style="flex:1;min-width:0"><b style="font-size:14px">'+esc(tituloLimpo(g.title))+'</b>'+
         '<div class="muted tiny">'+esc(meta)+'</div></span><span class="muted">›</span></button>';
     }).join('');
   },300);
@@ -977,7 +978,7 @@ function viewInicio(){
       h+='<h2 class="sec-title">Do seu backlog</h2>'+
         '<button class="rowline press" onpointerdown="prefetchPalco(\''+esc(dica.game_key)+'\')" onclick="abrirPalco(\''+esc(dica.game_key)+'\')">'+
         (dica.cover_url?'<img src="'+esc(capaLeve(dica.cover_url,160))+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'<span style="width:54px;height:72px;border-radius:8px;background:var(--surface2);flex:none"></span>')+
-        '<span style="flex:1;min-width:0"><b style="font-size:15px">'+esc(dica.title)+'</b>'+
+        '<span style="flex:1;min-width:0"><b style="font-size:15px">'+esc(tituloLimpo(dica.title))+'</b>'+
         '<div class="muted small">'+esc([anoDe(dica),dica.status==='quero'?'Tá na sua lista de quero jogar. Que tal hoje?':'Esperando na fila. Que tal hoje?'].filter(Boolean).join(' · '))+'</div></span>'+
         '<span class="muted">›</span></button>';
     }
@@ -1128,7 +1129,7 @@ function viewPerfil(){
     const f=S.favorites[i];
     if(f){
       h+='<div class="cell favslot"><button class="covercard press" onclick="'+(S.editandoFav?'abrirEscolherFavorito('+i+')':'abrirPalco(\''+esc(f.game_key)+'\')')+'">'+
-        capaHtml(f)+'<span class="ctitle">'+esc(f.title)+'</span><span class="cmeta">'+(anoDe(f)||'')+'</span></button>'+
+        capaHtml(f)+'<span class="ctitle">'+esc(tituloLimpo(f.title))+'</span><span class="cmeta">'+(anoDe(f)||'')+'</span></button>'+
         (S.editandoFav?'<span class="pencil">✎</span>':'')+'</div>';
     }else{
       h+='<div class="cell"><button class="favempty press" onclick="abrirEscolherFavorito('+i+')"><span style="font-size:22px">+</span><span class="tiny">Vazio</span></button></div>';
@@ -1150,7 +1151,7 @@ function viewPerfil(){
     '<span style="display:flex;gap:12px;align-items:center"><span class="retroic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg></span>'+
     '<span style="flex:1"><b>Seu ano em jogos</b><div class="muted small">'+(S.retroAberta?'Toque pra fechar':'Toque pra abrir')+'</div></span><span class="muted">›</span></span>'+
     (S.retroAberta?'<span style="display:block;margin-top:14px" class="small">'+
-      (zerados.length?('Você zerou <b>'+zeradosAno.length+'</b> jogo(s) em '+anoAtual+', somou <b>'+(horas?fmtHoras(Math.round(horas)):'—')+'</b> de jogatina'+(marcante?' e o mais marcante foi <b>'+esc(marcante.title)+'</b>'+(marcante.rating!=null?' (nota '+fmtNota(marcante.rating)+')':''):'')+'.')
+      (zerados.length?('Você zerou <b>'+zeradosAno.length+'</b> jogo(s) em '+anoAtual+', somou <b>'+(horas?fmtHoras(Math.round(horas)):'—')+'</b> de jogatina'+(marcante?' e o mais marcante foi <b>'+esc(tituloLimpo(marcante.title))+'</b>'+(marcante.rating!=null?' (nota '+fmtNota(marcante.rating)+')':''):'')+'.')
                      :'Zera seu primeiro jogo que a retrospectiva nasce aqui.')+'</span>':'')+
     '</button>';
   h+='<h2 class="sec-title">Suas listas</h2>';
@@ -1354,7 +1355,7 @@ function abrirRegistrar(jogo){
 }
 function escolhidoHtml(g){
   return '<div class="result" style="margin-top:10px">'+(g.cover_url?'<img src="'+esc(g.cover_url)+'" alt="" onerror="this.style.visibility=\'hidden\'">':'<span style="width:36px;height:48px;border-radius:6px;background:var(--surface);flex:none"></span>')+
-    '<span style="flex:1;min-width:0"><b style="font-size:14px">'+esc(g.title)+'</b><div class="muted tiny">'+esc([anoDe(g),(g.genres||[]).join(', ')].filter(Boolean).join(' · ')||'Do catálogo')+'</div></span>'+
+    '<span style="flex:1;min-width:0"><b style="font-size:14px">'+esc(tituloLimpo(g.title))+'</b><div class="muted tiny">'+esc([anoDe(g),(g.genres||[]).join(', ')].filter(Boolean).join(' · ')||'Do catálogo')+'</div></span>'+
     '<span style="color:var(--mint)">✓</span></div>';
 }
 function buscarRegistrar(q){
@@ -1368,7 +1369,7 @@ function buscarRegistrar(q){
     if(!r.length){b.innerHTML='<p class="muted small">Não achei no catálogo. Pode salvar com esse título mesmo, manual, sem capa ou com capa por URL/upload aqui embaixo.</p>';return;}
     b.innerHTML=r.slice(0,6).map((g,i)=>'<button class="result press" onclick="escolherJogo('+i+')">'+
       (g.cover_url?'<img src="'+esc(capaLeve(g.cover_url,160))+'" alt="" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">':'')+
-      '<span style="flex:1;min-width:0"><b style="font-size:14px">'+esc(g.title)+'</b><div class="muted tiny">'+esc(anoDe(g)||'Catálogo')+'</div></span></button>').join('');
+      '<span style="flex:1;min-width:0"><b style="font-size:14px">'+esc(tituloLimpo(g.title))+'</b><div class="muted tiny">'+esc(anoDe(g)||'Catálogo')+'</div></span></button>').join('');
     reg.resultados=r;
   },350);
 }
@@ -1453,7 +1454,7 @@ function abrirFiltros(){
 function abrirEscolherFavorito(slot){
   if(!S.entries.length){toast('Registra um jogo primeiro');return;}
   abrirSheet(topoSheet('Escolher favorito')+'<div class="grid4">'+
-    S.entries.map(e=>'<div class="cell"><button class="covercard press" onclick="definirFavorito('+slot+',\''+esc(e.game_key)+'\')">'+capaHtml(e)+'<span class="ctitle">'+esc(e.title)+'</span></button></div>').join('')+
+    S.entries.map(e=>'<div class="cell"><button class="covercard press" onclick="definirFavorito('+slot+',\''+esc(e.game_key)+'\')">'+capaHtml(e)+'<span class="ctitle">'+esc(tituloLimpo(e.title))+'</span></button></div>').join('')+
     '</div>'+(S.favorites[slot]?'<button class="btn btn-block press" style="margin-top:18px" onclick="definirFavorito('+slot+',null)">Esvaziar este lugar</button>':''));
 }
 async function definirFavorito(slot,gameKey){
@@ -1584,9 +1585,11 @@ function metacriticHtml(g){
   return '<div>'+(m.url?'<a class="metabadge press" href="'+esc(m.url)+'" target="_blank" rel="noopener" title="Ver no Metacritic">'+dentro+'</a>'
     :'<span class="metabadge">'+dentro+'</span>')+'</div>';
 }
-function guardarSinopse(key,v){if(!key||!v)return;S.sinopses[key]=v;
-  try{const c=JSON.parse(localStorage.getItem('beaten-sinopses-v1')||'{}');c[key]={t:Date.now(),v};localStorage.setItem('beaten-sinopses-v1',JSON.stringify(c));}catch(e){}}
-function carregarCacheSinopses(){try{const c=JSON.parse(localStorage.getItem('beaten-sinopses-v1')||'{}');
+function guardarSinopse(key,v){if(!key||!v)return;
+  if(/\b(the|and|with|your|you|must|story|world|journey)\b/i.test(v)&&!/[ãõçáéíóúâêô]/i.test(v))return;
+  S.sinopses[key]=v;
+  try{const c=JSON.parse(localStorage.getItem('beaten-sinopses-v2')||'{}');c[key]={t:Date.now(),v};localStorage.setItem('beaten-sinopses-v2',JSON.stringify(c));}catch(e){}}
+function carregarCacheSinopses(){try{const c=JSON.parse(localStorage.getItem('beaten-sinopses-v2')||'{}');
   for(const k in c)if(S.sinopses[k]===undefined&&Date.now()-c[k].t<30*864e5)S.sinopses[k]=c[k].v;}catch(e){}}
 let sinopseExpandida=false;
 function secaoSinopseHtml(g){
@@ -1693,7 +1696,7 @@ function renderProxima(){
     else h+='<div style="margin-top:18px;display:flex;flex-direction:column;gap:8px">'+
       proxima.resultados.map((g,i)=>'<button class="result press" onclick="fecharSheet();abrirPalco(\''+esc(g.game_key)+'\')">'+
         (g.cover_url?'<img src="'+esc(capaLeve(g.cover_url,160))+'" alt="" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">':'<span style="width:36px;height:48px;border-radius:6px;background:var(--surface);flex:none"></span>')+
-        '<span style="flex:1;min-width:0"><b style="font-size:14px">'+esc(g.title)+'</b>'+
+        '<span style="flex:1;min-width:0"><b style="font-size:14px">'+esc(tituloLimpo(g.title))+'</b>'+
         '<div class="muted tiny">'+esc([anoDe(g),g.motivoProxima].filter(Boolean).join(' · '))+'</div></span><span class="muted">›</span></button>').join('')+'</div>';
   }
   abrirSheet(h);
@@ -1798,10 +1801,10 @@ async function abrirPalco(gameKey){
   const precisaSin=!S.sinopses[gameKey];
   const precisaEmp=!(g.empresa&&(g.empresa.desenvolvedora||g.empresa.publicadora))&&!g.developer;
   const precisaDet=Boolean(steamIdDe(g)&&(!(g.genres&&g.genres.length)||ehHeaderLargo(g.backdrop_url)||ehHeaderLargo(g.cover_url)||!g.backdrop_url));
-  if(!precisaEst&&!precisaDet&&!precisaMeta&&!precisaSin&&!precisaEmp)return;
+  if(!precisaEst&&!precisaDet&&!precisaMeta&&!precisaSin&&!precisaEmp&&S.catalogoInfo[gameKey]!==undefined)return;
   /* uma chamada combinada: estimativa/DLC/modos da base na hora + detalhes se vierem */
   try{
-    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),4500);
+    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),9000);
     const r=await fetch('/api/palco?q='+encodeURIComponent(g.title)+'&key='+encodeURIComponent(gameKey)+
       '&ano='+(g.release_year||'')+'&id='+(steamIdDe(g)||''),{signal:ctrl.signal});
     clearTimeout(timer);
@@ -1809,13 +1812,14 @@ async function abrirPalco(gameKey){
       const d=await r.json();
       if(precisaEst)guardarEstimativa(gameKey,valorEstimativa(d.estimativa));
       if(d.metacritic||(d.jogo&&d.jogo.metacritic)||!steamIdDe(g))guardarMetacritic(gameKey,d.metacritic||(d.jogo&&d.jogo.metacritic)||null);
+      S.catalogoInfo[gameKey]=d.catalogo||null;
       if(d.empresa&&S.palco&&S.palco.game_key===gameKey)S.palco.empresa=d.empresa;
       if(d.sinopse)guardarSinopse(gameKey,d.sinopse);
       if(d.ano&&S.palco&&S.palco.game_key===gameKey)S.palco.anoOriginal=Number(d.ano)||null;
       if(d.jogo){catalogoPorChave[gameKey]=d.jogo;
         if(S.palco&&S.palco.game_key===gameKey){const ent=entradaDe(gameKey)||{};const tituloAntes=S.palco.title;S.palco=mesclarPalco(d.jogo,ent);
           /* identidade original manda: chave/titulo/ano/empresa nao viram os da Steam (Remastered 2022) */
-          S.palco.game_key=gameKey;S.palco.title=tituloAntes;
+          S.palco.game_key=gameKey;S.palco.title=tituloLimpo(tituloAntes);
           if(d.empresa)S.palco.empresa=d.empresa;
           if(d.ano)S.palco.anoOriginal=Number(d.ano)||null;
           if(d.jogo.backdrop_url&&(!ent.backdrop_url||ent.backdrop_url===ent.cover_url||ehHeaderLargo(ent.backdrop_url)))S.palco.backdrop_url=d.jogo.backdrop_url;
@@ -1882,24 +1886,54 @@ function carregarFranquias(){
     .catch(()=>{FRANQ={porChave:{},franquias:{}};return FRANQ;});
   return franqEmVoo;
 }
+const ORDEM_PLAT=['ps5','ps4','ps3','ps2','ps1','psvita','psp','xboxseries','xboxone','xbox360','xboxclassico','switch2','switch','wiiu','wii','3ds','ds','gamecube','n64','snes','nes','gameboy','pc','steamdeck','celular','quest','arcade'];
 function infoJogoBase(g){
-  if(!FRANQ||!g)return null;
-  const direto=FRANQ.porChave?FRANQ.porChave[g.game_key]:null;
-  if(direto&&(direto.franquia||(direto.plataformas||[]).length))return direto;
-  /* jogo de franquia fora da estante: a conexao vem da grade da saga */
-  if(FRANQ.franquias)for(const [fid,f] of Object.entries(FRANQ.franquias)){
-    const j=f.jogos.find(j=>(j.chave||('manual:'+slug(j.titulo)))===g.game_key||
-      (tituloIdentidade(j.titulo)===tituloIdentidade(g.title||'')&&(!j.ano||!anoDe(g)||j.ano===anoDe(g))));
-    if(j)return Object.assign({},direto||{},{franquia:fid,
-      plataformas:(direto&&direto.plataformas&&direto.plataformas.length)?direto.plataformas:(steamIdDe(g)?['pc']:[])});
+  if(!g)return null;
+  const cat=S.catalogoInfo[g.game_key]||null;
+  let base=null;
+  if(FRANQ){
+    const direto=FRANQ.porChave?FRANQ.porChave[g.game_key]:null;
+    if(direto&&(direto.franquia||(direto.plataformas||[]).length))base=direto;
+    else if(FRANQ.franquias)for(const [fid,f] of Object.entries(FRANQ.franquias)){
+      const j=f.jogos.find(j=>(j.chave||('manual:'+slug(j.titulo)))===g.game_key||
+        (tituloIdentidade(j.titulo)===tituloIdentidade(g.title||'')&&(!j.ano||!anoDe(g)||j.ano===anoDe(g))));
+      if(j){
+        /* casou pelo titulo mas a chave salva e outra: plataformas vem da
+           entrada da base do jogo da grade (Last Guardian sumia assim) */
+        const daGrade=(FRANQ.porChave||{})['manual:'+slug(j.titulo)]||{};
+        base=Object.assign({},direto||{},{franquia:fid,
+          plataformas:(direto&&direto.plataformas&&direto.plataformas.length)?direto.plataformas:(daGrade.plataformas||[])});
+        break;
+      }
+    }
+    if(!base)base=direto||null;
   }
-  return direto||null;
+  /* catalogo/busca fora da base: enriquecimento ao vivo completa
+     plataformas e franquia; base pesquisada continua mandando onde existe */
+  const plataformas=[...new Set([...((base&&base.plataformas)||[]),...((cat&&cat.plataformas)||[])])]
+    .filter(id=>PLAT_MAP[id]).sort((a,b)=>ORDEM_PLAT.indexOf(a)-ORDEM_PLAT.indexOf(b));
+  let franquia=base&&base.franquia||null;
+  let franquiaDinamica=null;
+  if(!franquia&&cat&&cat.franquia){
+    if(FRANQ&&FRANQ.franquias){
+      const achada=Object.entries(FRANQ.franquias)
+        .find(([,f])=>slug(f.nome)===slug(cat.franquia.nome));
+      if(achada)franquia=achada[0];
+    }
+    if(!franquia)franquiaDinamica=cat.franquia;
+  }
+  if(!base&&!cat)return null;
+  return {franquia,franquiaDinamica,plataformas};
 }
 function secaoPlataformasJogoHtml(g){
   const info=infoJogoBase(g);
   let ids=info&&info.plataformas?info.plataformas.filter(id=>PLAT_MAP[id]):[];
   if(!ids.length&&(g.platforms||[]).includes('PC'))ids=['pc'];
-  if(!ids.length)return FRANQ?'':'<h2 class="sec-title">Onde jogar</h2><div class="skel" style="height:30px;width:55%"></div>';
+  if(!ids.length){
+    if(!FRANQ||S.catalogoInfo[g.game_key]===undefined)
+      return '<h2 class="sec-title">Onde jogar</h2><div class="skel" style="height:30px;width:55%"></div>';
+    return '<h2 class="sec-title">Onde jogar</h2><p class="muted small">Plataformas sem fonte confirmada pra esse jogo.</p>';
+  }
   const minhas=S.profile.plataformas||[];
   return '<h2 class="sec-title">Onde jogar</h2><div class="platrow" style="margin-top:0">'+
     ids.map(id=>'<button class="platbadge press'+(minhas.includes(id)?' minha':'')+'" onclick="abrirPlataforma(\''+id+'\')" aria-label="Ver fps, legenda e dublagem no '+esc(PLAT_MAP[id].nome)+'">'+
@@ -1997,7 +2031,7 @@ async function abrirPlataforma(platId){
   const plat=PLAT_MAP[platId];
   const minha=(S.profile.plataformas||[]).includes(platId);
   abrirSheet(topoSheet(plat.nome)+
-    '<p class="muted small">'+esc(g.title)+(minha?' · você tem essa plataforma':'')+'</p>'+
+    '<p class="muted small">'+esc(tituloLimpo(g.title))+(minha?' · você tem essa plataforma':'')+'</p>'+
     '<div class="platinfo" id="platinfo-corpo"><div class="linha"><span class="rot">Buscando…</span></div></div>');
   const [base,basePc]=await Promise.all([carregarFpsIdiomas(),platId==='pc'?carregarFpsPc():Promise.resolve(null)]);
   let d=(base.porChave[g.game_key]||{})[platId]||null;
@@ -2042,9 +2076,50 @@ function outrasPlataformasHtml(g,atual){
 }
 function franquiaDoJogo(g){
   const info=infoJogoBase(g);
-  if(!info||!info.franquia||!FRANQ.franquias)return null;
-  const f=FRANQ.franquias[info.franquia];
-  return f?{id:info.franquia,f}:null;
+  if(!info)return null;
+  if(info.franquia&&FRANQ&&FRANQ.franquias){
+    const f=FRANQ.franquias[info.franquia];
+    if(f){
+      /* jogo do catalogo que pertence a franquia da base entra na grade */
+      const jaTem=f.jogos.some(j=>tituloIdentidade(j.titulo)===tituloIdentidade(g.title||'')&&
+        (!j.ano||!anoDe(g)||j.ano===anoDe(g)));
+      const jogos=jaTem?f.jogos:f.jogos.concat([{titulo:tituloLimpo(g.title),ano:anoDe(g),chave:g.game_key,capa:capaDe(g)||''}])
+        .sort((a,b)=>(a.ano||9999)-(b.ano||9999));
+      return {id:info.franquia,f:Object.assign({},f,{jogos})};
+    }
+  }
+  if(info.franquiaDinamica)return {id:'wd:'+info.franquiaDinamica.qid,
+    f:{nome:info.franquiaDinamica.nome,jogos:[]},dinamica:info.franquiaDinamica};
+  return null;
+}
+async function abrirFranquiaDinamica(qid,nome){
+  abrirSheet(topoSheet(nome)+'<div class="skel" style="height:120px;margin-top:16px"></div>');
+  let jogos=[];
+  try{
+    const r=await fetch('/api/franquia?qid='+encodeURIComponent(qid));
+    if(r.ok)jogos=(await r.json()).jogos||[];
+  }catch(e){}
+  const atual=S.palco;
+  if(atual&&!jogos.some(j=>tituloIdentidade(j.titulo)===tituloIdentidade(atual.title||'')))
+    jogos=jogos.concat([{titulo:tituloLimpo(atual.title),ano:anoDe(atual)}])
+      .sort((a,b)=>(a.ano||9999)-(b.ano||9999));
+  let h=topoSheet(nome)+'<p class="muted small">'+jogos.length+' jogos da franquia</p><div class="grid3" style="margin-top:20px">';
+  h+=jogos.map(j=>{
+    const e=S.entries.find(x=>ehMesmoJogo(x,{title:j.titulo,release_year:j.ano||null,game_key:''}));
+    const chave=(e?e.game_key:null)||'manual:'+slug(j.titulo);
+    const selo=e?'<span class="selo '+e.status+'">'+STATUS[e.status]+(e.rating!=null?' · '+fmtNota(e.rating):'')+'</span>':'';
+    return '<div class="cell"><button class="covercard press" onclick="fecharSheet();abrirJogoFranquiaDinamica(\''+esc(j.titulo).replace(/'/g,"\\'")+'\','+(j.ano||'null')+')">'+
+      capaHtml({title:j.titulo,game_key:chave,cover_url:(e&&e.cover_url)||'',backdrop_url:(e&&e.backdrop_url)||''},'')+
+      '<span class="ctitle">'+esc(tituloLimpo(j.titulo))+'</span><span class="cmeta">'+(j.ano||'')+'</span></button>'+selo+'</div>';
+  }).join('');
+  abrirSheet(h+'</div>');
+}
+function abrirJogoFranquiaDinamica(titulo,ano){
+  const chave='manual:'+slug(titulo);
+  if(!jogoPorChave(chave))
+    catalogoPorChave[chave]={game_key:chave,title:titulo,cover_url:'',backdrop_url:'',
+      release_year:ano||null,genres:[],platforms:[],developer:'',description:''};
+  abrirPalco(chave);
 }
 function entradaDaFranquia(j){
   if(j.chave){const e=entradaDe(j.chave);if(e)return e;}
@@ -2064,6 +2139,10 @@ function prefetchCapasFranquia(id){const f=FRANQ&&FRANQ.franquias?FRANQ.franquia
 function faixaFranquiaHtml(g){
   const fr=franquiaDoJogo(g);
   if(!fr)return '';
+  if(fr.dinamica)
+    return '<button class="franqstrip press" onclick="abrirFranquiaDinamica(\''+fr.dinamica.qid+'\',\''+esc(fr.dinamica.nome).replace(/'/g,"\\'")+'\')">'+
+      '<span class="t"><span class="rot">Parte da franquia</span><div class="nome">'+esc(fr.dinamica.nome)+'</div>'+
+      '<div class="meta">Ver os jogos da franquia</div></span><span class="muted">›</span></button>';
   const p=progressoFranquia(fr.f);
   const capa=(fr.f.jogos.find(j=>j.capa)||{}).capa||'';
   return '<button class="franqstrip press" onpointerdown="prefetchCapasFranquia(\''+fr.id+'\')" onclick="abrirFranquia(\''+fr.id+'\')">'+
@@ -2087,7 +2166,7 @@ function abrirFranquia(id){
     const selo=e?'<span class="selo '+e.status+'">'+STATUS[e.status]+(e.rating!=null?' · '+fmtNota(e.rating):'')+'</span>':'';
     return '<div class="cell"><button class="covercard press" onclick="fecharSheet();abrirPalco(\''+esc(chave)+'\')">'+
       capaHtml({title:j.titulo,game_key:j.chave||'',cover_url:(e&&e.cover_url)||j.capa||'',backdrop_url:(e&&e.backdrop_url)||''},'',{prioridade:idxJ<9})+
-      '<span class="ctitle">'+esc(j.titulo)+'</span><span class="cmeta">'+(j.ano||anoDe({game_key:chave,title:j.titulo})||'')+'</span></button>'+selo+'</div>';
+      '<span class="ctitle">'+esc(tituloLimpo(j.titulo))+'</span><span class="cmeta">'+(j.ano||anoDe({game_key:chave,title:j.titulo})||'')+'</span></button>'+selo+'</div>';
   }).join('');
   h+='</div>';
   if(faltam.length)h+='<button class="btn btn-amber btn-block press" style="margin-top:24px;min-height:48px" onclick="adicionarFaltantesFranquia(\''+id+'\')">Adicionar '+(faltam.length===1?'o que falta':'os '+faltam.length+' que faltam')+' ao Quero jogar</button>';
@@ -2278,8 +2357,8 @@ function renderPalco(){
   div.innerHTML=
     bandaHtml(dados)+
     '<div class="in"><div class="toprow">'+
-      '<span class="pcover">'+(capaDe(dados)?'<img src="'+esc(capaLeve(capaDe(dados),280))+'" srcset="'+esc(capaLeve(capaDe(dados),280))+' 280w, '+esc(capaLeve(capaDe(dados),600,92))+' 600w, '+esc(capaLeve(capaDe(dados),900,92))+' 900w, '+esc(capaLeve(capaDe(dados),1200,92))+' 1200w" sizes="(min-width:900px) 900px, 118px" alt="" fetchpriority="high" decoding="async" onload="this.classList.add(\'ok\')" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(capaDe(dados))+'\'}else this.remove()">':'<span class="fallback">'+esc(dados.title)+'</span>')+'</span>'+
-      '<span style="flex:1;min-width:0;padding-bottom:4px"><h1>'+esc(dados.title)+'</h1>'+
+      '<span class="pcover">'+(capaDe(dados)?'<img src="'+esc(capaLeve(capaDe(dados),280))+'" srcset="'+esc(capaLeve(capaDe(dados),280))+' 280w, '+esc(capaLeve(capaDe(dados),600,92))+' 600w, '+esc(capaLeve(capaDe(dados),900,92))+' 900w, '+esc(capaLeve(capaDe(dados),1200,92))+' 1200w" sizes="(min-width:900px) 900px, 118px" alt="" fetchpriority="high" decoding="async" onload="this.classList.add(\'ok\')" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(capaDe(dados))+'\'}else this.remove()">':'<span class="fallback">'+esc(tituloLimpo(dados.title))+'</span>')+'</span>'+
+      '<span style="flex:1;min-width:0;padding-bottom:4px"><h1>'+esc(tituloLimpo(dados.title))+'</h1>'+
       '<div class="muted small" style="margin-top:6px">'+esc([anoDe(dados),(dados.genres||[]).join(', ')].filter(Boolean).join(' · '))+'</div>'+
       empresaHtml(dados)+
       metacriticHtml(dados)+
@@ -2334,7 +2413,12 @@ function secaoHorasHtml(g){
   }else if(S.estimativas[g.game_key]===undefined){
     h+='<div class="hltb" aria-hidden="true"><div class="skel" style="height:64px"></div><div class="skel" style="height:64px"></div><div class="skel" style="height:64px"></div></div>';
   }else{
-    h+='<p class="muted small">Sem estimativa conhecida pra esse jogo.</p>';
+    const cat=S.catalogoInfo[g.game_key]||{};
+    const modosCat=cat.modos||[];
+    const continuo=cat.liveService||(modosCat.length===1&&modosCat[0]==='Multiplayer');
+    h+=continuo
+      ?'<p class="muted small">Jogo de serviço contínuo: não tem um fim pra zerar, é pra jogar partidas e temporadas.</p>'
+      :'<p class="muted small">Sem estimativa conhecida pra esse jogo.</p>';
   }
   return h;
 }
@@ -2371,7 +2455,8 @@ function secaoExtrasHtml(g){
   const dlcsCatalogo=[...new Set([...(g.dlcs||[]),...((est&&est.dlcs)||[])])];
   const meus=S.extras.filter(x=>x.game_key===g.game_key&&x.kind==='dlc');
   const nomes=[...new Set([...dlcsCatalogo,...meus.map(x=>x.name)])];
-  const modos=[...new Set([...(g.modes||[]),...((est&&est.modos)||[])])];
+  const catModos=(S.catalogoInfo[g.game_key]||{}).modos||[];
+  const modos=catModos.length?catModos:[...new Set([...(g.modes||[]),...((est&&est.modos)||[])])];
   let h='<h2 class="sec-title">Conteúdo extra</h2>';
   if(modos.length)
     h+='<div class="modochips">'+modos.map(m=>'<span class="modochip"><i></i>'+esc(m)+'</span>').join('')+'</div>';
@@ -2440,7 +2525,7 @@ function segDlcHtml(nome){
 }
 function folhaDlcHtml(nome,d){
   const g=S.palco;
-  let h=topoSheet(nome)+'<p class="muted small" style="margin-top:-8px">Conteúdo extra de '+esc(g.title)+'</p>';
+  let h=topoSheet(nome)+'<p class="muted small" style="margin-top:-8px">Conteúdo extra de '+esc(tituloLimpo(g.title))+'</p>';
   if(!d){
     h+='<div class="skel" style="height:120px;margin-top:14px" aria-hidden="true"></div>'+
        '<div class="skel" style="height:64px;margin-top:10px" aria-hidden="true"></div>';
@@ -2541,7 +2626,7 @@ function renderFolhaZerado(){
   }
   abrirSheet(topoSheet('Você zerou')+
     '<div class="zerado-head">'+(g.cover_url?'<img src="'+esc(capaLeve(g.cover_url,180))+'" alt="" onerror="this.remove()">':'')+
-    '<span class="t"><b>'+esc(g.title)+'</b><span>'+esc([anoDe(g),(g.genres||[]).join(', ')].filter(Boolean).join(' · '))+'</span></span></div>'+
+    '<span class="t"><b>'+esc(tituloLimpo(g.title))+'</b><span>'+esc([anoDe(g),(g.genres||[]).join(', ')].filter(Boolean).join(' · '))+'</span></span></div>'+
     '<label class="field">Sua nota<div class="zerado-stars"><span id="zerado-estrelas">'+estrelas(f.nota,'tocarNotaZerado')+'</span>'+
       '<b id="zerado-nota-num" style="font-size:17px">'+(f.nota!=null?fmtNota(f.nota):'—')+'</b>'+
       '<button class="muted small" onclick="folhaZerado.nota=null;renderFolhaZerado()">Tirar a nota</button>'+'</div></label>'+
@@ -2638,7 +2723,7 @@ async function apagarSessao(id){
 }
 function confirmarTirar(){
   const g=S.palco;
-  abrirSheet(topoSheet('Tirar da biblioteca')+'<p class="muted">Tirar <b style="color:var(--text)">'+esc(g.title)+'</b> da sua estante? Sessões e listas dele vão junto.</p>'+
+  abrirSheet(topoSheet('Tirar da biblioteca')+'<p class="muted">Tirar <b style="color:var(--text)">'+esc(tituloLimpo(g.title))+'</b> da sua estante? Sessões e listas dele vão junto.</p>'+
     '<div style="display:flex;gap:10px;margin-top:20px"><button class="btn press" style="flex:1;background:var(--red);color:#fff" onclick="tirarDaBiblioteca()">Tirar</button>'+
     '<button class="btn press" style="flex:1" onclick="fecharSheet()">Cancelar</button></div>');
 }

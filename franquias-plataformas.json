@@ -580,7 +580,9 @@
     "ps2",
     "pc",
     "xboxone",
-    "switch"
+    "switch",
+    "ps3",
+    "xbox360"
    ],
    "franquia": "devil-may-cry"
   },
@@ -667,7 +669,8 @@
     "xbox360",
     "xboxclassico",
     "wii",
-    "gamecube"
+    "gamecube",
+    "ds"
    ],
    "franquia": "need-for-speed"
   },
@@ -697,7 +700,8 @@
     "pc",
     "steamdeck",
     "xboxone",
-    "xbox360"
+    "xbox360",
+    "switch"
    ],
    "franquia": "marvel-vs-capcom"
   },
@@ -962,7 +966,8 @@
     "xbox360",
     "wiiu",
     "wii",
-    "3ds"
+    "3ds",
+    "celular"
    ],
    "franquia": "fifa"
   },
@@ -1001,7 +1006,9 @@
     "pc",
     "xboxone",
     "xbox360",
-    "wii"
+    "wii",
+    "3ds",
+    "celular"
    ],
    "franquia": "fifa"
   },
@@ -1367,7 +1374,8 @@
     "pc",
     "xboxclassico",
     "gamecube",
-    "gameboy"
+    "gameboy",
+    "ds"
    ],
    "franquia": "madagascar"
   },
@@ -1493,7 +1501,8 @@
     "pc",
     "steamdeck",
     "xboxseries",
-    "xboxone"
+    "xboxone",
+    "switch"
    ],
    "franquia": "alan-wake-control"
   },
@@ -1962,7 +1971,11 @@
   },
   "manual:metal-gear-solid-snake-eater": {
    "franquia": "metal-gear",
-   "plataformas": []
+   "plataformas": [
+    "ps5",
+    "xboxseries",
+    "pc"
+   ]
   },
   "manual:god-of-war-chains-of-olympus": {
    "franquia": "god-of-war",
@@ -2083,12 +2096,20 @@
   "manual:resident-evil-2-remake": {
    "franquia": "resident-evil",
    "plataformas": [
+    "ps5",
+    "ps4",
+    "xboxseries",
+    "xboxone",
     "pc"
    ]
   },
   "manual:resident-evil-3-remake": {
    "franquia": "resident-evil",
    "plataformas": [
+    "ps5",
+    "ps4",
+    "xboxseries",
+    "xboxone",
     "pc"
    ]
   },
@@ -2646,7 +2667,11 @@
   },
   "manual:star-wars-battlefront": {
    "franquia": "star-wars",
-   "plataformas": []
+   "plataformas": [
+    "ps4",
+    "xboxone",
+    "pc"
+   ]
   },
   "manual:star-wars-the-force-unleashed-ii": {
    "franquia": "star-wars",
@@ -3262,7 +3287,8 @@
     "ds",
     "gamecube",
     "gameboy",
-    "celular"
+    "celular",
+    "switch"
    ]
   },
   "manual:tomb-raider-ii": {
@@ -4043,7 +4069,9 @@
   },
   "manual:wwe-smackdown-vs-raw": {
    "franquia": "wwe",
-   "plataformas": []
+   "plataformas": [
+    "ps2"
+   ]
   },
   "manual:wwe-smackdown-vs-raw-2006": {
    "franquia": "wwe",
@@ -4287,12 +4315,20 @@
   "manual:power-rangers-battle-for-the-grid": {
    "franquia": "power-rangers",
    "plataformas": [
-    "pc"
+    "pc",
+    "ps4",
+    "xboxone",
+    "switch"
    ]
   },
   "manual:mighty-morphin-power-rangers-rita-s-rewind": {
    "franquia": "power-rangers",
    "plataformas": [
+    "ps5",
+    "ps4",
+    "xboxseries",
+    "xboxone",
+    "switch",
     "pc"
    ]
   },
@@ -4484,7 +4520,11 @@
   },
   "manual:area-51": {
    "franquia": "area-51",
-   "plataformas": []
+   "plataformas": [
+    "ps2",
+    "xboxclassico",
+    "pc"
+   ]
   },
   "manual:blacksite-area-51": {
    "franquia": "area-51",
@@ -4497,7 +4537,9 @@
   "manual:mad-max": {
    "franquia": "mad-max",
    "plataformas": [
-    "nes"
+    "ps4",
+    "xboxone",
+    "pc"
    ]
   },
   "manual:hulk": {
@@ -4511,7 +4553,11 @@
   },
   "manual:the-incredible-hulk-ultimate-destruction": {
    "franquia": "hulk",
-   "plataformas": []
+   "plataformas": [
+    "ps2",
+    "xboxclassico",
+    "gamecube"
+   ]
   },
   "manual:dc-s-justice-league-cosmic-chaos": {
    "franquia": "liga-da-justica",
@@ -4558,6 +4604,11 @@
   "manual:mx-vs-atv-legends": {
    "franquia": "mx-vs-atv",
    "plataformas": [
+    "ps5",
+    "ps4",
+    "xboxseries",
+    "xboxone",
+    "switch",
     "pc"
    ]
   },
@@ -4592,7 +4643,9 @@
   "manual:mafia": {
    "franquia": "mafia",
    "plataformas": [
-    "pc"
+    "pc",
+    "ps2",
+    "xboxclassico"
    ]
   },
   "manual:mafia-iii": {
@@ -4632,6 +4685,17 @@
     "pc",
     "xboxone",
     "switch"
+   ]
+  },
+  "steam:1962663": {
+   "franquia": "call-of-duty",
+   "plataformas": [
+    "ps5",
+    "ps4",
+    "xboxseries",
+    "xboxone",
+    "pc",
+    "celular"
    ]
   }
  },
@@ -5283,6 +5347,12 @@
      "ano": 2022,
      "chave": null,
      "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1938090/library_600x900.jpg"
+    },
+    {
+     "titulo": "Call of Duty: Warzone",
+     "ano": 2022,
+     "chave": "steam:1962663",
+     "capa": "https://cdn.cloudflare.steamstatic.com/steam/apps/1962663/library_600x900.jpg"
     },
     {
      "titulo": "Call of Duty: Modern Warfare III",
