@@ -58,9 +58,23 @@ async function traduzirPt(texto) {
 }
 const normTitulo = t => String(t || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const catalogoPorNome = new Map();
+const catalogoPorId = new Map();
 for (const linha of DADOS.catalogo || []) {
   const arr = catalogoPorNome.get(linha[0]) || [];
   arr.push(linha); catalogoPorNome.set(linha[0], arr);
+  catalogoPorId.set(linha[1], linha);
+}
+// Ano de lancamento ORIGINAL pelo catalogo HLTB (a entrada salva so tinha
+// ano em parte dos jogos, e na Steam e ano de port/remaster).
+function anoCatalogo(q, gameKey) {
+  const doDono = gameKey && DADOS.porChave ? DADOS.porChave[gameKey] : null;
+  if (doDono && doDono.hltb) {
+    const linha = catalogoPorId.get(doDono.hltb);
+    if (linha && linha[5]) return linha[5];
+  }
+  const cands = (catalogoPorNome.get(normTitulo(q)) || []).filter(c => c[5]);
+  if (!cands.length) return null;
+  return [...cands].sort((a, b) => (b[8] || 0) - (a[8] || 0))[0][5];
 }
 async function buscarJson(url, ttlMs, timeoutMs = 4500) {
   const hit = cache.get(url);
@@ -105,7 +119,7 @@ async function apiSearch(q) {
       title: i.name,
       cover_url: capaSteam(i.id),
       backdrop_url: fundoSteam(i.id),
-      release_year: null,
+      release_year: anoCatalogo(i.name, 'steam:' + i.id),
       genres: [],
       platforms: [],
       developer: '',
@@ -234,16 +248,18 @@ function estimativaBase(q, gameKey, ano) {
       base = { id: c[1], main: c[2], extra: c[3], comp: c[4], dlcs: [], modos };
     }
   }
-  if (!base) return { found: false };
+  if (!base) return { found: false, ano: anoCatalogo(q, gameKey) };
   aquecerHltb(base.id);
   const viva = vivaEmCache(base.id);
   const main = (viva && viva.main) || base.main;
-  if (!main && !(viva && viva.dlcs.length) && !base.dlcs.length) return { found: false };
+  if (!main && !(viva && viva.dlcs.length) && !base.dlcs.length)
+    return { found: false, ano: (viva && Number(viva.ano)) || anoCatalogo(q, gameKey) };
   return {
     found: Boolean(main), title: (viva && viva.title) || q,
     main, extra: (viva && viva.extra) || base.extra, comp: (viva && viva.comp) || base.comp,
     dlcs: [...new Set([...(base.dlcs || []), ...((viva && viva.dlcs) || [])])],
-    modos: base.modos
+    modos: base.modos,
+    ano: (viva && Number(viva.ano)) || anoCatalogo(q, gameKey)
   };
 }
 
@@ -264,7 +280,9 @@ async function apiPalco(q, gameKey, ano, steamId) {
     // tradução em segundo plano se demorar: não trava o palco
     sinopse = await Promise.race([traduzirPt(jogo.description), new Promise(r => setTimeout(() => r(null), 1200))]);
   }
-  return { estimativa, jogo, metacritic, sinopse };
+  const anoOriginal = estimativa.ano || anoCatalogo(q, gameKey) ||
+    (jogo && jogo.release_year) || null;
+  return { estimativa, jogo, metacritic, sinopse, ano: anoOriginal };
 }
 // Lote pros zerados/favoritos: base embutida, resposta imediata, sem rede.
 function apiEstimativasLote(keys) {
