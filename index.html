@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop data-desktop-centralizado data-imagens-desktop data-fps-idiomas data-perfil-desktop data-imagens-maximas data-perfil-baixo-desktop data-qualidade-excelente data-menu-superior>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop data-desktop-centralizado data-imagens-desktop data-fps-idiomas data-perfil-desktop data-imagens-maximas data-perfil-baixo-desktop data-qualidade-excelente data-menu-superior data-fps-pc>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -266,6 +266,16 @@ button.platbadge{cursor:pointer}button.platbadge:active{transform:scale(.96)}
 .platinfo .val.sim{color:var(--mint)}
 .platinfo .val.nao{color:var(--soft)}
 .platinfo .val.sem{color:var(--dim);font-weight:500;font-size:13px}
+/* fps no PC do dono: mesmo calculo da FORJA, instantaneo na folha */
+.fpspc{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.fpspc-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fpspc-top .pc{font-size:12px;color:var(--dim);font-weight:600}
+.fpspc-top .veredito{font-size:12.5px;font-weight:800;color:var(--amber)}
+.fpspc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.fpspc-grid>div{background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:10px 8px;text-align:center;min-width:0}
+.fpspc-grid b{display:block;font-size:16px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.fpspc-grid span{display:block;margin-top:3px;font-size:11px;color:var(--dim);font-weight:600}
+.fpspc p{margin:11px 0 0;font-size:12px;line-height:1.5;color:var(--dim)}
 .franqstrip{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px 10px 10px;margin-top:16px}
 .franqstrip img{width:34px;height:46px;object-fit:cover;border-radius:7px;flex:none;background:var(--surface2)}
 .franqstrip .t{flex:1;min-width:0}
@@ -1713,7 +1723,7 @@ function secaoPlataformasJogoHtml(g){
   return '<h2 class="sec-title">Onde jogar</h2><div class="platrow" style="margin-top:0">'+
     ids.map(id=>'<button class="platbadge press'+(minhas.includes(id)?' minha':'')+'" onclick="abrirPlataforma(\''+id+'\')" aria-label="Ver fps, legenda e dublagem no '+esc(PLAT_MAP[id].nome)+'">'+
       iconePlataforma(PLAT_MAP[id].fam)+esc(PLAT_MAP[id].nome)+(minhas.includes(id)?' ✓':'')+'<span class="chev">›</span></button>').join('')+'</div>'+
-    '<p class="muted tiny" style="margin-top:8px">Toque numa plataforma pra ver fps, legenda e dublagem.</p>';
+    '<p class="muted tiny" style="margin-top:8px">Toque numa plataforma pra ver fps, legenda e dublagem. No PC gamer, o fps é calculado na hora pras suas peças.</p>';
 }
 
 /* fps + legenda/dublagem PT-BR por plataforma: base pesquisada dos jogos
@@ -1728,6 +1738,61 @@ function carregarFpsIdiomas(){
     .catch(()=>{FPSIDI={porChave:{}};return FPSIDI;});
   return fpsIdiEmVoo;
 }
+
+/* fps no PC do dono: mesmo modelo da FORJA (ref = fps 1080p alto com GPU
+   indice 60; cpuCap = teto com CPU indice 75), com as pecas dele
+   (i5-12400F indice 66, RX 9060 XT 16 GB indice 69, 32 GB dual channel).
+   Calculo instantaneo ao abrir a folha; estimativa, nunca medicao. */
+let FPSPC=null,fpsPcEmVoo=null;
+function carregarFpsPc(){
+  if(FPSPC)return Promise.resolve(FPSPC);
+  if(fpsPcEmVoo)return fpsPcEmVoo;
+  fpsPcEmVoo=fetch('/fps-pc.json').then(r=>r.ok?r.json():null)
+    .then(d=>{FPSPC=d&&d.porChave?d:{porChave:{},porTitulo:{}};return FPSPC;})
+    .catch(()=>{FPSPC={porChave:{},porTitulo:{}};return FPSPC;});
+  return fpsPcEmVoo;
+}
+function estimarFpsPc(g,res,preset){
+  const pc=FPSPC.pc||{cpuPerf:66,gpuPerf:69,vram:16,ramGb:32};
+  const gpuMult=[1.65,1.28,1,0.58+g.ultra*0.4][preset];
+  const cpuMult=[1.15,1,0.92,0.88][preset];
+  let gpuFps=g.ref*Math.pow(pc.gpuPerf/60,1.35)*gpuMult*g.res[res];
+  let cpuCap=g.cpuCap*Math.pow(pc.cpuPerf/75,0.9)*cpuMult*[1,0.98,0.96][res];
+  const need=g.vram+[-2,-1,0,1][preset]+[0,1.5,3][res];
+  if(pc.vram<need)gpuFps*=need-pc.vram<=2?0.78:0.58;
+  if(pc.ramGb<g.ramRec){cpuCap*=0.9;gpuFps*=0.94;}
+  let fps=Math.min(gpuFps,cpuCap);
+  const limite=cpuCap<gpuFps*0.92?'cpu':(gpuFps<cpuCap*0.92?'gpu':'equilibrado');
+  const cap=g.cap||(g.cap60?60:null);
+  if(cap)fps=Math.min(fps,cap);
+  let lo=Math.max(5,Math.round(fps*0.88/5)*5),hi=Math.max(lo+5,Math.round(fps*1.12/5)*5);
+  if(cap){hi=Math.min(hi,cap);lo=Math.min(lo,Math.max(5,cap-5));}
+  return {fps,lo,hi,limite,cap};
+}
+function vereditoFpsPc(fps){
+  if(fps>=144)return 'Excelente — nível competitivo';
+  if(fps>=90)return 'Muito fluido';
+  if(fps>=60)return 'Jogável e confortável';
+  if(fps>=45)return 'Jogável, com concessões';
+  if(fps>=30)return 'Limitado — baixe o preset';
+  return 'Não recomendado assim';
+}
+function blocoFpsPcHtml(g){
+  if(!g||g.semPc)return '';
+  const a=estimarFpsPc(g,0,2),b=estimarFpsPc(g,1,2),c=estimarFpsPc(g,0,3);
+  const pc=FPSPC.pc||{};
+  const limite=a.cap?'travado pelo jogo em '+a.cap+' fps, independente do hardware'
+    :a.limite==='cpu'?'limitado pelo processador':a.limite==='gpu'?'limitado pela placa de vídeo':'CPU e GPU em equilíbrio';
+  const base=g.curado?'Jogo calibrado na FORJA.'
+    :g.fonte==='forja'?'Estimativa pela classe de exigência do jogo na FORJA (gênero, época e otimização), não um benchmark individual.'
+    :'Estimativa por classe de exigência (gênero e época do jogo), não um benchmark individual.';
+  const cel=(r,rot)=>'<div><b>~'+r.lo+'–'+r.hi+'</b><span>fps · '+rot+'</span></div>';
+  return '<div class="fpspc"><div class="fpspc-top"><span class="pc">No seu PC · '+esc(pc.cpu||'i5-12400F')+' + '+esc(pc.gpu||'RX 9060 XT 16 GB')+'</span>'+
+    '<span class="veredito">'+esc(a.cap?'Travado pelo jogo':vereditoFpsPc(a.fps))+'</span></div>'+
+    '<div class="fpspc-grid">'+cel(a,'1080p alto')+cel(b,'1440p alto')+cel(c,'1080p ultra')+'</div>'+
+    '<p>Mesmo cálculo da FORJA, feito na hora com as suas peças — estimativa, não medição. Em 1080p alto, '+limite+'. '+base+(g.nota?' '+esc(g.nota):'')+'</p></div>';
+}
+
 const ICONE_PLAT={
  fps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a8 8 0 1 1 16 0"/><path d="M12 14l4.5-4.5"/><path d="M2.5 19h19"/></svg>',
  legenda:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h4M13 12h4M7 15.5h7"/></svg>',
@@ -1753,7 +1818,7 @@ async function abrirPlataforma(platId){
   abrirSheet(topoSheet(plat.nome)+
     '<p class="muted small">'+esc(g.title)+(minha?' · você tem essa plataforma':'')+'</p>'+
     '<div class="platinfo" id="platinfo-corpo"><div class="linha"><span class="rot">Buscando…</span></div></div>');
-  const base=await carregarFpsIdiomas();
+  const [base,basePc]=await Promise.all([carregarFpsIdiomas(),platId==='pc'?carregarFpsPc():Promise.resolve(null)]);
   let d=(base.porChave[g.game_key]||{})[platId]||null;
   /* fora da base: idioma do PC direto da Steam, ao vivo */
   if((!d||(d.leg==null&&d.dub==null))&&platId==='pc'&&String(g.game_key).startsWith('steam:')){
@@ -1764,15 +1829,22 @@ async function abrirPlataforma(platId){
   }
   const corpo=document.getElementById('platinfo-corpo'); if(!corpo)return;
   d=d||{};
-  let fpsHtml;
-  if(d.fps)fpsHtml='<span class="val">'+esc(fmtFps(d.fps))+'</span>';
-  else if(platId==='pc')fpsHtml='<span class="val">Depende do seu PC</span>';
+  let fpsHtml,blocoPc='';
+  const gPc=platId==='pc'&&basePc?((basePc.porChave[g.game_key]&&!basePc.porChave[g.game_key].semPc)?basePc.porChave[g.game_key]
+    :(basePc.porTitulo||{})[slug(g.title).replace(/-/g,' ')]||null):null;
+  if(gPc){
+    const r=estimarFpsPc(gPc,0,2);
+    fpsHtml='<span class="val">'+(r.cap?r.cap+' fps · travado pelo jogo':'~'+r.lo+'–'+r.hi+' fps')+'</span>';
+    blocoPc=blocoFpsPcHtml(gPc);
+  }
+  else if(d.fps)fpsHtml='<span class="val">'+esc(fmtFps(d.fps))+'</span>';
+  else if(platId==='pc')fpsHtml='<span class="val sem">Sem dado confirmado</span>';
   else if(platId==='steamdeck')fpsHtml='<span class="val sem">Depende das configurações</span>';
   else fpsHtml='<span class="val sem">Sem dado confirmado</span>';
   let h=linhaPlatInfo(ICONE_PLAT.fps,'Taxa de quadros',fpsHtml)+
     linhaPlatInfo(ICONE_PLAT.legenda,'Legenda em português',valorSimNao(d.leg))+
     linhaPlatInfo(ICONE_PLAT.dublagem,'Dublagem em português',valorSimNao(d.dub));
-  corpo.outerHTML='<div class="platinfo" id="platinfo-corpo">'+h+'</div>'+
+  corpo.outerHTML='<div class="platinfo" id="platinfo-corpo">'+h+'</div>'+blocoPc+
     (d.nota?'<p class="muted small" style="margin-top:12px">'+esc(d.nota)+'</p>':'')+
     '<p class="muted tiny" style="margin-top:12px">'+(d.fonte==='Steam'?'Idioma confirmado na página da Steam. ':'')+
     'Dado pesquisado por plataforma; sem confirmação, a gente diz que não sabe em vez de chutar.</p>'+
