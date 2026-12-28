@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop data-desktop-centralizado data-imagens-desktop data-fps-idiomas data-perfil-desktop data-imagens-maximas data-perfil-baixo-desktop data-qualidade-excelente data-menu-superior data-fps-pc>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop data-desktop-centralizado data-imagens-desktop data-fps-idiomas data-perfil-desktop data-imagens-maximas data-perfil-baixo-desktop data-qualidade-excelente data-menu-superior data-fps-pc data-vibe-musica-esporte data-clique-relacionados>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1512,8 +1512,7 @@ async function buscarEstimativasLote(jogos){
 const prefetchFeito=new Set();
 function prefetchPalco(gameKey){
   if(prefetchFeito.has(gameKey))return;prefetchFeito.add(gameKey);
-  const g=entradaDe(gameKey)||(typeof catalogoPorChave!=='undefined'?catalogoPorChave[gameKey]:null)||
-    S.recs.find(r=>r.game_key===gameKey)||Object.values(S.topicosCache).flat().find(r=>r.game_key===gameKey);
+  const g=typeof jogoPorChave==='function'?jogoPorChave(gameKey):entradaDe(gameKey);
   if(!g)return;
   buscarEstimativa(g);
   if(steamIdDe(g)&&!(g.genres&&g.genres.length))
@@ -1633,10 +1632,27 @@ async function buscarProxima(){
 <script>
 /* ---------- página do jogo (Palco) ---------- */
 const catalogoPorChave={};
-async function abrirPalco(gameKey){
+/* Resolve qualquer cartão clicável: biblioteca, catálogo, home, tópicos,
+   relacionados (pool/franquias) e listas. Jogo de franquia fora da estante
+   tem chave manual: e antes o clique morria aqui em silêncio. */
+function jogoPorChave(gameKey){
   let g=entradaDe(gameKey)||catalogoPorChave[gameKey]||
     S.recs.find(r=>r.game_key===gameKey)||
-    Object.values(S.topicosCache).flat().find(r=>r.game_key===gameKey);
+    Object.values(S.topicosCache).flat().find(r=>r.game_key===gameKey)||
+    (typeof poolCandidatos==='function'?poolCandidatos().find(r=>r.game_key===gameKey):null);
+  if(!g&&typeof FRANQ!=='undefined'&&FRANQ&&FRANQ.franquias){
+    for(const [fid,f] of Object.entries(FRANQ.franquias)){
+      const j=f.jogos.find(j=>(j.chave||('manual:'+slug(j.titulo)))===gameKey);
+      if(j){g={game_key:gameKey,title:j.titulo,cover_url:j.capa||'',backdrop_url:'',
+        release_year:j.ano||null,genres:[],platforms:[],developer:'',description:'',franquiaVibe:fid};break;}
+    }
+  }
+  if(g&&!entradaDe(gameKey))catalogoPorChave[gameKey]=g;
+  return g||null;
+}
+async function abrirPalco(gameKey){
+  let g=jogoPorChave(gameKey);
+  if(!g&&typeof carregarFranquias==='function'){await carregarFranquias();g=jogoPorChave(gameKey);}
   if(!g&&gameKey.startsWith('steam:')){
     g={game_key:gameKey,steam_id:Number(gameKey.slice(6)),title:'Carregando…',
        cover_url:'https://cdn.cloudflare.steamstatic.com/steam/apps/'+gameKey.slice(6)+'/library_600x900.jpg',
@@ -1954,7 +1970,8 @@ const TEMAS_VIBE=[
  [/life is strange|the walking dead|detroit|heavy rain|beyond: two souls|until dawn|firewatch|what remains/,['narrativa','escolhas'],'história e escolhas'],
  [/need for speed|burnout|forza|gran turismo|midnight club|mx vs atv|dirt|f1 /,['corrida','velocidade'],'corrida'],
  [/mortal kombat|street fighter|tekken|injustice|marvel vs|dragon ball fighter|def jam|wwe|ufc|naruto.*storm/,['luta','versus'],'luta'],
- [/fifa|pes |efootball|nba|tony hawk|skate|guitar hero|rock band|just dance/,['esporte','musica'],'esporte e ritmo'],
+ [/fifa|pes |efootball|ea sports fc|nba|mlb|nhl|madden|tony hawk|skate|ssx|rocket league/,['esporte'],'esporte'],
+ [/guitar hero|rock band|dj hero|band hero|just dance|rocksmith|singstar|amplitude|frequency|parappa|um jammer|rhythm heaven|taiko|hatsune miku|project diva|beat saber|necrodancer|metal: hellsinger|hi-fi rush|trombone champ|spin rhythm|muse dash|dance of fire/,['musica','ritmo'],'música e ritmo'],
  [/lego|ratchet|jak and daxter|sly cooper|crash|spyro|sonic|mario|kirby|donkey kong|rayman|alice/,['plataforma','familia','aventura'],'plataforma e aventura'],
  [/the sims|simcity|cities|rollercoaster|planet zoo|stardew|animal crossing|harvest moon|minecraft|terraria|valheim|rust|ark:/,['simulacao','construcao','relaxar'],'simulação e construção'],
  [/hades|dead cells|rogue|slay the spire|binding of isaac|risk of rain|vampire survivors/,['roguelike','acao','repeticao'],'roguelike'],
@@ -1966,7 +1983,7 @@ const TEMAS_VIBE=[
  [/alan wake|control|quantum break|max payne|heavy rain|silent hill|the evil within|deadly premonition/,['terror','misterio','historia'],'mistério e terror'],
  [/south park|grand theft|bully|postal|goat simulator|untitled goose/,['humor','mundo-aberto'],'humor'],
 ];
-const GENERO_TAG={'ação':'acao','aventura':'aventura','rpg':'rpg','estratégia':'estrategia','simulação':'simulacao','corrida':'corrida','esporte':'esporte','indie':'indie','casual':'casual','terror':'terror','tiro':'tiro','plataforma':'plataforma','luta':'luta','puzzle':'puzzle','mundo aberto':'mundo-aberto','multijogador':'multiplayer','cooperativo':'cooperativo'};
+const GENERO_TAG={'ação':'acao','aventura':'aventura','rpg':'rpg','estratégia':'estrategia','simulação':'simulacao','corrida':'corrida','esporte':'esporte','indie':'indie','casual':'casual','terror':'terror','tiro':'tiro','plataforma':'plataforma','luta':'luta','puzzle':'puzzle','mundo aberto':'mundo-aberto','multijogador':'multiplayer','cooperativo':'cooperativo','música':'musica','musica':'musica','ritmo':'ritmo'};
 function tagsDe(g){
   const tags=new Set();const titulo=(g.title||'').toLowerCase();
   for(const [re,ts] of TEMAS_VIBE)if(re.test(titulo))ts.forEach(t=>tags.add(t));
@@ -1978,9 +1995,10 @@ function tagsDe(g){
   if(/furtiv|stealth|infiltr/.test(texto))tags.add('furtivo');
   if(/cooperativ|co-op/.test(texto))tags.add('cooperativo');
   if(/multijogador|multiplayer|online/.test(texto))tags.add('multiplayer');
+  if(/jogo de ritmo|rhythm game|no ritmo da música|toque no ritmo/.test(texto)){tags.add('musica');tags.add('ritmo');}
   return tags;
 }
-const ROTULO_TAG={crime:'crime em mundo aberto','mundo-aberto':'mundo aberto',terror:'terror de sobrevivência',sobrevivencia:'sobrevivência',fps:'FPS de história',distopia:'distopia',furtivo:'furtividade','hack-slash':'hack and slash',soulslike:'desafio soulslike',metroidvania:'metroidvania',aventura:'aventura','super-heroi':'super-heróis',tiro:'tiro',guerra:'guerra',jrpg:'JRPG',rpg:'RPG',escolhas:'escolhas',emocional:'aventura emocional',narrativa:'história',corrida:'corrida',luta:'luta',esporte:'esporte',plataforma:'plataforma',simulacao:'simulação',roguelike:'roguelike',estrategia:'estratégia',puzzle:'puzzle',fantasia:'fantasia',ficcao:'ficção científica',faroeste:'faroeste',misterio:'mistério',humor:'humor',historia:'história forte',acao:'ação',exploracao:'exploração',chefes:'chefes memoráveis',cidade:'cidade viva',campanha:'campanha',turnos:'combate por turnos',construcao:'construção',relaxar:'relaxar',atmosfera:'atmosfera',espaco:'espaço',cooperativo:'cooperativo',multiplayer:'multiplayer',indie:'indie',casual:'casual',familia:'pra família',velocidade:'velocidade',versus:'versus',musica:'música',gestao:'gestão',repeticao:'cada tentativa conta',desafio:'desafio'};
+const ROTULO_TAG={crime:'crime em mundo aberto','mundo-aberto':'mundo aberto',terror:'terror de sobrevivência',sobrevivencia:'sobrevivência',fps:'FPS de história',distopia:'distopia',furtivo:'furtividade','hack-slash':'hack and slash',soulslike:'desafio soulslike',metroidvania:'metroidvania',aventura:'aventura','super-heroi':'super-heróis',tiro:'tiro',guerra:'guerra',jrpg:'JRPG',rpg:'RPG',escolhas:'escolhas',emocional:'aventura emocional',narrativa:'história',corrida:'corrida',luta:'luta',esporte:'esporte',plataforma:'plataforma',simulacao:'simulação',roguelike:'roguelike',estrategia:'estratégia',puzzle:'puzzle',fantasia:'fantasia',ficcao:'ficção científica',faroeste:'faroeste',misterio:'mistério',humor:'humor',historia:'história forte',acao:'ação',exploracao:'exploração',chefes:'chefes memoráveis',cidade:'cidade viva',campanha:'campanha',turnos:'combate por turnos',construcao:'construção',relaxar:'relaxar',atmosfera:'atmosfera',espaco:'espaço',cooperativo:'cooperativo',multiplayer:'multiplayer',indie:'indie',casual:'casual',familia:'pra família',velocidade:'velocidade',versus:'versus',musica:'música',ritmo:'ritmo',gestao:'gestão',repeticao:'cada tentativa conta',desafio:'desafio'};
 const POOL_CURADO=[
  ['Yakuza 0',638970,2015],['Yakuza Kiwami',834530,2016],['Like a Dragon: Infinite Wealth',2072450,2024],
  ['Saints Row IV',206420,2013],['Mafia: Definitive Edition',1030840,2020],['Grand Theft Auto V',271590,2015],
@@ -1998,6 +2016,10 @@ const POOL_CURADO=[
  ['DOOM Eternal',782330,2020],['Wolfenstein: The New Order',201810,2014],['Metro Exodus',412020,2019],
  ['Dying Light',239140,2015],['Left 4 Dead 2',550,2009],['Deep Rock Galactic',548430,2020],
  ['Terraria',105600,2011],['Vampire Survivors',1794680,2022],['Slay the Spire',646570,2019],
+ ['Rocksmith 2014',221680,2013],['Beat Saber',620980,2019],['Crypt of the NecroDancer',247080,2015],
+ ['Metal: Hellsinger',1061910,2022],['Hi-Fi Rush',1817230,2023],['Trombone Champ',1059990,2023],
+ ['Spin Rhythm XD',1058830,2023],['Muse Dash',774171,2019],['A Dance of Fire and Ice',977950,2019],
+ ['EA Sports FC 24',2195250,2023],['Rocket League',252950,2015],
 ].map(([title,id,ano])=>({game_key:'steam:'+id,steam_id:id,title,release_year:ano,
   cover_url:'https://cdn.cloudflare.steamstatic.com/steam/apps/'+id+'/library_600x900.jpg',
   backdrop_url:'https://cdn.cloudflare.steamstatic.com/steam/apps/'+id+'/header.jpg',genres:[],platforms:['PC'],developer:'',description:''}));
@@ -2017,7 +2039,7 @@ function registrarVibe(chave,keys){try{const d=JSON.parse(localStorage.getItem('
   d[chave]=[...keys,...(d[chave]||[])].slice(0,16);localStorage.setItem('beaten-vibe-v1',JSON.stringify(d));}catch(e){}}
 function pontuarSimilar(base,cand){
   const tb=tagsDe(base),tc=tagsDe(cand);let pts=0;const motivos=[];
-  const fortes=['crime','terror','soulslike','metroidvania','furtivo','hack-slash','jrpg','roguelike','super-heroi','faroeste','distopia','misterio','corrida','luta','puzzle','estrategia'];
+  const fortes=['crime','terror','soulslike','metroidvania','furtivo','hack-slash','jrpg','roguelike','super-heroi','faroeste','distopia','misterio','corrida','luta','puzzle','estrategia','musica','ritmo','esporte'];
   for(const t of tc)if(tb.has(t)){pts+=fortes.includes(t)?4:2;if(ROTULO_TAG[t])motivos.push(ROTULO_TAG[t]);}
   const fb=franquiaDoJogo(base),fc=cand.franquiaVibe||(franquiaDoJogo(cand)||{}).id;
   if(fb&&fc&&fb.id===fc){pts+=3;motivos.unshift('mesma franquia');}
@@ -2049,12 +2071,13 @@ function mesmaVibeDe(dados,mesmoJogo){
       return {g:Object.assign({},c,e||{},{motivoVibe:motivo}),p,pts,e};})
     .filter(x=>x.pts>=4)
     .sort((a,b)=>b.p-a.p);
-  const lista=[];const franquiasUsadas=new Set();
+  const lista=[];const franquiasUsadas={};
   for(const x of pontuados){
     if(lista.length>=4)break;
     const f=x.g.franquiaVibe||(franquiaDoJogo(x.g)||{}).id;
-    if(f&&franquiasUsadas.has(f)&&pontuados.length>8)continue;
-    if(f)franquiasUsadas.add(f);
+    /* até 2 da mesma franquia: vizinho reconhecível sem virar lista só dela */
+    if(f&&(franquiasUsadas[f]||0)>=2&&pontuados.length>8)continue;
+    if(f)franquiasUsadas[f]=(franquiasUsadas[f]||0)+1;
     lista.push(x.g);
   }
   vibeCache={chave:dados.game_key,lista};
