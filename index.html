@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop data-desktop-centralizado data-imagens-desktop data-fps-idiomas data-perfil-desktop data-imagens-maximas data-perfil-baixo-desktop data-qualidade-excelente>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop data-desktop-centralizado data-imagens-desktop data-fps-idiomas data-perfil-desktop data-imagens-maximas data-perfil-baixo-desktop data-qualidade-excelente data-menu-superior>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -311,9 +311,15 @@ button.platbadge{cursor:pointer}button.platbadge:active{transform:scale(.96)}
   /* coluna máxima única centrada: margens iguais dos dois lados em toda
      página e superfície, nada encostado na esquerda com vazio do outro */
   .wrap{width:100%;max-width:1180px;margin-left:auto;margin-right:auto;padding:calc(40px + env(safe-area-inset-top)) 56px 56px}
-  .topnav{display:flex;align-items:center;gap:32px;height:80px;padding:0 max(56px,calc((100vw - 1180px)/2 + 56px));border-bottom:1px solid var(--line);font-size:14px;font-weight:500;width:100%;position:sticky;top:0;z-index:45;background:rgba(11,11,15,.96);backdrop-filter:blur(12px)}
-  .topnav .brand{font-size:20px;margin-right:24px}
-  .topnav a.link{min-height:44px;display:flex;align-items:center;color:var(--dim);border-bottom:2px solid transparent;transition:color .2s,border-color .25s}
+  .topnav{display:flex;align-items:center;gap:32px;height:80px;padding:0 max(56px,calc((100vw - 1180px)/2 + 56px));border-bottom:1px solid var(--line);font-size:14px;font-weight:500;width:100%;position:sticky;top:0;z-index:55;background:rgba(11,11,15,.96);backdrop-filter:blur(12px)}
+  .topnav .brand{font-size:20px;margin-right:24px;align-self:stretch;display:flex;align-items:center;transition:color .2s}
+  .topnav .brand:hover{color:var(--amber)}
+  .topnav .avatarbtn{transition:transform .16s,box-shadow .2s}
+  .topnav .avatarbtn:hover{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--amber)}
+  .topnav .chip:hover{color:var(--text);border-color:var(--dim)}
+  .topnav .reg-btn:hover{filter:brightness(1.08)}
+  .topnav a:focus-visible,.topnav button:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:8px}
+  .topnav a.link{min-height:44px;align-self:stretch;display:flex;align-items:center;color:var(--dim);border-bottom:2px solid transparent;transition:color .2s,border-color .25s}
   .topnav a.link:hover{color:var(--text)}
   .topnav a.link.on{color:var(--text);border-bottom-color:var(--amber)}
   .topnav .sp{flex:1}
@@ -347,7 +353,8 @@ button.platbadge{cursor:pointer}button.platbadge:active{transform:scale(.96)}
   .retrocard{padding:20px 22px}
   .novalista .input{min-height:46px}
   .novalista .btn{min-height:46px;padding:0 26px}
-  .sheet{max-width:640px;margin-left:auto;margin-right:auto}
+  .sheetback{padding:100px 20px 20px}
+  .sheet{max-width:640px;margin-left:auto;margin-right:auto;max-height:calc(100dvh - 120px)}
   .toast{bottom:28px}
   .palco .band{height:360px}
   .palco .in{width:100%;max-width:1180px;margin-left:auto;margin-right:auto;padding:0 56px 64px}
@@ -780,21 +787,30 @@ function navInferior(){
   const item=(rota,icone,rotulo)=>'<a href="#" class="'+(S.rota===rota?'on':'')+'" onclick="ir(\''+rota+'\');return false"><span style="font-size:19px;line-height:1">'+icone+'</span>'+rotulo+'</a>';
   return '<nav class="tabbar"><div class="in">'+
     item('inicio','⌂','Início')+item('biblioteca','▦','Biblioteca')+
-    '<button class="plus press" onclick="abrirRegistrar()" aria-label="Registrar">+</button>'+
+    '<button class="plus press" onclick="registrarDoMenu()" aria-label="Registrar">+</button>'+
     item('topicos','✦','Tópicos')+item('perfil','◉','Perfil')+'</div></nav>';
 }
 function navSuperior(){
-  const link=(rota,rotulo)=>'<a href="#" class="link '+(S.rota===rota?'on':'')+'" onclick="ir(\''+rota+'\');return false">'+rotulo+'</a>';
+  const link=(rota,rotulo)=>'<a href="#" class="link '+(S.rota===rota?'on':'')+'"'+(S.rota===rota?' aria-current="page"':'')+' onclick="ir(\''+rota+'\');return false">'+rotulo+'</a>';
   const nome=(S.profile.display_name||'b');const inicial=nome.trim().charAt(0).toUpperCase();
   const avatar=S.profile.avatar_url?'<img src="'+esc(S.profile.avatar_url)+'" alt="">':esc(inicial);
   return '<nav class="topnav" aria-label="Principal"><a class="brand" href="#" onclick="ir(\'inicio\');return false">beaten</a>'+
     link('inicio','Início')+link('biblioteca','Biblioteca')+link('topicos','Tópicos')+link('perfil','Perfil')+
     '<span class="sp"></span>'+
     (S.user?'<button class="avatarbtn press" onclick="ir(\'perfil\')" aria-label="Perfil">'+avatar+'</button>'
-           :'<button class="chip press" onclick="abrirAuth()">Entrar</button>')+
-    '<button class="reg-btn press" onclick="abrirRegistrar()">+ Registrar</button></nav>';
+           :'<button class="chip press" onclick="entrarDoMenu()">Entrar</button>')+
+    '<button class="reg-btn press" onclick="registrarDoMenu()">+ Registrar</button></nav>';
 }
-function ir(rota){S.rota=rota;window.scrollTo(0,0);render();}
+/* menu (superior no desktop, inferior no celular) sempre fecha a folha e
+   a pagina do jogo antes de navegar: sem isso a navegacao acontecia por
+   baixo do palco aberto e o clique parecia nao voltar */
+function fecharParaNavegar(){
+  if(typeof fecharSheet==='function')fecharSheet();
+  if(typeof fecharPalco==='function')fecharPalco();
+}
+function ir(rota){fecharParaNavegar();S.rota=rota;render();window.scrollTo(0,0);}
+function registrarDoMenu(){fecharParaNavegar();abrirRegistrar();}
+function entrarDoMenu(){fecharParaNavegar();abrirAuth();}
 function render(){
   const app=$('#app');
   let corpo='';
