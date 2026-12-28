@@ -154,7 +154,7 @@ async function apiGame(id) {
     steam_id: Number(id),
     title: d.name || '',
     cover_url: capaSteam(id),
-    backdrop_url: (d.screenshots && d.screenshots[0] && d.screenshots[0].path_full) || d.header_image || fundoSteam(id),
+    backdrop_url: ((d.screenshots && (d.screenshots[1] || d.screenshots[0])) || {}).path_full || d.background_raw || d.header_image || fundoSteam(id),
     release_year: ano ? Number(ano) : null,
     genres: (d.genres || []).map(g => g.description).filter(Boolean),
     platforms: plataformas,
@@ -281,7 +281,7 @@ function apiEstimativasLote(keys) {
 // primeiro (imediata); fora dela, Steam pt-BR da DLC + relações do HLTB.
 async function detalheSteamDlc(id) {
   try {
-    const dd = await buscarJson('https://store.steampowered.com/api/appdetails?appids=' + id + '&cc=BR&l=brazilian&filters=basic,price_overview,release_date', 6 * 3600 * 1000, 3500);
+    const dd = await buscarJson('https://store.steampowered.com/api/appdetails?appids=' + id + '&cc=BR&l=brazilian&filters=basic,price_overview,release_date,screenshots', 6 * 3600 * 1000, 3500);
     const r = dd[String(id)];
     if (!r || !r.success || !r.data) return null;
     const d = r.data;
@@ -290,14 +290,51 @@ async function detalheSteamDlc(id) {
       sinopse: (d.short_description || '').replace(/<[^>]*>/g, '').trim(),
       gratis: Boolean(d.is_free),
       preco: d.price_overview ? { final: d.price_overview.final / 100, desconto: d.price_overview.discount_percent } : null,
-      imagem: d.header_image || null,
+      imagem: ((d.screenshots && (d.screenshots[1] || d.screenshots[0])) || {}).path_full || d.background_raw || d.header_image || null,
       ano: d.release_date && d.release_date.date ? (String(d.release_date.date).match(/(19|20)\d{2}/) || [null])[0] : null
     };
   } catch { return null; }
 }
+async function detalheSteamDlcPorNome(steamId, nome) {
+  const base = await buscarJson('https://store.steampowered.com/api/appdetails?appids=' + steamId + '&cc=BR&l=brazilian&filters=basic,dlc', 6 * 3600 * 1000, 3500);
+  const ids = (base[String(steamId)] && base[String(steamId)].data && base[String(steamId)].data.dlc) || [];
+  const detalhes = await Promise.all(ids.slice(0, 16).map(async id => {
+    const det = await detalheSteamDlc(id);
+    return det ? Object.assign({ id }, det) : null;
+  }));
+  const alvo = normTitulo(nome);
+  return detalhes.filter(Boolean)
+    .filter(d => !/bundle|soundtrack|trilha sonora|artbook|art book|season pass|passe de temporada/i.test(d.nomeSteam || ''))
+    .filter(d => { const n = normTitulo(d.nomeSteam || ''); return n === alvo || n.endsWith(' ' + alvo) || n.includes(alvo); })
+    .sort((a, b) => (a.nomeSteam || '').length - (b.nomeSteam || '').length)[0] || null;
+}
 async function apiDlc(jogo, nome, gameKey, steamId) {
   const chaveBase = (gameKey || '') + '|' + normTitulo(nome);
-  if (DLCS[chaveBase]) return Object.assign({ nome, jogo }, DLCS[chaveBase]);
+  if (DLCS[chaveBase]) {
+    const base = Object.assign({ nome, jogo }, DLCS[chaveBase]);
+    const fraca = !base.imagem || /header\.jpg|capsule_\d+x\d+|\d+px-/.test(base.imagem);
+    if (fraca && steamId) {
+      const chaveImg = 'dlc-img:' + steamId + '|' + normTitulo(nome);
+      const hitImg = cache.get(chaveImg);
+      if (hitImg && Date.now() - hitImg.t < 7 * 24 * 3600 * 1000) {
+        if (hitImg.v) base.imagem = hitImg.v;
+        return base;
+      }
+      try {
+        // a URL da imagem da base ja traz o id da DLC na Steam: direto nela,
+        // sem depender do nome casar (nome vem traduzido, ex.: Caminhos Distintos)
+        const idNaImagem = (String(base.imagem || '').match(/apps\/(\d+)\//) || [])[1];
+        const busca = idNaImagem && idNaImagem !== String(steamId)
+          ? detalheSteamDlc(idNaImagem) : detalheSteamDlcPorNome(steamId, nome);
+        const det = await Promise.race([busca,
+          new Promise(r => setTimeout(() => r(null), 3000))]);
+        const img = det && det.imagem && !/header\.jpg/.test(det.imagem) ? det.imagem : null;
+        cache.set(chaveImg, { t: Date.now(), v: img });
+        if (img) base.imagem = img;
+      } catch {}
+    }
+    return base;
+  }
   const chaveCache = 'dlc:' + normTitulo(jogo) + '|' + normTitulo(nome);
   const hit = cache.get(chaveCache);
   if (hit && Date.now() - hit.t < 7 * 24 * 3600 * 1000) return hit.v;

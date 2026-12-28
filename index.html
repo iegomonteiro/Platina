@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop data-desktop-centralizado data-imagens-desktop data-fps-idiomas data-perfil-desktop data-imagens-maximas data-perfil-baixo-desktop>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop data-desktop-centralizado data-imagens-desktop data-fps-idiomas data-perfil-desktop data-imagens-maximas data-perfil-baixo-desktop data-qualidade-excelente>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -191,7 +191,7 @@ textarea.input{padding:12px 14px;min-height:84px;resize:vertical}
 .toast button{color:var(--amber);font-weight:700;flex:none}
 .palco{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;animation:fadeIn .25s}
 .palco .band{position:relative;height:288px;overflow:hidden}
-.palco .band img{width:100%;height:100%;object-fit:cover;object-position:center 35%;opacity:.68;filter:blur(2.5px);transform:scale(1.05)}
+.palco .band img{width:100%;height:100%;object-fit:cover;object-position:center 35%;opacity:.92}
 .palco .band.vertical img{filter:blur(20px) brightness(.55) saturate(1.2);opacity:.9;transform:scale(1.2)}
 .palco .band .grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,15,.25),var(--bg))}
 .palco .close{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);color:#fff;font-size:17px;z-index:3}
@@ -540,9 +540,10 @@ async function buscarCatalogo(q){
   return resultados;
 }
 async function detalhesJogo(g){
-  if(!g||!g.steam_id||(g.genres&&g.genres.length))return g;
+  const id=steamIdDe(g);
+  if(!g||!id)return g;
   try{
-    const r=await fetch('/api/game?id='+g.steam_id);
+    const r=await fetch('/api/game?id='+id);
     if(r.ok){const d=await r.json();return Object.assign({},g,d);}
   }catch(e){}
   return g;
@@ -602,6 +603,38 @@ async function recomendacoes(){
 </script>
 <script>
 /* ---------- componentes ---------- */
+/* Qualidade excelente: entrada salva nao guarda steam_id (a tabela nao tem a
+   coluna), entao ele sai da game_key. Sem isso a troca do header.jpg
+   (460x215) pelo screenshot 1920 nunca disparava e o heroi/banda ficavam
+   borrados. Capa que e header largo nunca vira recorte vertical borrado. */
+function steamIdDe(g){
+  if(!g)return null;
+  if(g.steam_id)return Number(g.steam_id);
+  const m=String(g.game_key||'').match(/^steam:(\d+)$/);
+  return m?Number(m[1]):null;
+}
+const ARTES_EXCELENTES={
+  // Control Resonant: sem capa vertical na Steam (library_600x900 da 404) e o
+  // header e 460x215. Capa e fundo saem de screenshots oficiais 1920x1080
+  // da pagina da Steam, diferentes entre si. Medido em 28/12/2026.
+  'steam:3669870':{
+    capa:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/422f3eed36d3033c4b0f4fde485c29b980e49454/ss_422f3eed36d3033c4b0f4fde485c29b980e49454.1920x1080.jpg',
+    fundo:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/1366631b5a4a1c776e715453f82cf74a7a485522/ss_1366631b5a4a1c776e715453f82cf74a7a485522.1920x1080.jpg'}
+};
+const ehHeaderLargo=u=>/header\.jpg|capsule_\d+x\d+\.jpg/i.test(u||'');
+function capaDe(g){
+  if(!g)return '';
+  const arte=ARTES_EXCELENTES[g.game_key];
+  if(arte)return arte.capa;
+  if(ehHeaderLargo(g.cover_url)&&g.backdrop_url&&!ehHeaderLargo(g.backdrop_url))return g.backdrop_url;
+  return g.cover_url||'';
+}
+function fundoDe(g){
+  if(!g)return '';
+  const arte=ARTES_EXCELENTES[g.game_key];
+  if(arte)return arte.fundo;
+  return g.backdrop_url||'';
+}
 function capaLeve(url,largura,qualidade){
   // Miniatura de verdade: grade no iPhone tem ~110px CSS, 200px webp q55 basta
   // (~6KB contra ~23KB do 360 q padrao e ~50KB do original Steam 600x900).
@@ -610,13 +643,13 @@ function capaLeve(url,largura,qualidade){
   if(!url||/^data:/.test(url))return url;
   const w=Math.min(largura||200,1200);
   const limpa=String(url).replace(/^https?:\/\//,'').split('?')[0];
-  return 'https://wsrv.nl/?url=ssl:'+limpa+'&w='+w+'&h='+Math.round(w*4/3)+'&fit=cover&we&output=webp&q='+(qualidade||55);
+  return 'https://wsrv.nl/?url=ssl:'+limpa+'&w='+w+'&h='+Math.round(w*4/3)+'&fit=cover&a=attention&we&output=webp&q='+(qualidade||55);
 }
 function arteLarga(url,largura){
   // Arte horizontal (heroi/banda): recorte LARGO, nunca o vertical da capa (ampliava e borrava: "TROL NANT").
   // Desktop exibe ~1068px (herói) até a largura da tela (banda): 720px q60
   // esticava e borrava. Agora srcset 720/1280/1920 q82, celular fica no leve.
-  if(/(steamstatic\.com|upload\.wikimedia\.org)/.test(url)&&!/^data:/.test(url)){
+  if(/^https?:\/\//.test(url)){
     const w=largura||720;
     const limpa=url.replace(/^https?:\/\//,'').split('?')[0];
     return 'https://wsrv.nl/?url=ssl:'+limpa+'&w='+w+'&h='+Math.round(w*0.36)+'&fit=cover&a=attention&we&output=webp&q=92';
@@ -624,11 +657,11 @@ function arteLarga(url,largura){
   return url;
 }
 function arteSrcset(url){
-  if(!/(steamstatic\.com|upload\.wikimedia\.org)/.test(url)||/^data:/.test(url))return '';
+  if(!/^https?:\/\//.test(url))return '';
   return ' srcset="'+esc(arteLarga(url,720))+' 720w, '+esc(arteLarga(url,1280))+' 1280w, '+esc(arteLarga(url,1920))+' 1920w, '+esc(arteLarga(url,2560))+' 2560w" sizes="(min-width:900px) 1920px, 100vw"';
 }
 function fundoVertical(g){
-  const fundo=g.backdrop_url||'',capa=g.cover_url||'';
+  const fundo=fundoDe(g),capa=capaDe(g);
   if(/library_600x900|portrait/i.test(fundo))return true;
   return !fundo||(fundo===capa&&!/header|capsule|hero|screenshot/i.test(capa));
 }
@@ -662,17 +695,17 @@ function heroiHtml(heroi){
     '<div class="t">'+esc(heroi.title)+'</div>'+
     '<div class="s">'+esc([heroi.hours!=null?fmtHoras(heroi.hours)+' jogadas':'',heroi.played_where].filter(Boolean).join(' · ')||'Boa sessão')+'</div></span>';
   const abrir='onpointerdown="prefetchPalco(\''+esc(heroi.game_key)+'\')" onclick="abrirPalco(\''+esc(heroi.game_key)+'\')"';
-  if(fundoVertical(heroi)&&heroi.cover_url){
+  if(fundoVertical(heroi)&&capaDe(heroi)){
     return '<button class="hero vertical press rise" '+abrir+'>'+
-      '<img class="bgblur" src="'+esc(capaLeve(heroi.cover_url,240))+'" alt="" fetchpriority="high" loading="eager" decoding="async" onerror="this.remove()">'+
-      '<img class="capalado" src="'+esc(capaLeve(heroi.cover_url,240))+'" srcset="'+esc(capaLeve(heroi.cover_url,240))+' 240w, '+esc(capaLeve(heroi.cover_url,480,92))+' 480w, '+esc(capaLeve(heroi.cover_url,900,92))+' 900w" sizes="(min-width:900px) 720px, 104px" alt="" fetchpriority="high" loading="eager" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(heroi.cover_url)+'\'}else this.remove()">'+info+'</button>';
+      '<img class="bgblur" src="'+esc(capaLeve(capaDe(heroi),240))+'" alt="" fetchpriority="high" loading="eager" decoding="async" onerror="this.remove()">'+
+      '<img class="capalado" src="'+esc(capaLeve(capaDe(heroi),240))+'" srcset="'+esc(capaLeve(capaDe(heroi),240))+' 240w, '+esc(capaLeve(capaDe(heroi),480,92))+' 480w, '+esc(capaLeve(capaDe(heroi),900,92))+' 900w" sizes="(min-width:900px) 720px, 104px" alt="" fetchpriority="high" loading="eager" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(capaDe(heroi))+'\'}else this.remove()">'+info+'</button>';
   }
-  const arte=heroi.backdrop_url||heroi.cover_url;
+  const arte=fundoDe(heroi)||capaDe(heroi);
   return '<button class="hero press rise" '+abrir+'>'+
-    (arte?'<img class="hero-arte" data-steam="'+(heroi.steam_id||'')+'" data-chave="'+esc(heroi.game_key)+'" src="'+esc(arteLarga(arte))+'"'+arteSrcset(arte)+' alt="" fetchpriority="high" loading="eager" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(arte)+'\'}else this.remove()">':'<div style="height:176px;background:linear-gradient(160deg,#26262f,#121218)"></div>')+info+'</button>';
+    (arte?'<img class="hero-arte" data-steam="'+(steamIdDe(heroi)||'')+'" data-chave="'+esc(heroi.game_key)+'" src="'+esc(arteLarga(arte))+'"'+arteSrcset(arte)+' alt="" fetchpriority="high" loading="eager" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(arte)+'\'}else this.remove()">':'<div style="height:176px;background:linear-gradient(160deg,#26262f,#121218)"></div>')+info+'</button>';
 }
 function bandaHtml(dados){
-  const arte=dados.backdrop_url||dados.cover_url;
+  const arte=fundoDe(dados)||capaDe(dados);
   const vertical=fundoVertical(dados);
   return '<div class="band'+(vertical?' vertical':'')+'">'+(arte?'<img src="'+esc(vertical?capaLeve(arte,320):arteLarga(arte))+'"'+(vertical?' srcset="'+esc(capaLeve(arte,320))+' 320w, '+esc(capaLeve(arte,720,92))+' 720w, '+esc(capaLeve(arte,1200,92))+' 1200w" sizes="(min-width:900px) 1200px, 100vw"':arteSrcset(arte))+' alt="" fetchpriority="high" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(arte)+'\'}else this.remove()">':'')+
     '<span class="grad"></span><div class="grab" aria-hidden="true" style="position:absolute;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:40px;height:4px;border-radius:99px;background:rgba(255,255,255,.45);z-index:3"></div><button class="close press" onclick="fecharPalco()" aria-label="Voltar">✕</button></div>';
@@ -685,15 +718,16 @@ function capaFalhou(img){
 function capaHtml(g,extra,opts){
   opts=opts||{};
   const fb='<span class="fallback">'+esc(g.title)+'</span>';
-  if(!g.cover_url)return '<span class="cover">'+fb+(extra||'')+'</span>';
-  const reserva=g.backdrop_url&&g.backdrop_url!==g.cover_url?esc(g.backdrop_url):'';
-  const leve=capaLeve(g.cover_url,opts.largura||200);
-  const srcset=/^data:/.test(g.cover_url)?'':' srcset="'+esc(leve)+' 200w, '+esc(capaLeve(g.cover_url,360,92))+' 360w, '+esc(capaLeve(g.cover_url,600,92))+' 600w, '+esc(capaLeve(g.cover_url,900,92))+' 900w, '+esc(capaLeve(g.cover_url,1200,92))+' 1200w" sizes="(min-width:900px) 900px, 33vw"';
+  const capa=capaDe(g);
+  if(!capa)return '<span class="cover">'+fb+(extra||'')+'</span>';
+  const reserva=fundoDe(g)&&fundoDe(g)!==capa?esc(fundoDe(g)):'';
+  const leve=capaLeve(capa,opts.largura||200);
+  const srcset=/^data:/.test(capa)?'':' srcset="'+esc(leve)+' 200w, '+esc(capaLeve(capa,360,92))+' 360w, '+esc(capaLeve(capa,600,92))+' 600w, '+esc(capaLeve(capa,900,92))+' 900w, '+esc(capaLeve(capa,1200,92))+' 1200w" sizes="(min-width:900px) 900px, 33vw"';
   const prio=opts.prioridade?' fetchpriority="high" loading="eager"':' loading="lazy"';
   // Sem título atrás da capa: o fallback só aparece se a imagem falhar de verdade.
   return '<span class="cover"><img width="240" height="320" src="'+esc(leve)+'"'+srcset+' alt="" data-titulo="'+esc(g.title)+'"'+prio+' decoding="async"'+
     ' onload="this.classList.add(\'ok\')"'+
-    ' onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(g.cover_url)+'\' }'+
+    ' onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(capa)+'\' }'+
     (reserva?'else if(!this.dataset.r2){this.dataset.r2=1;this.src=\''+reserva+'\'}':'')+
     'else{capaFalhou(this)}">'+(extra||'')+'</span>';
 }
@@ -1456,7 +1490,7 @@ function prefetchPalco(gameKey){
     S.recs.find(r=>r.game_key===gameKey)||Object.values(S.topicosCache).flat().find(r=>r.game_key===gameKey);
   if(!g)return;
   buscarEstimativa(g);
-  if(g.steam_id&&!(g.genres&&g.genres.length))
+  if(steamIdDe(g)&&!(g.genres&&g.genres.length))
     detalhesJogo(g).then(d=>{if(d&&d!==g)catalogoPorChave[gameKey]=d;});
 }
 function prefetchPrioritarios(){
@@ -1589,13 +1623,13 @@ async function abrirPalco(gameKey){
   const precisaEst=S.estimativas[gameKey]===undefined;
   const precisaMeta=S.metacritic[gameKey]===undefined&&!g.metacritic;
   const precisaSin=!S.sinopses[gameKey];
-  const precisaDet=Boolean(g.steam_id&&!(g.genres&&g.genres.length));
+  const precisaDet=Boolean(steamIdDe(g)&&(!(g.genres&&g.genres.length)||ehHeaderLargo(g.backdrop_url)||ehHeaderLargo(g.cover_url)||!g.backdrop_url));
   if(!precisaEst&&!precisaDet&&!precisaMeta&&!precisaSin)return;
   /* uma chamada combinada: estimativa/DLC/modos da base na hora + detalhes se vierem */
   try{
     const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),4500);
     const r=await fetch('/api/palco?q='+encodeURIComponent(g.title)+'&key='+encodeURIComponent(gameKey)+
-      '&ano='+(g.release_year||'')+'&id='+(g.steam_id||''),{signal:ctrl.signal});
+      '&ano='+(g.release_year||'')+'&id='+(steamIdDe(g)||''),{signal:ctrl.signal});
     clearTimeout(timer);
     if(r.ok){
       const d=await r.json();
@@ -1604,7 +1638,8 @@ async function abrirPalco(gameKey){
       if(d.sinopse)guardarSinopse(gameKey,d.sinopse);
       if(d.jogo){catalogoPorChave[gameKey]=d.jogo;
         if(S.palco&&S.palco.game_key===gameKey){const ent=entradaDe(gameKey)||{};S.palco=Object.assign({},d.jogo,ent);
-          if(d.jogo.backdrop_url&&(!ent.backdrop_url||ent.backdrop_url===ent.cover_url||/header\.jpg/.test(ent.backdrop_url)))S.palco.backdrop_url=d.jogo.backdrop_url;
+          if(d.jogo.backdrop_url&&(!ent.backdrop_url||ent.backdrop_url===ent.cover_url||ehHeaderLargo(ent.backdrop_url)))S.palco.backdrop_url=d.jogo.backdrop_url;
+          if(d.jogo.cover_url&&ehHeaderLargo(ent.cover_url)&&!ehHeaderLargo(d.jogo.cover_url))S.palco.cover_url=d.jogo.cover_url;
           if(d.jogo.description&&!ent.description)S.palco.description=d.jogo.description;}}
       if(S.palco&&S.palco.game_key===gameKey)renderPalco();
       if((d.jogo||!precisaDet)&&S.metacritic[gameKey]!==undefined)return;
@@ -1614,7 +1649,10 @@ async function abrirPalco(gameKey){
   if(precisaEst)buscarEstimativa(g).then(()=>{if(S.palco&&S.palco.game_key===gameKey)renderPalco();});
   if(precisaDet){
     const detalhado=await detalhesJogo(g);
-    if(detalhado&&detalhado!==g){catalogoPorChave[gameKey]=detalhado;if(S.palco&&S.palco.game_key===gameKey){S.palco=Object.assign({},detalhado,entradaDe(gameKey)||{});renderPalco();}}
+    if(detalhado&&detalhado!==g){catalogoPorChave[gameKey]=detalhado;if(S.palco&&S.palco.game_key===gameKey){const ent=entradaDe(gameKey)||{};S.palco=Object.assign({},detalhado,ent);
+      if(detalhado.backdrop_url&&ehHeaderLargo(ent.backdrop_url))S.palco.backdrop_url=detalhado.backdrop_url;
+      if(detalhado.cover_url&&ehHeaderLargo(ent.cover_url)&&!ehHeaderLargo(detalhado.cover_url))S.palco.cover_url=detalhado.cover_url;
+      renderPalco();}}
   }
 }
 let palcoAberto=false;
@@ -1775,7 +1813,7 @@ function abrirFranquia(id){
     const chave=j.chave||(e?e.game_key:'manual:'+slug(j.titulo));
     const selo=e?'<span class="selo '+e.status+'">'+STATUS[e.status]+(e.rating!=null?' · '+fmtNota(e.rating):'')+'</span>':'';
     return '<div class="cell"><button class="covercard press" onclick="fecharSheet();abrirPalco(\''+esc(chave)+'\')">'+
-      capaHtml({title:j.titulo,cover_url:(e&&e.cover_url)||j.capa||''},'',{prioridade:idxJ<9})+
+      capaHtml({title:j.titulo,game_key:j.chave||'',cover_url:(e&&e.cover_url)||j.capa||'',backdrop_url:(e&&e.backdrop_url)||''},'',{prioridade:idxJ<9})+
       '<span class="ctitle">'+esc(j.titulo)+'</span><span class="cmeta">'+(j.ano||'')+'</span></button>'+selo+'</div>';
   }).join('');
   h+='</div>';
@@ -1949,6 +1987,8 @@ function renderPalco(){
   const g=S.palco;if(!g)return;
   const e=entradaDe(g.game_key);
   const dados=Object.assign({},g,e||{});
+  if(g.backdrop_url&&ehHeaderLargo(dados.backdrop_url)&&!ehHeaderLargo(g.backdrop_url))dados.backdrop_url=g.backdrop_url;
+  if(g.cover_url&&ehHeaderLargo(dados.cover_url)&&!ehHeaderLargo(g.cover_url))dados.cover_url=g.cover_url;
   const sessoes=S.sessions.filter(s=>(e&&s.entry_id===e.id)||s.entry_key===g.game_key);
   const nasListas=S.lists.filter(l=>S.listItems.some(i=>i.list_id===l.id&&i.game_key===g.game_key));
   const mesmaVibe=mesmaVibeDe(dados,mesmoJogo);
@@ -1956,7 +1996,7 @@ function renderPalco(){
   div.innerHTML=
     bandaHtml(dados)+
     '<div class="in"><div class="toprow">'+
-      '<span class="pcover">'+(dados.cover_url?'<img src="'+esc(capaLeve(dados.cover_url,280))+'" srcset="'+esc(capaLeve(dados.cover_url,280))+' 280w, '+esc(capaLeve(dados.cover_url,600,92))+' 600w, '+esc(capaLeve(dados.cover_url,900,92))+' 900w, '+esc(capaLeve(dados.cover_url,1200,92))+' 1200w" sizes="(min-width:900px) 900px, 118px" alt="" fetchpriority="high" decoding="async" onload="this.classList.add(\'ok\')" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(dados.cover_url)+'\'}else this.remove()">':'<span class="fallback">'+esc(dados.title)+'</span>')+'</span>'+
+      '<span class="pcover">'+(capaDe(dados)?'<img src="'+esc(capaLeve(capaDe(dados),280))+'" srcset="'+esc(capaLeve(capaDe(dados),280))+' 280w, '+esc(capaLeve(capaDe(dados),600,92))+' 600w, '+esc(capaLeve(capaDe(dados),900,92))+' 900w, '+esc(capaLeve(capaDe(dados),1200,92))+' 1200w" sizes="(min-width:900px) 900px, 118px" alt="" fetchpriority="high" decoding="async" onload="this.classList.add(\'ok\')" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(capaDe(dados))+'\'}else this.remove()">':'<span class="fallback">'+esc(dados.title)+'</span>')+'</span>'+
       '<span style="flex:1;min-width:0;padding-bottom:4px"><h1>'+esc(dados.title)+'</h1>'+
       '<div class="muted small" style="margin-top:6px">'+esc([dados.release_year,(dados.genres||[]).join(', ')].filter(Boolean).join(' · '))+'</div>'+
       ((dados.platforms||[]).length||dados.developer?'<div class="muted small">'+esc([dados.developer,(dados.platforms||[]).join(' · ')].filter(Boolean).join(' · '))+'</div>':'')+
@@ -2099,7 +2139,7 @@ function buscarDlc(nome){
     try{
       const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),6000);
       const r=await fetch('/api/dlc?q='+encodeURIComponent(g.title)+'&dlc='+encodeURIComponent(nome)+
-        '&key='+encodeURIComponent(g.game_key)+'&id='+(g.steam_id||''),{signal:ctrl.signal});
+        '&key='+encodeURIComponent(g.game_key)+'&id='+(steamIdDe(g)||''),{signal:ctrl.signal});
       clearTimeout(timer);
       const v=r.ok?await r.json():null;
       if(v){cache[chave]={t:Date.now(),v};try{localStorage.setItem('beaten-dlc-v1',JSON.stringify(cache));}catch(e){}}
