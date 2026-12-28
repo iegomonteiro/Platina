@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -286,6 +286,44 @@ button.platbadge{cursor:pointer}button.platbadge:active{transform:scale(.96)}
 .platpick .platbadge.on{background:rgba(245,184,61,.16);border-color:rgba(245,184,61,.55);color:var(--amber);font-weight:700}
 .zerado-acoes{display:flex;gap:10px;margin-top:22px}
 .zerado-acoes .btn{flex:1}
+
+/* desktop de verdade, padrão CENA: menu em cima, conteúdo centrado numa
+   largura máxima única, sem menu inferior de celular (≥900px) */
+.topnav{display:none}
+@media(min-width:900px){
+  .tabbar{display:none}
+  .wrap{max-width:1180px;padding:calc(40px + env(safe-area-inset-top)) 56px 56px}
+  .topnav{display:flex;align-items:center;gap:32px;height:80px;padding:0 56px;border-bottom:1px solid var(--line);font-size:14px;font-weight:500;max-width:1180px;margin:0 auto}
+  .topnav .brand{font-size:20px;margin-right:24px}
+  .topnav a.link{min-height:44px;display:flex;align-items:center;color:var(--dim);border-bottom:2px solid transparent;transition:color .2s,border-color .25s}
+  .topnav a.link:hover{color:var(--text)}
+  .topnav a.link.on{color:var(--text);border-bottom-color:var(--amber)}
+  .topnav .sp{flex:1}
+  .topnav .reg-btn{min-height:44px;padding:0 22px;border-radius:12px;background:var(--amber);color:var(--on-amber);font-weight:700;display:flex;align-items:center;transition:transform .16s}
+  .topnav .reg-btn:active{transform:scale(.96)}
+  .head-home{display:none}
+  .head .brand{font-size:24px}
+  .head .avatarbtn,.head .chip{display:none}
+  .phrase{font-size:20px;max-width:720px;margin-top:8px}
+  .hero,.hero img,.hero .bgblur{height:320px}
+  .hero .t{font-size:24px}
+  .grid3{grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 18px}
+  .grid4{grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 18px}
+  .searchbar{max-width:640px}
+  .banner{height:200px;margin:0 -56px}
+  .sheet{max-width:640px}
+  .toast{bottom:28px}
+  .palco .band{height:360px}
+  .palco .in{max-width:880px;padding:0 24px 64px}
+  .palco .toprow{margin-top:-128px;gap:24px}
+  .palco .pcover{width:160px}
+  .palco h1{font-size:36px}
+  .palco .close{top:20px;right:24px;width:40px;height:40px}
+  .actgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .nextcard,.rowline{max-width:720px}
+}
+@media(min-width:1050px){.grid3{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:900px) and (max-width:1120px){.topnav{gap:18px;padding:0 32px}.topnav .brand{margin-right:0}.wrap{padding-left:32px;padding-right:32px}.banner{margin:0 -32px}}
 </style>
 </head>
 <body>
@@ -629,7 +667,7 @@ function cabecalho(titulo){
   const nome=(S.profile.display_name||(S.user?'':'beaten'));
   const inicial=(nome||'b').trim().charAt(0).toUpperCase();
   const avatar=S.profile.avatar_url?'<img src="'+esc(S.profile.avatar_url)+'" alt="">':esc(inicial);
-  return '<div class="head"><span class="brand">'+esc(titulo)+'</span><span class="sp"></span>'+
+  return '<div class="head'+(titulo==='beaten'?' head-home':'')+'"><span class="brand">'+esc(titulo)+'</span><span class="sp"></span>'+
     (S.user?'<button class="avatarbtn press" onclick="ir(\'perfil\')" aria-label="Perfil">'+avatar+'</button>'
            :'<button class="chip press" onclick="abrirAuth()">Entrar</button>')+'</div>';
 }
@@ -640,6 +678,17 @@ function navInferior(){
     '<button class="plus press" onclick="abrirRegistrar()" aria-label="Registrar">+</button>'+
     item('topicos','✦','Tópicos')+item('perfil','◉','Perfil')+'</div></nav>';
 }
+function navSuperior(){
+  const link=(rota,rotulo)=>'<a href="#" class="link '+(S.rota===rota?'on':'')+'" onclick="ir(\''+rota+'\');return false">'+rotulo+'</a>';
+  const nome=(S.profile.display_name||'b');const inicial=nome.trim().charAt(0).toUpperCase();
+  const avatar=S.profile.avatar_url?'<img src="'+esc(S.profile.avatar_url)+'" alt="">':esc(inicial);
+  return '<nav class="topnav" aria-label="Principal"><a class="brand" href="#" onclick="ir(\'inicio\');return false">beaten</a>'+
+    link('inicio','Início')+link('biblioteca','Biblioteca')+link('topicos','Tópicos')+link('perfil','Perfil')+
+    '<span class="sp"></span>'+
+    (S.user?'<button class="avatarbtn press" onclick="ir(\'perfil\')" aria-label="Perfil">'+avatar+'</button>'
+           :'<button class="chip press" onclick="abrirAuth()">Entrar</button>')+
+    '<button class="reg-btn press" onclick="abrirRegistrar()">+ Registrar</button></nav>';
+}
 function ir(rota){S.rota=rota;window.scrollTo(0,0);render();}
 function render(){
   const app=$('#app');
@@ -649,7 +698,7 @@ function render(){
   else if(S.rota==='biblioteca')corpo=viewBiblioteca();
   else if(S.rota==='topicos')corpo=viewTopicos();
   else if(S.rota==='perfil')corpo=viewPerfil();
-  app.innerHTML=corpo+navInferior();
+  app.innerHTML=navSuperior()+corpo+navInferior();
   if(S.rota==='topicos')carregarTopico(S.topicoAberto);
   if(S.rota==='perfil')buscarEstimativasPerfil();
 }
@@ -919,11 +968,11 @@ function destravarCorpo(){
 }
 const ARRASTO_LIMIAR=110;
 function ligarArrastoFechar(el,fechar){
-  let ativo=false,assumiu=false,x0=0,y0=0,dy=0,pontos=[],daAlca=false;
+  let ativo=false,assumiu=false,x0=0,y0=0,dy=0,pontos=[],daAlca=false,pid=null;
   const interativo=t=>t.closest&&t.closest('input,textarea,select,button,a,[contenteditable]');
   function comecar(x,y,alvo){
     daAlca=!!(alvo.closest&&alvo.closest('.grab-zone,.band'));
-    if(!daAlca&&interativo(alvo))return;
+    if(interativo(alvo))return;
     ativo=true;assumiu=false;x0=x;y0=y;dy=0;pontos=[[performance.now(),y]];
   }
   function mover(x,y,ev){
@@ -932,7 +981,7 @@ function ligarArrastoFechar(el,fechar){
     if(!assumiu){
       if(ddy<8||ddy<Math.abs(ddx))return;
       if(!daAlca&&el.scrollTop>0){ativo=false;return;}
-      assumiu=true;el.classList.remove('voltando');el.classList.add('arrastando');
+      assumiu=true;el.classList.remove('voltando');el.classList.add('arrastando');if(pid!=null&&el.setPointerCapture)try{el.setPointerCapture(pid);}catch(_){}
     }
     if(ev&&ev.cancelable)ev.preventDefault();
     dy=Math.max(0,ddy);
@@ -952,8 +1001,7 @@ function ligarArrastoFechar(el,fechar){
   }
   el.addEventListener('pointerdown',e=>{
     if(e.pointerType==='touch')return;
-    comecar(e.clientX,e.clientY,e.target);
-    if(ativo&&el.setPointerCapture)try{el.setPointerCapture(e.pointerId);}catch(_){}
+    pid=e.pointerId;comecar(e.clientX,e.clientY,e.target);
   });
   el.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')mover(e.clientX,e.clientY,e);});
   el.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')soltar();});
@@ -1805,6 +1853,7 @@ function renderPalco(){
   div.scrollTop=scrollPalco;
   if(!palcoAberto){palcoAberto=true;travarCorpo();}
   ligarArrastoFechar(div,fecharPalcoAnimado);
+  div.addEventListener('click',e=>{if(window.innerWidth>=900&&e.target===div)fecharPalco();});
 }
 function secaoHorasHtml(g){
   const est=estimativaDe(g);
@@ -2200,7 +2249,7 @@ async function iniciar(){
   S.recs=await recomendacoes();S.recsCarregando=false;
   if(S.rota==='inicio')render();
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){fecharSheet();fecharPalco();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#overlay').innerHTML)fecharSheet();else fecharPalco();}});
 iniciar();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
