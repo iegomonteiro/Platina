@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop data-desktop-centralizado data-imagens-desktop>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop data-desktop-centralizado data-imagens-desktop data-fps-idiomas>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -250,6 +250,19 @@ button.platbadge{cursor:pointer}button.platbadge:active{transform:scale(.96)}
 .pcspec .v{flex:1;min-width:0;font-size:14px;font-weight:500}
 .metabadge{display:inline-flex;align-items:center;gap:7px;margin-top:9px;height:28px;padding:0 10px 0 4px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--soft);font-size:12px;font-weight:600;text-decoration:none}.metabadge .nota{min-width:24px;height:20px;padding:0 5px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800}.metabadge .nota.verde{background:#2e9e4f}.metabadge .nota.amarelo{background:#d9a514;color:#1c1602}.metabadge .nota.vermelho{background:#d64541}.metabadge:active{transform:scale(.97)}
 .platbadge.minha{border-color:rgba(245,184,61,.6);color:var(--amber);background:rgba(245,184,61,.1)}
+.platbadge .chev{color:var(--dim);font-weight:500;margin-left:1px}
+.platbadge.minha .chev{color:rgba(245,184,61,.65)}
+/* folha da plataforma: fps, legenda e dublagem em linhas compactas */
+.platinfo{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.platinfo .linha{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line)}
+.platinfo .linha:last-child{border-bottom:0}
+.platinfo .ic{width:34px;height:34px;border-radius:50%;background:var(--surface2);display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--amber)}
+.platinfo .ic svg{width:17px;height:17px}
+.platinfo .rot{flex:1;min-width:0;font-size:13px;color:var(--dim);font-weight:600}
+.platinfo .val{font-size:14px;font-weight:700;text-align:right;min-width:0}
+.platinfo .val.sim{color:var(--mint)}
+.platinfo .val.nao{color:var(--soft)}
+.platinfo .val.sem{color:var(--dim);font-weight:500;font-size:13px}
 .franqstrip{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px 10px 10px;margin-top:16px}
 .franqstrip img{width:34px;height:46px;object-fit:cover;border-radius:7px;flex:none;background:var(--surface2)}
 .franqstrip .t{flex:1;min-width:0}
@@ -1628,8 +1641,81 @@ function secaoPlataformasJogoHtml(g){
   if(!ids.length)return FRANQ?'':'<h2 class="sec-title">Onde jogar</h2><div class="skel" style="height:30px;width:55%"></div>';
   const minhas=S.profile.plataformas||[];
   return '<h2 class="sec-title">Onde jogar</h2><div class="platrow" style="margin-top:0">'+
-    ids.map(id=>'<span class="platbadge'+(minhas.includes(id)?' minha':'')+'"'+(minhas.includes(id)?' title="Você tem essa plataforma"':'')+'>'+
-      iconePlataforma(PLAT_MAP[id].fam)+esc(PLAT_MAP[id].nome)+(minhas.includes(id)?' ✓':'')+'</span>').join('')+'</div>';
+    ids.map(id=>'<button class="platbadge press'+(minhas.includes(id)?' minha':'')+'" onclick="abrirPlataforma(\''+id+'\')" aria-label="Ver fps, legenda e dublagem no '+esc(PLAT_MAP[id].nome)+'">'+
+      iconePlataforma(PLAT_MAP[id].fam)+esc(PLAT_MAP[id].nome)+(minhas.includes(id)?' ✓':'')+'<span class="chev">›</span></button>').join('')+'</div>'+
+    '<p class="muted tiny" style="margin-top:8px">Toque numa plataforma pra ver fps, legenda e dublagem.</p>';
+}
+
+/* fps + legenda/dublagem PT-BR por plataforma: base pesquisada dos jogos
+   do dono; fora dela, idioma do PC vem da Steam ao vivo e o resto é
+   "sem dado confirmado" honesto, nunca chute. */
+let FPSIDI=null,fpsIdiEmVoo=null;
+function carregarFpsIdiomas(){
+  if(FPSIDI)return Promise.resolve(FPSIDI);
+  if(fpsIdiEmVoo)return fpsIdiEmVoo;
+  fpsIdiEmVoo=fetch('/fps-idiomas.json').then(r=>r.ok?r.json():null)
+    .then(d=>{FPSIDI=d&&d.porChave?d:{porChave:{}};return FPSIDI;})
+    .catch(()=>{FPSIDI={porChave:{}};return FPSIDI;});
+  return fpsIdiEmVoo;
+}
+const ICONE_PLAT={
+ fps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a8 8 0 1 1 16 0"/><path d="M12 14l4.5-4.5"/><path d="M2.5 19h19"/></svg>',
+ legenda:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h4M13 12h4M7 15.5h7"/></svg>',
+ dublagem:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>'};
+function fmtFps(fps){
+  if(!fps)return null;
+  const t=String(fps).trim();
+  if(/^\d+$/.test(t))return t+' fps';
+  return t.replace(/^(\d+)\b/,'$1 fps').replace(/·\s*(\d+)\b/g,'· $1 fps');
+}
+function linhaPlatInfo(icone,rotulo,valorHtml){
+  return '<div class="linha"><span class="ic">'+icone+'</span><span class="rot">'+rotulo+'</span>'+valorHtml+'</div>';
+}
+function valorSimNao(v){
+  if(v===true)return '<span class="val sim">Sim</span>';
+  if(v===false)return '<span class="val nao">Não</span>';
+  return '<span class="val sem">Sem dado confirmado</span>';
+}
+async function abrirPlataforma(platId){
+  const g=S.palco; if(!g||!PLAT_MAP[platId])return;
+  const plat=PLAT_MAP[platId];
+  const minha=(S.profile.plataformas||[]).includes(platId);
+  abrirSheet(topoSheet(plat.nome)+
+    '<p class="muted small">'+esc(g.title)+(minha?' · você tem essa plataforma':'')+'</p>'+
+    '<div class="platinfo" id="platinfo-corpo"><div class="linha"><span class="rot">Buscando…</span></div></div>');
+  const base=await carregarFpsIdiomas();
+  let d=(base.porChave[g.game_key]||{})[platId]||null;
+  /* fora da base: idioma do PC direto da Steam, ao vivo */
+  if((!d||(d.leg==null&&d.dub==null))&&platId==='pc'&&String(g.game_key).startsWith('steam:')){
+    try{
+      const r=await fetch('/api/idiomas?id='+encodeURIComponent(g.game_key.split(':')[1]));
+      if(r.ok){const v=await r.json(); if(v&&v.found)d=Object.assign({},d||{},{leg:v.leg,dub:v.dub,nota:(d&&d.nota)||v.nota||'',fonte:'Steam'});}
+    }catch(e){}
+  }
+  const corpo=document.getElementById('platinfo-corpo'); if(!corpo)return;
+  d=d||{};
+  let fpsHtml;
+  if(d.fps)fpsHtml='<span class="val">'+esc(fmtFps(d.fps))+'</span>';
+  else if(platId==='pc')fpsHtml='<span class="val">Depende do seu PC</span>';
+  else if(platId==='steamdeck')fpsHtml='<span class="val sem">Depende das configurações</span>';
+  else fpsHtml='<span class="val sem">Sem dado confirmado</span>';
+  let h=linhaPlatInfo(ICONE_PLAT.fps,'Taxa de quadros',fpsHtml)+
+    linhaPlatInfo(ICONE_PLAT.legenda,'Legenda em português',valorSimNao(d.leg))+
+    linhaPlatInfo(ICONE_PLAT.dublagem,'Dublagem em português',valorSimNao(d.dub));
+  corpo.outerHTML='<div class="platinfo" id="platinfo-corpo">'+h+'</div>'+
+    (d.nota?'<p class="muted small" style="margin-top:12px">'+esc(d.nota)+'</p>':'')+
+    '<p class="muted tiny" style="margin-top:12px">'+(d.fonte==='Steam'?'Idioma confirmado na página da Steam. ':'')+
+    'Dado pesquisado por plataforma; sem confirmação, a gente diz que não sabe em vez de chutar.</p>'+
+    outrasPlataformasHtml(g,platId);
+}
+function outrasPlataformasHtml(g,atual){
+  const info=infoJogoBase(g);
+  let ids=info&&info.plataformas?info.plataformas.filter(id=>PLAT_MAP[id]&&id!==atual):[];
+  if(!ids.length)return '';
+  const minhas=S.profile.plataformas||[];
+  return '<h2 class="sec-title" style="margin-top:22px">Outras plataformas</h2><div class="platrow" style="margin-top:0">'+
+    ids.map(id=>'<button class="platbadge press'+(minhas.includes(id)?' minha':'')+'" onclick="abrirPlataforma(\''+id+'\')">'+
+      iconePlataforma(PLAT_MAP[id].fam)+esc(PLAT_MAP[id].nome)+(minhas.includes(id)?' ✓':'')+'</button>').join('')+'</div>';
 }
 function franquiaDoJogo(g){
   const info=infoJogoBase(g);
@@ -1837,6 +1923,7 @@ function mesmaVibeDe(dados,mesmoJogo){
 let palcoChaveAnterior=null;
 function renderPalco(){
   if(!FRANQ)carregarFranquias().then(()=>{if(S.palco)renderPalco();});
+  carregarFpsIdiomas();
   const palcoAntes=$('#palco');
   /* jogo novo abre de cima; re-render do mesmo jogo preserva a posicao */
   const mesmoJogo=S.palco&&palcoChaveAnterior===S.palco.game_key;

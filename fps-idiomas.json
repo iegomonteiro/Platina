@@ -1,0 +1,5497 @@
+{
+ "fonte": "Base pesquisada por plataforma (fps e idioma PT-BR); idioma do PC confirmado na Steam. Null = sem dado confirmado.",
+ "gerado": "2026-12-27",
+ "porChave": {
+  "manual:assassin-s-creed": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   }
+  },
+  "manual:burnout-revenge": {
+   "ps2": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "retrocompatível (versão do Xbox 360)"
+   }
+  },
+  "manual:call-of-duty-2-big-red-one": {
+   "gamecube": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   }
+  },
+  "manual:guitar-hero-encore-rocks-the-80s": {
+   "ps2": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "manual:justice-league-heroes": {
+   "ds": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "psp": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   }
+  },
+  "manual:medal-of-honor-vanguard": {
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "wii": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   }
+  },
+  "manual:mercenaries-2-world-in-flames": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "desbloqueado, entre 30 e 60",
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "desbloqueado, entre 30 e 60",
+    "leg": false
+   }
+  },
+  "manual:mortal-kombat-deception": {
+   "gamecube": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "manual:one-piece-pirates-carnival": {
+   "gamecube": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   }
+  },
+  "manual:peter-jackson-s-king-kong-the-official-game-of-the-movie": {
+   "ds": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "gamecube": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "psp": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   }
+  },
+  "manual:star-wars-the-force-unleashed": {
+   "celular": {
+    "dub": false,
+    "fps": null,
+    "leg": null
+   },
+   "ds": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "psp": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "switch": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "port da versão do Wii"
+   },
+   "wii": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "retrocompatível (versão do Xbox 360)"
+   }
+  },
+  "manual:uncharted-drake-s-fortune": {
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "só legenda e dublagem PT-PT"
+   },
+   "ps4": {
+    "dub": true,
+    "fps": "60",
+    "leg": true,
+    "nota": "dublagem PT-BR só na Nathan Drake Collection"
+   }
+  },
+  "manual:x2-wolverine-s-revenge": {
+   "gameboy": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "gamecube": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   }
+  },
+  "steam:13500": {
+   "celular": {
+    "dub": false,
+    "fps": null,
+    "leg": null
+   },
+   "gamecube": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "fonte": "Steam"
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps3": {
+    "dub": false,
+    "fps": null,
+    "leg": null,
+    "nota": "versão da coletânea HD"
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   }
+  },
+  "steam:202970": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "localização PT-BR só nos consoles",
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": true,
+    "fps": "60",
+    "leg": true
+   },
+   "ps4": {
+    "dub": true,
+    "fps": "60",
+    "leg": true,
+    "nota": "port lançado em 2026"
+   },
+   "ps5": {
+    "dub": true,
+    "fps": "60",
+    "leg": true,
+    "nota": "port lançado em 2026"
+   },
+   "wiiu": {
+    "dub": false,
+    "fps": "60 (instável)",
+    "leg": false
+   },
+   "xbox360": {
+    "dub": true,
+    "fps": "60",
+    "leg": true
+   },
+   "xboxone": {
+    "dub": true,
+    "fps": "60",
+    "leg": true,
+    "nota": "retrocompatível (versão do Xbox 360)"
+   }
+  },
+  "steam:208650": {
+   "pc": {
+    "dub": true,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps4": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   },
+   "steamdeck": {
+    "dub": true,
+    "fps": null,
+    "leg": true
+   },
+   "switch": {
+    "dub": true,
+    "fps": "30 (instável)",
+    "leg": true,
+    "nota": "na Arkham Trilogy"
+   },
+   "xboxone": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   }
+  },
+  "steam:214490": {
+   "celular": {
+    "dub": true,
+    "fps": null,
+    "leg": true
+   },
+   "pc": {
+    "dub": true,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": true,
+    "fps": "30 (instável)",
+    "leg": true
+   },
+   "ps4": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   },
+   "steamdeck": {
+    "dub": true,
+    "fps": null,
+    "leg": true
+   },
+   "switch": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   },
+   "xbox360": {
+    "dub": true,
+    "fps": "30 (instável)",
+    "leg": true
+   },
+   "xboxone": {
+    "dub": true,
+    "fps": "30 (instável)",
+    "leg": true
+   }
+  },
+  "steam:243470": {
+   "pc": {
+    "dub": true,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   },
+   "ps4": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   },
+   "wiiu": {
+    "dub": true,
+    "fps": "30 (instável)",
+    "leg": true
+   },
+   "xbox360": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   },
+   "xboxone": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   }
+  },
+  "steam:311340": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": true
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "60",
+    "leg": true
+   },
+   "steamdeck": {
+    "dub": false,
+    "fps": null,
+    "leg": true
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": true
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "60",
+    "leg": true
+   }
+  },
+  "steam:3240220": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": true
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "30",
+    "leg": true
+   },
+   "ps5": {
+    "dub": false,
+    "fps": "60 no modo desempenho · 30 no fidelidade",
+    "leg": true
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": true
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "30",
+    "leg": true
+   },
+   "xboxseries": {
+    "dub": false,
+    "fps": "60 no modo desempenho · 30 no fidelidade",
+    "leg": true
+   }
+  },
+  "steam:3280350": {
+   "pc": {
+    "dub": true,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps5": {
+    "dub": true,
+    "fps": "60 no modo desempenho · 30 no qualidade",
+    "leg": true
+   },
+   "steamdeck": {
+    "dub": true,
+    "fps": null,
+    "leg": true,
+    "nota": "verificado no Steam Deck"
+   }
+  },
+  "steam:357190": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "psvita": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "steamdeck": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "steam:870780": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": true
+   },
+   "ps5": {
+    "dub": false,
+    "fps": "60 no modo desempenho · 30 no gráficos",
+    "leg": true,
+    "nota": "modos da Ultimate Edition"
+   },
+   "steamdeck": {
+    "dub": false,
+    "fps": null,
+    "leg": true
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": true
+   },
+   "xboxseries": {
+    "dub": false,
+    "fps": "60 no modo desempenho · 30 no gráficos",
+    "leg": true,
+    "nota": "modos da Ultimate Edition"
+   }
+  },
+  "steam:990080": {
+   "pc": {
+    "dub": true,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps4": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   },
+   "ps5": {
+    "dub": true,
+    "fps": "60 no modo desempenho · 30 no fidelidade",
+    "leg": true
+   },
+   "steamdeck": {
+    "dub": true,
+    "fps": null,
+    "leg": true
+   },
+   "switch": {
+    "dub": true,
+    "fps": "30",
+    "leg": true,
+    "nota": "PT-BR em pacote de idioma separado"
+   },
+   "switch2": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   },
+   "xboxone": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   },
+   "xboxseries": {
+    "dub": true,
+    "fps": "60 no modo desempenho · 30 no fidelidade",
+    "leg": true
+   }
+  },
+  "steam:2050650": {
+   "ps5": {
+    "fps": "60",
+    "leg": true,
+    "dub": true
+   },
+   "ps4": {
+    "fps": "desbloqueado, 35-50",
+    "leg": true,
+    "dub": true,
+    "nota": "PS4 Pro tem modos desempenho (60) e resolução (30)"
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": true,
+    "fonte": "Steam"
+   },
+   "xboxseries": {
+    "fps": "60 no Series X · 50-60 no Series S",
+    "leg": true,
+    "dub": true
+   },
+   "switch2": {
+    "fps": "60 (com quedas)",
+    "leg": true,
+    "dub": true
+   },
+   "celular": {
+    "fps": null,
+    "leg": true,
+    "dub": true,
+    "nota": "versão para iPhone/iPad compatíveis"
+   }
+  },
+  "manual:need-for-speed-most-wanted": {
+   "ps2": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "psp": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "versão 5-1-0, diferente da de console"
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "xboxclassico": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "ds": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "gamecube": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "gameboy": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   }
+  },
+  "manual:uncharted-3-drake-s-deception": {
+   "ps4": {
+    "fps": "60",
+    "leg": true,
+    "dub": true,
+    "nota": "remaster da Nathan Drake Collection"
+   },
+   "ps3": {
+    "fps": "30",
+    "leg": true,
+    "dub": true
+   }
+  },
+  "manual:shadow-of-the-colossus": {
+   "ps4": {
+    "fps": "30 · 60 no modo desempenho do PS4 Pro",
+    "leg": true,
+    "dub": false,
+    "nota": "remake; vozes em língua fictícia"
+   },
+   "ps3": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "legenda PT-BR só no remake do PS4"
+   },
+   "ps2": {
+    "fps": "30 (instável, cai abaixo de 20)",
+    "leg": false,
+    "dub": false
+   }
+  },
+  "manual:guitar-hero-ii": {
+   "ps2": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "xbox360": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   }
+  },
+  "steam:200260": {
+   "ps4": {
+    "fps": "30",
+    "leg": true,
+    "dub": false,
+    "nota": "Return to Arkham"
+   },
+   "ps3": {
+    "fps": "30",
+    "leg": true,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": false,
+    "fonte": "Steam"
+   },
+   "steamdeck": {
+    "fps": null,
+    "leg": true,
+    "dub": false
+   },
+   "xboxone": {
+    "fps": "30",
+    "leg": true,
+    "dub": false,
+    "nota": "Return to Arkham"
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": null,
+    "dub": false
+   },
+   "switch": {
+    "fps": "30",
+    "leg": true,
+    "dub": false,
+    "nota": "Arkham Trilogy"
+   },
+   "wiiu": {
+    "fps": "30",
+    "leg": null,
+    "dub": false,
+    "nota": "edição Armored Edition"
+   }
+  },
+  "steam:1196590": {
+   "ps5": {
+    "fps": "60 · 45 com ray tracing",
+    "leg": true,
+    "dub": true
+   },
+   "ps4": {
+    "fps": "desbloqueado, perto de 45",
+    "leg": true,
+    "dub": true,
+    "nota": "PS4 Pro: 60 no desempenho · 30 em alta resolução"
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": true,
+    "fonte": "Steam"
+   },
+   "steamdeck": {
+    "fps": null,
+    "leg": true,
+    "dub": true
+   },
+   "xboxseries": {
+    "fps": "60 no Series X · 45 no Series S",
+    "leg": true,
+    "dub": true,
+    "nota": "com ray tracing: 45 no Series X · 30 no Series S"
+   },
+   "xboxone": {
+    "fps": "30",
+    "leg": true,
+    "dub": true
+   },
+   "switch2": {
+    "fps": "desbloqueado, perto de 60 (com quedas)",
+    "leg": true,
+    "dub": true
+   },
+   "switch": {
+    "fps": null,
+    "leg": true,
+    "dub": true,
+    "nota": "versão Cloud (streaming)"
+   },
+   "celular": {
+    "fps": null,
+    "leg": true,
+    "dub": true,
+    "nota": "versão para iPhone/iPad compatíveis"
+   }
+  },
+  "manual:x-men-origins-wolverine": {
+   "ps3": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "ps2": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "versão diferente da de PS3/Xbox 360"
+   },
+   "psp": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "wii": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "versão diferente da de PS3/Xbox 360"
+   },
+   "ds": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "celular": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   }
+  },
+  "manual:secret-service": {
+   "ps2": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xbox360": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   }
+  },
+  "steam:10150": {
+   "ps4": {
+    "fps": "30 (instável)",
+    "leg": false,
+    "dub": false
+   },
+   "ps3": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "fonte": "Steam"
+   },
+   "xboxone": {
+    "fps": "30 (instável)",
+    "leg": false,
+    "dub": false
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   }
+  },
+  "steam:21000": {
+   "ps3": {
+    "fps": "30",
+    "leg": null,
+    "dub": false,
+    "nota": "sem diálogos falados"
+   },
+   "ps2": {
+    "fps": "30",
+    "leg": null,
+    "dub": false,
+    "nota": "sem diálogos falados"
+   },
+   "psp": {
+    "fps": null,
+    "leg": null,
+    "dub": false,
+    "nota": "sem diálogos falados"
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "sem diálogos falados",
+    "fonte": "Steam"
+   },
+   "steamdeck": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "sem diálogos falados"
+   },
+   "xboxone": {
+    "fps": "30",
+    "leg": null,
+    "dub": false,
+    "nota": "retrocompatibilidade da versão Xbox 360; sem diálogos falados"
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": null,
+    "dub": false,
+    "nota": "sem diálogos falados"
+   },
+   "wii": {
+    "fps": "30",
+    "leg": null,
+    "dub": false,
+    "nota": "sem diálogos falados"
+   },
+   "ds": {
+    "fps": null,
+    "leg": null,
+    "dub": false,
+    "nota": "sem diálogos falados"
+   }
+  },
+  "steam:7940": {
+   "ps3": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "fonte": "Steam"
+   },
+   "xbox360": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "ds": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "versão diferente, feita para o DS"
+   }
+  },
+  "manual:fifa-soccer-13": {
+   "ps3": {
+    "fps": "60",
+    "leg": true,
+    "dub": true,
+    "nota": "narração PT-BR só na versão produzida no Brasil"
+   },
+   "ps2": {
+    "fps": null,
+    "leg": null,
+    "dub": null
+   },
+   "psvita": {
+    "fps": null,
+    "leg": null,
+    "dub": null
+   },
+   "psp": {
+    "fps": null,
+    "leg": null,
+    "dub": null
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": true,
+    "nota": "narração em português brasileiro"
+   },
+   "xbox360": {
+    "fps": "60",
+    "leg": true,
+    "dub": true,
+    "nota": "narração em português brasileiro"
+   },
+   "wiiu": {
+    "fps": "60",
+    "leg": null,
+    "dub": null
+   },
+   "wii": {
+    "fps": null,
+    "leg": null,
+    "dub": null
+   },
+   "3ds": {
+    "fps": null,
+    "leg": null,
+    "dub": null
+   }
+  },
+  "manual:g-i-joe-the-rise-of-cobra": {
+   "ps3": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "ps2": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "psp": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "wii": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "ds": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   }
+  },
+  "manual:one-piece-grand-adventure": {
+   "ps2": {
+    "fps": "60",
+    "leg": false,
+    "dub": false,
+    "nota": "lançado só na América do Norte"
+   },
+   "gamecube": {
+    "fps": "60",
+    "leg": false,
+    "dub": false,
+    "nota": "lançado só na América do Norte"
+   }
+  },
+  "manual:spider-man-3": {
+   "ps3": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "ps2": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "versão diferente da de PS3/Xbox 360"
+   },
+   "psp": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "wii": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "versão diferente da de PS3/Xbox 360"
+   },
+   "ds": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "gameboy": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "celular": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   }
+  },
+  "manual:batman-begins": {
+   "ps2": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "xboxclassico": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "gamecube": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "gameboy": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   }
+  },
+  "manual:def-jam-fight-for-ny": {
+   "ps2": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "psp": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "versão The Takeover"
+   },
+   "xboxclassico": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "gamecube": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   }
+  },
+  "manual:star-wars-battlefront-ii": {
+   "ps5": {
+    "fps": "60",
+    "leg": false,
+    "dub": false,
+    "nota": "Classic Collection (o Battlefront II de 2017 é outro jogo)"
+   },
+   "ps4": {
+    "fps": "60",
+    "leg": false,
+    "dub": false,
+    "nota": "Classic Collection (o Battlefront II de 2017 é outro jogo)"
+   },
+   "ps2": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "psp": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xboxseries": {
+    "fps": "60",
+    "leg": false,
+    "dub": false,
+    "nota": "Classic Collection"
+   },
+   "xboxone": {
+    "fps": "60",
+    "leg": false,
+    "dub": false,
+    "nota": "Classic Collection (o Battlefront II de 2017 é outro jogo)"
+   },
+   "xboxclassico": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "switch": {
+    "fps": "60",
+    "leg": false,
+    "dub": false,
+    "nota": "Classic Collection, sem português"
+   }
+  },
+  "steam:2322010": {
+   "ps5": {
+    "fps": "60 no modo desempenho · 30 no qualidade",
+    "leg": true,
+    "dub": true,
+    "nota": "modo HFR desbloqueia acima de 60 em TV 120 Hz"
+   },
+   "ps4": {
+    "fps": "30",
+    "leg": true,
+    "dub": true,
+    "nota": "PS4 Pro: desempenho desbloqueado acima de 30"
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": true,
+    "fonte": "Steam"
+   },
+   "steamdeck": {
+    "fps": null,
+    "leg": true,
+    "dub": true
+   }
+  },
+  "steam:108710": {
+   "ps5": {
+    "fps": "60",
+    "leg": true,
+    "dub": false,
+    "nota": "versão Remastered"
+   },
+   "ps4": {
+    "fps": "30",
+    "leg": true,
+    "dub": false,
+    "nota": "Remastered; PS4 Pro tem modo desempenho a 60"
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "legenda PT-BR só no Remastered (Epic); original da Steam sem PT-BR",
+    "fonte": "Steam"
+   },
+   "steamdeck": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "legenda PT-BR só no Remastered; original da Steam sem PT-BR"
+   },
+   "xboxseries": {
+    "fps": "60",
+    "leg": true,
+    "dub": false,
+    "nota": "versão Remastered"
+   },
+   "xboxone": {
+    "fps": "30",
+    "leg": true,
+    "dub": false,
+    "nota": "Remastered; Xbox One X tem modo desempenho a 60"
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "legenda PT-BR só na versão Remastered"
+   },
+   "switch": {
+    "fps": "30",
+    "leg": true,
+    "dub": false,
+    "nota": "versão Remastered"
+   }
+  },
+  "manual:alan-wake-ii": {
+   "ps5": {
+    "fps": "60 no modo desempenho · 30 no qualidade",
+    "leg": true,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": false
+   },
+   "xboxseries": {
+    "fps": "60 no modo desempenho · 30 no qualidade no Series X · 30 no Series S",
+    "leg": true,
+    "dub": false
+   }
+  },
+  "steam:960910": {
+   "ps4": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "só legenda e dublagem PT-PT"
+   },
+   "ps3": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "só legenda e dublagem PT-PT"
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "só legenda e dublagem PT-PT",
+    "fonte": "Steam"
+   },
+   "steamdeck": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "só legenda e dublagem PT-PT"
+   }
+  },
+  "steam:2668510": {
+   "ps5": {
+    "fps": "60",
+    "leg": true,
+    "dub": false
+   },
+   "ps4": {
+    "fps": "30",
+    "leg": true,
+    "dub": false,
+    "nota": "legenda PT-BR adicionada no relançamento de 2023"
+   },
+   "ps3": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": false,
+    "fonte": "Steam"
+   },
+   "xboxseries": {
+    "fps": "60",
+    "leg": true,
+    "dub": false
+   },
+   "xboxone": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "retrocompatibilidade da versão Xbox 360, sem PT-BR"
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "switch2": {
+    "fps": "60",
+    "leg": true,
+    "dub": false
+   },
+   "switch": {
+    "fps": "30",
+    "leg": true,
+    "dub": false
+   },
+   "celular": {
+    "fps": null,
+    "leg": true,
+    "dub": false,
+    "nota": "versão da Netflix"
+   }
+  },
+  "manual:bomba-patch": {
+   "pc": {
+    "dub": null,
+    "fps": null,
+    "leg": true,
+    "nota": "mod brasileiro; texto em PT-BR"
+   },
+   "ps2": {
+    "dub": null,
+    "fps": "60",
+    "leg": true,
+    "nota": "mod brasileiro do Winning Eleven/PES; texto em PT-BR"
+   }
+  },
+  "manual:burnout-dominator": {
+   "ps2": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "psp": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   }
+  },
+  "manual:deadpool": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": false
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": false
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   }
+  },
+  "manual:devil-may-cry": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "via HD Collection"
+   },
+   "ps2": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "via HD Collection"
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "via HD Collection"
+   },
+   "switch": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "via HD Collection"
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "via HD Collection"
+   }
+  },
+  "manual:dragon-ball-z-budokai-tenkaichi-3": {
+   "ps2": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "wii": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "manual:guitar-hero": {
+   "ps2": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "manual:guitar-hero-metallica": {
+   "ps2": {
+    "dub": false,
+    "fps": "60",
+    "leg": null
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "60",
+    "leg": true,
+    "nota": "menus/textos em PT-BR"
+   },
+   "wii": {
+    "dub": false,
+    "fps": "60",
+    "leg": true,
+    "nota": "menus/textos em PT-BR"
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "60",
+    "leg": true,
+    "nota": "menus/textos em PT-BR"
+   }
+  },
+  "manual:mortal-kombat-shaolin-monks": {
+   "ps2": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "manual:mx-unleashed": {
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   }
+  },
+  "manual:naruto-shippuden-ultimate-ninja-5": {
+   "ps2": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "manual:naruto-ultimate-ninja-3": {
+   "ps2": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "manual:the-sims-2-castaway": {
+   "ds": {
+    "dub": null,
+    "fps": null,
+    "leg": null,
+    "nota": "versão de DS é um jogo diferente"
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "só legenda PT-PT (Os Sims 2: Náufragos)"
+   },
+   "psp": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "só legenda PT-PT"
+   },
+   "wii": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "só legenda PT-PT"
+   }
+  },
+  "manual:uncharted-2-among-thieves": {
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "só legenda e dublagem PT-PT, na versão europeia"
+   },
+   "ps4": {
+    "dub": true,
+    "fps": "60",
+    "leg": true,
+    "nota": "The Nathan Drake Collection, com dublagem PT-BR nova"
+   }
+  },
+  "manual:van-helsing": {
+   "gameboy": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "versão de Game Boy Advance"
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   }
+  },
+  "manual:x-men-origins-wolverine-uncaged-edition": {
+   "celular": {
+    "dub": null,
+    "fps": null,
+    "leg": null
+   },
+   "ds": {
+    "dub": null,
+    "fps": null,
+    "leg": null
+   },
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "versão diferente, mais simples"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": false
+   },
+   "psp": {
+    "dub": null,
+    "fps": null,
+    "leg": null
+   },
+   "wii": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "versão diferente, mais simples"
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": false
+   }
+  },
+  "manual:zathura": {
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   }
+  },
+  "steam:19680": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "retrocompatibilidade da versão de Xbox 360"
+   }
+  },
+  "steam:209000": {
+   "pc": {
+    "dub": true,
+    "fps": null,
+    "leg": true,
+    "nota": "dublagem PT-BR na versão nacional",
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": true,
+    "fps": "30 (instável)",
+    "leg": true,
+    "nota": "dublagem PT-BR na versão nacional"
+   },
+   "wiiu": {
+    "dub": true,
+    "fps": "30 (instável)",
+    "leg": true,
+    "nota": "dublagem PT-BR na versão nacional"
+   },
+   "xbox360": {
+    "dub": true,
+    "fps": "30 (instável)",
+    "leg": true,
+    "nota": "dublagem PT-BR na versão nacional"
+   }
+  },
+  "steam:222480": {
+   "3ds": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "legenda PT-BR só a partir da versão HD de 2013"
+   },
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": true
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "60",
+    "leg": true
+   },
+   "steamdeck": {
+    "dub": false,
+    "fps": "60",
+    "leg": true
+   },
+   "switch": {
+    "dub": false,
+    "fps": "60 (instável, com quedas)",
+    "leg": true
+   },
+   "wiiu": {
+    "dub": false,
+    "fps": "30",
+    "leg": true
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": true
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "60",
+    "leg": true
+   }
+  },
+  "steam:287700": {
+   "pc": {
+    "dub": false,
+    "fps": "60 (travado)",
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": true
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "60",
+    "leg": true
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": true
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "60",
+    "leg": true
+   }
+  },
+  "steam:3768760": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps5": {
+    "dub": false,
+    "fps": "60 no modo desempenho · 30 no qualidade",
+    "leg": true
+   },
+   "switch2": {
+    "dub": null,
+    "fps": null,
+    "leg": null,
+    "nota": "versão ainda não lançada (prevista para 2027)"
+   },
+   "xboxseries": {
+    "dub": false,
+    "fps": "60 no modo desempenho · 30 no qualidade (Series X) · 30 no Series S",
+    "leg": true
+   }
+  },
+  "steam:631510": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "steam:8850": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "via BioShock: The Collection"
+   },
+   "switch": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "via BioShock: The Collection"
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "via BioShock: The Collection"
+   }
+  },
+  "steam:8870": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": true
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "60",
+    "leg": true,
+    "nota": "legenda PT-BR restaurada na atualização de dez/2026 da coletânea"
+   },
+   "steamdeck": {
+    "dub": false,
+    "fps": null,
+    "leg": true
+   },
+   "switch": {
+    "dub": false,
+    "fps": "30",
+    "leg": null,
+    "nota": "incerto se a legenda PT-BR restaurada em dez/2026 chegou ao Switch"
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": true
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "60",
+    "leg": true,
+    "nota": "legenda PT-BR restaurada na atualização de dez/2026 da coletânea"
+   }
+  },
+  "manual:downhill-domination": {
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   }
+  },
+  "manual:god-of-war-2005": {
+   "ps2": {
+    "dub": false,
+    "fps": "desbloqueado, perto de 60",
+    "leg": false
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "Collection HD, sem PT-BR"
+   },
+   "psvita": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": false,
+    "nota": "Collection, cai para ~20"
+   }
+  },
+  "manual:god-of-war-ii": {
+   "ps2": {
+    "dub": false,
+    "fps": "desbloqueado, perto de 60",
+    "leg": false
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "Collection HD, sem PT-BR"
+   }
+  },
+  "manual:god-of-war-iii": {
+   "ps3": {
+    "dub": true,
+    "fps": "desbloqueado, entre 30 e 60",
+    "leg": true
+   },
+   "ps4": {
+    "dub": true,
+    "fps": "60",
+    "leg": true,
+    "nota": "Remastered"
+   }
+  },
+  "manual:guitar-hero-warriors-of-rock": {
+   "ps3": {
+    "dub": false,
+    "fps": "60",
+    "leg": true,
+    "nota": "menus e textos em PT-BR"
+   },
+   "wii": {
+    "dub": false,
+    "fps": "60",
+    "leg": null
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "60",
+    "leg": true,
+    "nota": "menus e textos em PT-BR"
+   }
+  },
+  "manual:infamous": {
+   "ps3": {
+    "dub": false,
+    "fps": "desbloqueado, perto de 30",
+    "leg": false,
+    "nota": "só legenda PT-PT na versão europeia"
+   }
+  },
+  "manual:james-bond-007-quantum-of-solace": {
+   "ds": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "versão diferente, em terceira pessoa"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "wii": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "versão diferente, em terceira pessoa"
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   }
+  },
+  "manual:medal-of-honor-european-assault": {
+   "gamecube": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   }
+  },
+  "manual:metal-gear-solid-3-snake-eater": {
+   "celular": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "versão Android/Shield TV HD"
+   },
+   "pc": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "Master Collection, travado em 60"
+   },
+   "ps2": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "HD Collection"
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "Master Collection, sem PT-BR"
+   },
+   "ps5": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "Master Collection, sem PT-BR"
+   },
+   "psvita": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "HD Collection"
+   },
+   "switch": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "Master Collection, sem PT-BR"
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "HD Collection"
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "Master Collection, sem PT-BR"
+   },
+   "xboxseries": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "Master Collection, sem PT-BR"
+   }
+  },
+  "manual:naruto-ultimate-ninja-2": {
+   "ps2": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "manual:power-rangers-super-legends": {
+   "ds": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   }
+  },
+  "manual:star-wars-episode-iii-revenge-of-the-sith": {
+   "ds": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "gameboy": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "clássico de PS2"
+   },
+   "ps5": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "clássico de PS2"
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "manual:the-last-of-us-left-behind": {
+   "pc": {
+    "dub": true,
+    "fps": null,
+    "leg": true,
+    "nota": "dentro do Part I"
+   },
+   "ps3": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   },
+   "ps4": {
+    "dub": true,
+    "fps": "60",
+    "leg": true,
+    "nota": "Remastered"
+   },
+   "ps5": {
+    "dub": true,
+    "fps": "60 no modo desempenho · 30 no qualidade",
+    "leg": true,
+    "nota": "dentro do Part I"
+   }
+  },
+  "manual:the-lord-of-the-rings-the-return-of-the-king": {
+   "gameboy": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "gamecube": {
+    "dub": false,
+    "fps": "desbloqueado, perto de 60",
+    "leg": false
+   },
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   }
+  },
+  "manual:tna-impact": {
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "manual:total-overdose-a-gunslinger-s-tale-in-mexico": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   }
+  },
+  "steam:1172380": {
+   "pc": {
+    "dub": true,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps4": {
+    "dub": true,
+    "fps": "30 (instável)",
+    "leg": true,
+    "nota": "PS4 Pro tem modo desempenho desbloqueado"
+   },
+   "ps5": {
+    "dub": true,
+    "fps": "60 no modo desempenho · 30 no qualidade",
+    "leg": true
+   },
+   "xboxone": {
+    "dub": true,
+    "fps": "30 (instável)",
+    "leg": true
+   },
+   "xboxseries": {
+    "dub": true,
+    "fps": "60 no modo desempenho · 30 no qualidade",
+    "leg": true,
+    "nota": "Series S só tem o modo 60"
+   }
+  },
+  "steam:1790600": {
+   "pc": {
+    "dub": false,
+    "fps": "60",
+    "leg": true,
+    "nota": "travado em 60",
+    "fonte": "Steam"
+   },
+   "ps5": {
+    "dub": false,
+    "fps": "60",
+    "leg": true
+   },
+   "switch": {
+    "dub": false,
+    "fps": "30",
+    "leg": true
+   },
+   "switch2": {
+    "dub": false,
+    "fps": "30",
+    "leg": true
+   },
+   "xboxseries": {
+    "dub": false,
+    "fps": "60",
+    "leg": true
+   }
+  },
+  "steam:202170": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "Definitive Edition, sem PT-BR"
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "Definitive Edition, sem PT-BR"
+   }
+  },
+  "steam:21690": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "switch": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "steam:33230": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "só legenda PT-PT",
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "só legenda PT-PT"
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "só legenda PT-PT (Ezio Collection)"
+   },
+   "switch": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "só legenda PT-PT (Ezio Collection)"
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "só legenda PT-PT"
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "só legenda PT-PT (Ezio Collection)"
+   }
+  },
+  "steam:4384550": {
+   "pc": {
+    "dub": true,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps4": {
+    "dub": true,
+    "fps": "60 (instável)",
+    "leg": true
+   },
+   "ps5": {
+    "dub": true,
+    "fps": "120 no modo 120 Hz · 60 no modo 60 Hz",
+    "leg": true
+   },
+   "xboxone": {
+    "dub": true,
+    "fps": "60 (instável)",
+    "leg": true
+   },
+   "xboxseries": {
+    "dub": true,
+    "fps": "120 no modo 120 Hz · 60 no modo 60 Hz",
+    "leg": true
+   }
+  },
+  "steam:460790": {
+   "pc": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "travado em 60",
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": false,
+    "nota": "port fraco, bem abaixo do Xbox 360"
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "steamdeck": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "switch": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "wiiu": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "steam:911400": {
+   "pc": {
+    "dub": true,
+    "fps": null,
+    "leg": true,
+    "nota": "Remastered já inclui a dublagem",
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": true,
+    "fps": "30",
+    "leg": true,
+    "nota": "dublagem via DLC gratuita"
+   },
+   "ps4": {
+    "dub": true,
+    "fps": "30",
+    "leg": true,
+    "nota": "Remastered"
+   },
+   "switch": {
+    "dub": true,
+    "fps": "30",
+    "leg": true,
+    "nota": "Remastered"
+   },
+   "wiiu": {
+    "dub": true,
+    "fps": "30 (instável)",
+    "leg": true,
+    "nota": "dublagem só via eShop estrangeira"
+   },
+   "xbox360": {
+    "dub": true,
+    "fps": "30",
+    "leg": true,
+    "nota": "dublagem via DLC gratuita"
+   },
+   "xboxone": {
+    "dub": true,
+    "fps": "30",
+    "leg": true,
+    "nota": "Remastered"
+   }
+  },
+  "manual:ace-combat-5-the-unsung-war": {
+   "ps2": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "port bônus do Ace Combat 7"
+   }
+  },
+  "manual:black": {
+   "ps2": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "retrocompatível, sem FPS Boost"
+   }
+  },
+  "manual:devil-may-cry-3-dante-s-awakening": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "HD Collection, sem PT-BR oficial"
+   },
+   "ps2": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "HD Collection"
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "HD Collection, sem PT-BR oficial"
+   },
+   "switch": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "HD Collection"
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "HD Collection"
+   }
+  },
+  "manual:ghost-rider": {
+   "gameboy": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "versão Game Boy Advance"
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "psp": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   }
+  },
+  "manual:jumper-griffin-s-story": {
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "wii": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   }
+  },
+  "manual:marvel-ultimate-alliance": {
+   "gameboy": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "versão Game Boy Advance"
+   },
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30 (instável, cai muito)",
+    "leg": false
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "desbloqueado, 30-40",
+    "leg": false,
+    "nota": "relançamento de 2016"
+   },
+   "psp": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "wii": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": false
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "desbloqueado, 30-40",
+    "leg": false,
+    "nota": "relançamento de 2016"
+   }
+  },
+  "manual:marvel-ultimate-alliance-2": {
+   "ds": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "versão diferente"
+   },
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "versão diferente"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "relançamento de 2016"
+   },
+   "psp": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "versão diferente"
+   },
+   "wii": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "versão diferente"
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "relançamento de 2016"
+   }
+  },
+  "manual:mortal-kombat-armageddon": {
+   "ps2": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "wii": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "manual:the-incredible-hulk": {
+   "ds": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "versão diferente"
+   },
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "wii": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   }
+  },
+  "manual:urban-chaos-riot-response": {
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   }
+  },
+  "steam:10180": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "steam:1449280": {
+   "ds": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "versão diferente"
+   },
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "Remastered, sem legenda PT-BR",
+    "fonte": "Steam"
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "versão diferente, estilo cartoon"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "Remastered, sem legenda PT-BR"
+   },
+   "psp": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "versão diferente, estilo cartoon"
+   },
+   "steamdeck": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "switch": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "Remastered, sem legenda PT-BR"
+   },
+   "wii": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "versão diferente, estilo cartoon"
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "Remastered, sem legenda PT-BR"
+   }
+  },
+  "steam:1593500": {
+   "pc": {
+    "dub": true,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps4": {
+    "dub": true,
+    "fps": "30 · Pro: desempenho desbloqueado",
+    "leg": true
+   },
+   "steamdeck": {
+    "dub": true,
+    "fps": "perto de 30",
+    "leg": true
+   }
+  },
+  "steam:1903340": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps5": {
+    "dub": false,
+    "fps": "60 no modo desempenho · 30 na qualidade",
+    "leg": true
+   },
+   "steamdeck": {
+    "dub": false,
+    "fps": "perto de 30 (configuração baixa)",
+    "leg": true
+   },
+   "xboxseries": {
+    "dub": false,
+    "fps": "60 no modo desempenho · 30 na qualidade (Series S: só 30)",
+    "leg": true
+   }
+  },
+  "steam:1985810": {
+   "pc": {
+    "dub": true,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps4": {
+    "dub": true,
+    "fps": "perto de 60",
+    "leg": true
+   },
+   "ps5": {
+    "dub": true,
+    "fps": "120 no modo desempenho · 60 com ray tracing",
+    "leg": true
+   },
+   "xboxone": {
+    "dub": true,
+    "fps": "perto de 60",
+    "leg": true
+   },
+   "xboxseries": {
+    "dub": true,
+    "fps": "120 no modo desempenho · 60 com ray tracing (Series S: só 60)",
+    "leg": true
+   }
+  },
+  "steam:201810": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "60",
+    "leg": false,
+    "nota": "sem localização PT-BR oficial"
+   },
+   "steamdeck": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "steam:201870": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "Só português de Portugal na Steam.",
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": true
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "30",
+    "leg": true,
+    "nota": "Ezio Collection"
+   },
+   "switch": {
+    "dub": false,
+    "fps": "30",
+    "leg": true,
+    "nota": "Ezio Collection"
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": true
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "30",
+    "leg": true,
+    "nota": "Ezio Collection"
+   }
+  },
+  "steam:238010": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "wiiu": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "Director's Cut, idiomas EFIGS"
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   }
+  },
+  "steam:241930": {
+   "pc": {
+    "dub": true,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": true,
+    "fps": "30 (instável)",
+    "leg": true
+   },
+   "ps4": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   },
+   "steamdeck": {
+    "dub": true,
+    "fps": null,
+    "leg": true
+   },
+   "xbox360": {
+    "dub": true,
+    "fps": "30 (instável)",
+    "leg": true
+   },
+   "xboxone": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   }
+  },
+  "steam:242050": {
+   "pc": {
+    "dub": true,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   },
+   "ps4": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   },
+   "switch": {
+    "dub": true,
+    "fps": "30",
+    "leg": true,
+    "nota": "Rebel Collection"
+   },
+   "wiiu": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   },
+   "xbox360": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   },
+   "xboxone": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   }
+  },
+  "steam:268050": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": false
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "sem localização PT-BR oficial"
+   },
+   "steamdeck": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": false
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   }
+  },
+  "steam:2746680": {
+   "pc": {
+    "dub": null,
+    "fps": null,
+    "leg": null,
+    "nota": "jogo de mesmo nome ainda não lançado na Steam"
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   }
+  },
+  "steam:3321460": {
+   "pc": {
+    "dub": true,
+    "fps": null,
+    "leg": true,
+    "nota": "dublagem PT-BR chegou na edição Enhanced",
+    "fonte": "Steam"
+   },
+   "ps5": {
+    "dub": true,
+    "fps": "60 no desempenho · 40 no equilibrado · 30 na qualidade",
+    "leg": true,
+    "nota": "dublagem PT-BR chegou na edição Enhanced"
+   },
+   "xboxseries": {
+    "dub": true,
+    "fps": "60 no desempenho · 40 no equilibrado · 30 na qualidade (Series S: 40/30)",
+    "leg": true,
+    "nota": "dublagem PT-BR chegou na edição Enhanced"
+   }
+  },
+  "steam:7010": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "fonte": "Steam"
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   }
+  },
+  "manual:metal-slug-anthology": {
+   "ps4": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "ps2": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "psp": {
+    "fps": "60 (instável)",
+    "leg": false,
+    "dub": false
+   },
+   "wii": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   }
+  },
+  "manual:ultimate-spider-man": {
+   "ps2": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xboxclassico": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "ds": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "gamecube": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "gameboy": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   }
+  },
+  "steam:12200": {
+   "ps4": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "ps3": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "ps2": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": "30 (travado)",
+    "leg": false,
+    "dub": false,
+    "fonte": "Steam"
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "wii": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "celular": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   }
+  },
+  "steam:220240": {
+   "ps4": {
+    "fps": "30",
+    "leg": true,
+    "dub": false,
+    "nota": "60 jogando no PS5"
+   },
+   "ps3": {
+    "fps": "30 (instável)",
+    "leg": true,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "Só português de Portugal na Steam.",
+    "fonte": "Steam"
+   },
+   "xboxone": {
+    "fps": "30",
+    "leg": true,
+    "dub": false,
+    "nota": "60 via FPS Boost no Series"
+   },
+   "xbox360": {
+    "fps": "30 (instável)",
+    "leg": true,
+    "dub": false
+   },
+   "switch2": {
+    "fps": null,
+    "leg": null,
+    "dub": null,
+    "nota": "lança em 2027"
+   }
+  },
+  "steam:1426210": {
+   "ps5": {
+    "fps": "60",
+    "leg": true,
+    "dub": false
+   },
+   "ps4": {
+    "fps": "30–60 (desbloqueado)",
+    "leg": true,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": false,
+    "fonte": "Steam"
+   },
+   "steamdeck": {
+    "fps": null,
+    "leg": true,
+    "dub": false
+   },
+   "xboxseries": {
+    "fps": "60",
+    "leg": true,
+    "dub": false
+   },
+   "xboxone": {
+    "fps": "30",
+    "leg": true,
+    "dub": false
+   },
+   "switch2": {
+    "fps": "60 no modo TV",
+    "leg": true,
+    "dub": false
+   },
+   "switch": {
+    "fps": "30",
+    "leg": true,
+    "dub": false
+   }
+  },
+  "manual:red-dead-revolver": {
+   "ps4": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "ps2": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "xboxclassico": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   }
+  },
+  "manual:burnout-3-takedown": {
+   "ps2": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "xboxclassico": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   }
+  },
+  "manual:devil-may-cry-2": {
+   "ps4": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "ps2": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xboxone": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "switch": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   }
+  },
+  "manual:need-for-speed-carbon": {
+   "ps3": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "só legenda PT-PT"
+   },
+   "ps2": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "só legenda PT-PT"
+   },
+   "psp": {
+    "fps": "30",
+    "leg": null,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "só legenda PT-PT"
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "só legenda PT-PT"
+   },
+   "xboxclassico": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "só legenda PT-PT"
+   },
+   "wii": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "só legenda PT-PT"
+   },
+   "gamecube": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "só legenda PT-PT"
+   }
+  },
+  "manual:mortal-kombat": {
+   "ps3": {
+    "fps": "60",
+    "leg": true,
+    "dub": false
+   },
+   "psvita": {
+    "fps": "60",
+    "leg": true,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": false
+   },
+   "xbox360": {
+    "fps": "60",
+    "leg": true,
+    "dub": false
+   }
+  },
+  "steam:32440": {
+   "ps3": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "fonte": "Steam"
+   },
+   "steamdeck": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "wii": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "ds": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "celular": {
+    "fps": null,
+    "leg": null,
+    "dub": false
+   }
+  },
+  "steam:1265920": {
+   "ps4": {
+    "fps": "30",
+    "leg": true,
+    "dub": false
+   },
+   "ps3": {
+    "fps": "30",
+    "leg": true,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": false,
+    "fonte": "Steam"
+   },
+   "xboxone": {
+    "fps": "30",
+    "leg": true,
+    "dub": false
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": true,
+    "dub": false
+   },
+   "switch": {
+    "fps": "30",
+    "leg": true,
+    "dub": false
+   },
+   "celular": {
+    "fps": null,
+    "leg": true,
+    "dub": false
+   }
+  },
+  "manual:fifa-14": {
+   "ps4": {
+    "fps": "60",
+    "leg": true,
+    "dub": true
+   },
+   "ps3": {
+    "fps": "60",
+    "leg": true,
+    "dub": true
+   },
+   "ps2": {
+    "fps": "60",
+    "leg": null,
+    "dub": false
+   },
+   "psvita": {
+    "fps": "30",
+    "leg": null,
+    "dub": null
+   },
+   "psp": {
+    "fps": null,
+    "leg": null,
+    "dub": null
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": true
+   },
+   "xboxone": {
+    "fps": "60",
+    "leg": true,
+    "dub": true
+   },
+   "xbox360": {
+    "fps": "60",
+    "leg": true,
+    "dub": true
+   },
+   "wii": {
+    "fps": null,
+    "leg": null,
+    "dub": null
+   }
+  },
+  "manual:the-suffering-ties-that-bind": {
+   "ps2": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xboxclassico": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   }
+  },
+  "manual:jackass-the-game": {
+   "ps2": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "psp": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "ds": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   }
+  },
+  "manual:x-men-legends-ii-rise-of-apocalypse": {
+   "ps2": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "psp": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xboxclassico": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "gamecube": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   }
+  },
+  "manual:james-bond-007-nightfire": {
+   "ps2": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xboxclassico": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "gamecube": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "gameboy": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   }
+  },
+  "manual:madagascar": {
+   "ps2": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xboxclassico": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "gamecube": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "gameboy": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   }
+  },
+  "steam:311210": {
+   "ps4": {
+    "fps": "60",
+    "leg": true,
+    "dub": true
+   },
+   "ps3": {
+    "fps": "30–60 no multiplayer · 30 no Zombies",
+    "leg": true,
+    "dub": true
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": true,
+    "fonte": "Steam"
+   },
+   "xboxone": {
+    "fps": "60",
+    "leg": true,
+    "dub": true
+   },
+   "xbox360": {
+    "fps": "30–60 no multiplayer · 30 no Zombies",
+    "leg": true,
+    "dub": true
+   }
+  },
+  "steam:287290": {
+   "ps4": {
+    "fps": "60",
+    "leg": true,
+    "dub": true
+   },
+   "ps3": {
+    "fps": "30",
+    "leg": true,
+    "dub": true
+   },
+   "psvita": {
+    "fps": "30 (instável)",
+    "leg": true,
+    "dub": true
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": false,
+    "fonte": "Steam"
+   },
+   "xboxone": {
+    "fps": "60",
+    "leg": true,
+    "dub": true
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": true,
+    "dub": true
+   },
+   "switch": {
+    "fps": "desbloqueado, perto de 30",
+    "leg": true,
+    "dub": true
+   }
+  },
+  "steam:221040": {
+   "ps4": {
+    "fps": "60",
+    "leg": true,
+    "dub": false
+   },
+   "ps3": {
+    "fps": "30 (instável)",
+    "leg": true,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": false,
+    "fonte": "Steam"
+   },
+   "steamdeck": {
+    "fps": "60",
+    "leg": true,
+    "dub": false
+   },
+   "xboxone": {
+    "fps": "60",
+    "leg": true,
+    "dub": false
+   },
+   "xbox360": {
+    "fps": "30 (instável)",
+    "leg": true,
+    "dub": false
+   },
+   "switch": {
+    "fps": "30 (instável)",
+    "leg": true,
+    "dub": false
+   }
+  },
+  "steam:110800": {
+   "ps4": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "ps3": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": "30 (travado)",
+    "leg": false,
+    "dub": false,
+    "fonte": "Steam"
+   },
+   "xboxone": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "switch": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   }
+  },
+  "steam:213670": {
+   "ps4": {
+    "fps": "30",
+    "leg": true,
+    "dub": false
+   },
+   "ps3": {
+    "fps": "30",
+    "leg": true,
+    "dub": false
+   },
+   "pc": {
+    "fps": "30 (travado)",
+    "leg": true,
+    "dub": false,
+    "fonte": "Steam"
+   },
+   "steamdeck": {
+    "fps": "30",
+    "leg": true,
+    "dub": false
+   },
+   "xboxone": {
+    "fps": "30",
+    "leg": true,
+    "dub": false
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": true,
+    "dub": false
+   },
+   "switch": {
+    "fps": "30",
+    "leg": true,
+    "dub": false
+   }
+  },
+  "steam:2416450": {
+   "ps5": {
+    "fps": "120 no modo desempenho · 60 no qualidade",
+    "leg": true,
+    "dub": false
+   },
+   "ps4": {
+    "fps": null,
+    "leg": null,
+    "dub": null,
+    "nota": "versão ainda não lançada"
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": false,
+    "fonte": "Steam"
+   },
+   "steamdeck": {
+    "fps": "40",
+    "leg": true,
+    "dub": false
+   },
+   "xboxseries": {
+    "fps": "120 no modo desempenho · 60 no qualidade",
+    "leg": true,
+    "dub": false
+   },
+   "xboxone": {
+    "fps": null,
+    "leg": null,
+    "dub": null,
+    "nota": "versão ainda não lançada"
+   },
+   "switch": {
+    "fps": null,
+    "leg": null,
+    "dub": null,
+    "nota": "só Switch 2 por enquanto"
+   }
+  },
+  "manual:the-punisher": {
+   "ps2": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xboxclassico": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   }
+  },
+  "manual:lego-star-wars-the-video-game": {
+   "ps2": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xboxclassico": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "gamecube": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "gameboy": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   }
+  },
+  "steam:2531310": {
+   "ps5": {
+    "fps": "60 no modo desempenho · 30 no qualidade",
+    "leg": true,
+    "dub": true,
+    "nota": "Remastered; modo qualidade 40 fps em tela 120Hz"
+   },
+   "ps4": {
+    "fps": "30",
+    "leg": true,
+    "dub": true
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": true,
+    "fonte": "Steam"
+   },
+   "steamdeck": {
+    "fps": "30",
+    "leg": true,
+    "dub": true
+   }
+  },
+  "manual:gun": {
+   "ps2": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "psp": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "Gun: Showdown"
+   },
+   "pc": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "travado em 30"
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "xboxclassico": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "gamecube": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   }
+  },
+  "steam:3764200": {
+   "ps5": {
+    "fps": "60",
+    "leg": true,
+    "dub": true
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": true,
+    "fonte": "Steam"
+   },
+   "xboxseries": {
+    "fps": "60",
+    "leg": true,
+    "dub": true
+   },
+   "switch2": {
+    "fps": "desbloqueado, alvo 60 (geralmente 40–50)",
+    "leg": true,
+    "dub": true
+   }
+  },
+  "manual:guitar-hero-aerosmith": {
+   "ps3": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "ps2": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xbox360": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "wii": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   }
+  },
+  "steam:1030830": {
+   "ps4": {
+    "fps": "30",
+    "leg": true,
+    "dub": false,
+    "nota": "Definitive Edition"
+   },
+   "ps3": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "original sem PT-BR"
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": false,
+    "nota": "Definitive Edition",
+    "fonte": "Steam"
+   },
+   "xboxone": {
+    "fps": "30",
+    "leg": true,
+    "dub": false,
+    "nota": "Definitive Edition"
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "original sem PT-BR"
+   }
+  },
+  "steam:4423180": {
+   "ps2": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xboxclassico": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   }
+  },
+  "steam:1715130": {
+   "ps4": {
+    "fps": "desbloqueado no modo desempenho (até 60) · 30 no qualidade",
+    "leg": false,
+    "dub": false,
+    "nota": "Remastered, sem PT-BR"
+   },
+   "ps3": {
+    "fps": "30 (instável)",
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "Remastered sem PT-BR",
+    "fonte": "Steam"
+   },
+   "xboxone": {
+    "fps": "desbloqueado no modo desempenho (até 60) · 30 no qualidade",
+    "leg": false,
+    "dub": false,
+    "nota": "Remastered, sem PT-BR"
+   },
+   "xbox360": {
+    "fps": "30 (instável)",
+    "leg": false,
+    "dub": false
+   },
+   "switch": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "Remastered, sem PT-BR"
+   }
+  },
+  "steam:242700": {
+   "ps4": {
+    "fps": "60",
+    "leg": true,
+    "dub": true
+   },
+   "ps3": {
+    "fps": "60",
+    "leg": true,
+    "dub": true
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": true,
+    "fonte": "Steam"
+   },
+   "steamdeck": {
+    "fps": "60",
+    "leg": true,
+    "dub": true
+   },
+   "xbox360": {
+    "fps": "60",
+    "leg": true,
+    "dub": true
+   },
+   "wiiu": {
+    "fps": "60",
+    "leg": true,
+    "dub": true
+   },
+   "celular": {
+    "fps": null,
+    "leg": true,
+    "dub": null
+   }
+  },
+  "steam:42680": {
+   "ps3": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "fonte": "Steam"
+   },
+   "xbox360": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "wii": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   }
+  },
+  "steam:203160": {
+   "ps4": {
+    "fps": "desbloqueado, perto de 60",
+    "leg": true,
+    "dub": true,
+    "nota": "Definitive Edition"
+   },
+   "ps3": {
+    "fps": "30",
+    "leg": true,
+    "dub": true
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": false,
+    "fonte": "Steam"
+   },
+   "steamdeck": {
+    "fps": "60",
+    "leg": true,
+    "dub": false
+   },
+   "xboxone": {
+    "fps": "30",
+    "leg": true,
+    "dub": true,
+    "nota": "Definitive Edition"
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": true,
+    "dub": true
+   },
+   "switch2": {
+    "fps": "60",
+    "leg": true,
+    "dub": true,
+    "nota": "Definitive Edition"
+   },
+   "switch": {
+    "fps": "30",
+    "leg": true,
+    "dub": true,
+    "nota": "Definitive Edition"
+   }
+  },
+  "manual:x-men-the-official-game": {
+   "ps2": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xbox360": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xboxclassico": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "ds": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "gamecube": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "gameboy": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   }
+  },
+  "manual:spider-man-web-of-shadows-amazing-allies-edition": {
+   "ps3": {
+    "fps": "30 (instável)",
+    "leg": false,
+    "dub": false
+   },
+   "ps2": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "Amazing Allies Edition"
+   },
+   "psp": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "Amazing Allies Edition"
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "wii": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "Amazing Allies Edition"
+   },
+   "ds": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "Amazing Allies Edition"
+   }
+  },
+  "manual:james-bond-007-from-russia-with-love": {
+   "ps2": {
+    "fps": "30 (instável)",
+    "leg": false,
+    "dub": false
+   },
+   "psp": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "xboxclassico": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "gamecube": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   }
+  },
+  "manual:call-of-duty-finest-hour": {
+   "ps2": {
+    "fps": "até 60 (instável, cai abaixo de 30)",
+    "leg": false,
+    "dub": false
+   },
+   "xboxclassico": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   },
+   "gamecube": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   }
+  },
+  "manual:mortal-kombat-deadly-alliance": {
+   "ps2": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "xboxclassico": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "gamecube": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "gameboy": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   }
+  },
+  "manual:marvel-vs-capcom-2-new-age-of-heroes": {
+   "ps5": {
+    "fps": "60",
+    "leg": true,
+    "dub": false,
+    "nota": "via Fighting Collection"
+   },
+   "ps4": {
+    "fps": "60",
+    "leg": true,
+    "dub": false,
+    "nota": "via Fighting Collection"
+   },
+   "ps3": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "ps2": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": false,
+    "nota": "via Fighting Collection"
+   },
+   "xboxseries": {
+    "fps": "60",
+    "leg": true,
+    "dub": false,
+    "nota": "via Fighting Collection"
+   },
+   "xboxone": {
+    "fps": "60",
+    "leg": true,
+    "dub": false,
+    "nota": "via Fighting Collection"
+   },
+   "xbox360": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "xboxclassico": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "switch": {
+    "fps": "60",
+    "leg": true,
+    "dub": false,
+    "nota": "via Fighting Collection"
+   },
+   "celular": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "arcade": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   }
+  },
+  "steam:42700": {
+   "ps5": {
+    "fps": "60",
+    "leg": false,
+    "dub": false,
+    "nota": "port de 2026, sem PT-BR"
+   },
+   "ps4": {
+    "fps": "60",
+    "leg": false,
+    "dub": false,
+    "nota": "port de 2026, sem PT-BR"
+   },
+   "ps3": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "fonte": "Steam"
+   },
+   "xbox360": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "wii": {
+    "fps": "30",
+    "leg": false,
+    "dub": false
+   },
+   "ds": {
+    "fps": null,
+    "leg": false,
+    "dub": false
+   }
+  },
+  "steam:329050": {
+   "ps4": {
+    "fps": "60",
+    "leg": false,
+    "dub": false,
+    "nota": "Special Edition, sem PT-BR"
+   },
+   "ps3": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "fonte": "Steam"
+   },
+   "xboxone": {
+    "fps": "60",
+    "leg": false,
+    "dub": false,
+    "nota": "Special Edition, sem PT-BR"
+   },
+   "xbox360": {
+    "fps": "60",
+    "leg": false,
+    "dub": false
+   }
+  },
+  "steam:292030": {
+   "ps5": {
+    "fps": "60 no modo desempenho · 30 no qualidade",
+    "leg": true,
+    "dub": true
+   },
+   "ps4": {
+    "fps": "30",
+    "leg": true,
+    "dub": true
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": true,
+    "fonte": "Steam"
+   },
+   "steamdeck": {
+    "fps": "30",
+    "leg": true,
+    "dub": true
+   },
+   "xboxseries": {
+    "fps": "60 no modo desempenho · 30 no qualidade",
+    "leg": true,
+    "dub": true
+   },
+   "xboxone": {
+    "fps": "30",
+    "leg": true,
+    "dub": true
+   },
+   "switch": {
+    "fps": "30",
+    "leg": true,
+    "dub": true
+   }
+  },
+  "steam:220440": {
+   "ps4": {
+    "fps": "60",
+    "leg": true,
+    "dub": false,
+    "nota": "Definitive Edition"
+   },
+   "ps3": {
+    "fps": "30",
+    "leg": true,
+    "dub": false
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": false,
+    "fonte": "Steam"
+   },
+   "steamdeck": {
+    "fps": "60",
+    "leg": true,
+    "dub": false
+   },
+   "xboxone": {
+    "fps": "60",
+    "leg": true,
+    "dub": false,
+    "nota": "Definitive Edition"
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": true,
+    "dub": false
+   }
+  },
+  "steam:48190": {
+   "ps4": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "só legenda PT-PT"
+   },
+   "ps3": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "só legenda PT-PT"
+   },
+   "pc": {
+    "fps": null,
+    "leg": false,
+    "dub": false,
+    "nota": "só legenda PT-PT",
+    "fonte": "Steam"
+   },
+   "xboxone": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "só legenda PT-PT"
+   },
+   "xbox360": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "só legenda PT-PT"
+   },
+   "switch": {
+    "fps": "30",
+    "leg": false,
+    "dub": false,
+    "nota": "só legenda PT-PT"
+   }
+  },
+  "steam:3357650": {
+   "ps5": {
+    "fps": "60 no modo desempenho",
+    "leg": true,
+    "dub": true
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": true,
+    "fonte": "Steam"
+   },
+   "steamdeck": {
+    "fps": "perto de 40",
+    "leg": true,
+    "dub": true
+   },
+   "xboxseries": {
+    "fps": "60 no modo desempenho",
+    "leg": true,
+    "dub": true
+   },
+   "switch2": {
+    "fps": "desbloqueado, alvo 60 (cai para 30–40)",
+    "leg": true,
+    "dub": true
+   }
+  },
+  "manual:enter-the-matrix": {
+   "gamecube": {
+    "dub": false,
+    "fps": "desbloqueado (instável)",
+    "leg": false
+   },
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": "desbloqueado (instável)",
+    "leg": false
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": "desbloqueado (instável)",
+    "leg": false
+   }
+  },
+  "manual:guitar-hero-5": {
+   "ps2": {
+    "dub": false,
+    "fps": "60",
+    "leg": true,
+    "nota": "menus/textos em PT-BR; letras em inglês"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "60",
+    "leg": true,
+    "nota": "menus/textos em PT-BR; letras em inglês"
+   },
+   "wii": {
+    "dub": false,
+    "fps": "60",
+    "leg": true,
+    "nota": "menus/textos em PT-BR; letras em inglês"
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "60",
+    "leg": true,
+    "nota": "menus/textos em PT-BR; letras em inglês"
+   }
+  },
+  "manual:guitar-hero-iii-legends-of-rock": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "wii": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "manual:guitar-hero-smash-hits": {
+   "ps2": {
+    "dub": false,
+    "fps": "60",
+    "leg": null
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "60",
+    "leg": true,
+    "nota": "menus/textos em PT-BR; letras em inglês"
+   },
+   "wii": {
+    "dub": false,
+    "fps": "60",
+    "leg": null
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "60",
+    "leg": true,
+    "nota": "menus/textos em PT-BR; letras em inglês"
+   }
+  },
+  "manual:marvel-vs-capcom-3-fate-of-two-worlds": {
+   "ps3": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "manual:metal-gear-solid-4-guns-of-the-patriots": {
+   "ps3": {
+    "dub": false,
+    "fps": "desbloqueado, geralmente perto de 30",
+    "leg": false,
+    "nota": "PT-BR só na Master Collection Vol. 2, não no PS3"
+   }
+  },
+  "manual:pirates-of-the-caribbean-at-world-s-end": {
+   "ds": {
+    "dub": false,
+    "fps": null,
+    "leg": null
+   },
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": true
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": null,
+    "nota": "versão diferente da de PS3/360"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30 (muito instável)",
+    "leg": true
+   },
+   "psp": {
+    "dub": false,
+    "fps": null,
+    "leg": null
+   },
+   "wii": {
+    "dub": false,
+    "fps": null,
+    "leg": null,
+    "nota": "versão diferente da de PS3/360"
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": true
+   }
+  },
+  "manual:sega-genesis-collection": {
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "fps varia por jogo da coletânea"
+   },
+   "psp": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "fps varia por jogo da coletânea"
+   }
+  },
+  "manual:star-wars-the-clone-wars": {
+   "gamecube": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": false
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": false,
+    "nota": "clássico de PS2 emulado"
+   },
+   "ps5": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": false,
+    "nota": "clássico de PS2 emulado"
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   }
+  },
+  "manual:wwe-smackdown-vs-raw-2011": {
+   "ps2": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "60 nas lutas · 30 nas entradas",
+    "leg": false
+   },
+   "psp": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "wii": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "60 nas lutas · 30 nas entradas",
+    "leg": false
+   }
+  },
+  "manual:zatch-bell-mamodo-battles": {
+   "gamecube": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   },
+   "ps2": {
+    "dub": false,
+    "fps": null,
+    "leg": false
+   }
+  },
+  "steam:1238820": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "sem português; PT-BR só a partir do BF4"
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   }
+  },
+  "steam:1238860": {
+   "pc": {
+    "dub": true,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   },
+   "ps4": {
+    "dub": true,
+    "fps": "60 (com quedas)",
+    "leg": true
+   },
+   "xbox360": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   },
+   "xboxone": {
+    "dub": true,
+    "fps": "60 (com quedas)",
+    "leg": true
+   }
+  },
+  "steam:13530": {
+   "gamecube": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": false
+   },
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "fonte": "Steam"
+   },
+   "ps2": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": false
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "trilogia HD; anunciado 60, roda a 30"
+   },
+   "wii": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "Rival Swords"
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "steam:13600": {
+   "celular": {
+    "dub": null,
+    "fps": null,
+    "leg": null,
+    "nota": "versão mobile antiga obscura"
+   },
+   "gameboy": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "versão GBA própria, 2D"
+   },
+   "gamecube": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "fonte": "Steam"
+   },
+   "ps2": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "trilogia HD; anunciado 60, roda a 30"
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   }
+  },
+  "steam:1547000": {
+   "celular": {
+    "dub": false,
+    "fps": null,
+    "leg": true,
+    "nota": "fps varia pelo aparelho"
+   },
+   "pc": {
+    "dub": false,
+    "fps": "25 (limitador original)",
+    "leg": true,
+    "nota": "versão original da Steam",
+    "fonte": "Steam"
+   },
+   "ps2": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": false
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": true,
+    "nota": "porte da versão mobile"
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "30",
+    "leg": true,
+    "nota": "Definitive Edition; no Pro, modo desempenho perto de 50"
+   },
+   "ps5": {
+    "dub": false,
+    "fps": "60 no modo desempenho · 30 no qualidade",
+    "leg": true,
+    "nota": "Definitive Edition"
+   },
+   "switch": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": true,
+    "nota": "Definitive Edition; cai para perto de 25"
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": true,
+    "nota": "porte da versão mobile"
+   },
+   "xboxclassico": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": true,
+    "nota": "Definitive Edition"
+   },
+   "xboxseries": {
+    "dub": false,
+    "fps": "60 no modo desempenho · 30 no qualidade",
+    "leg": true,
+    "nota": "Definitive Edition; Series S só 30 no qualidade"
+   }
+  },
+  "steam:1888930": {
+   "pc": {
+    "dub": true,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps5": {
+    "dub": true,
+    "fps": "60 no modo desempenho · 30 no qualidade",
+    "leg": true,
+    "nota": "Part I; há modo 40 fps em tela 120 Hz"
+   },
+   "steamdeck": {
+    "dub": true,
+    "fps": "30",
+    "leg": true,
+    "nota": "configuração baixa/FSR"
+   }
+  },
+  "steam:234140": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "30",
+    "leg": true
+   },
+   "steamdeck": {
+    "dub": false,
+    "fps": "60",
+    "leg": true
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "30",
+    "leg": true
+   }
+  },
+  "steam:235460": {
+   "pc": {
+    "dub": false,
+    "fps": "60 (travado)",
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "60 (com quedas)",
+    "leg": true
+   },
+   "steamdeck": {
+    "dub": false,
+    "fps": "60",
+    "leg": true
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "60 (com quedas)",
+    "leg": true
+   }
+  },
+  "steam:298110": {
+   "pc": {
+    "dub": true,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": true,
+    "fps": "30 (instável)",
+    "leg": true
+   },
+   "ps4": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   },
+   "xbox360": {
+    "dub": true,
+    "fps": "30 (instável)",
+    "leg": true
+   },
+   "xboxone": {
+    "dub": true,
+    "fps": "30",
+    "leg": true
+   }
+  },
+  "steam:304240": {
+   "gamecube": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "nota": "HD Remaster sem português",
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "HD Remaster sem português"
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "HD Remaster sem português"
+   },
+   "steamdeck": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "switch": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "HD Remaster sem português"
+   },
+   "wii": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "HD Remaster sem português"
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "30",
+    "leg": false,
+    "nota": "HD Remaster sem português"
+   }
+  },
+  "steam:35140": {
+   "pc": {
+    "dub": false,
+    "fps": null,
+    "leg": false,
+    "fonte": "Steam"
+   },
+   "ps3": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "ps4": {
+    "dub": false,
+    "fps": "30",
+    "leg": true,
+    "nota": "Return to Arkham"
+   },
+   "steamdeck": {
+    "dub": false,
+    "fps": "60",
+    "leg": false
+   },
+   "switch": {
+    "dub": false,
+    "fps": "30 (instável)",
+    "leg": true,
+    "nota": "Arkham Trilogy"
+   },
+   "xbox360": {
+    "dub": false,
+    "fps": "30",
+    "leg": false
+   },
+   "xboxone": {
+    "dub": false,
+    "fps": "30",
+    "leg": true,
+    "nota": "Return to Arkham"
+   }
+  },
+  "steam:3669870": {
+   "pc": {
+    "dub": true,
+    "fps": null,
+    "leg": true,
+    "fonte": "Steam"
+   },
+   "ps5": {
+    "dub": true,
+    "fps": "60 no modo desempenho · 30 no qualidade",
+    "leg": true,
+    "nota": "lançado em set/2026"
+   },
+   "xboxseries": {
+    "dub": true,
+    "fps": "60 no modo desempenho · 30 no qualidade",
+    "leg": true,
+    "nota": "Series S só 30"
+   }
+  }
+ }
+}

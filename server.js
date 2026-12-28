@@ -343,6 +343,21 @@ async function apiDlc(jogo, nome, gameKey, steamId) {
   return out;
 }
 
+// Idioma do PC ao vivo pra jogo fora da base pesquisada: legenda/dublagem
+// PT-BR da página oficial da Steam (supported_languages, * = áudio total).
+async function apiIdiomas(id) {
+  try {
+    const data = await buscarJson('https://store.steampowered.com/api/appdetails?appids=' + id + '&cc=BR&l=brazilian&filters=basic', 7 * 24 * 3600 * 1000, 4000);
+    const rec = data[String(id)];
+    if (!rec || !rec.success || !rec.data) return { found: false };
+    const langs = rec.data.supported_languages || '';
+    const leg = langs.includes('Português (Brasil)');
+    const dub = langs.includes('Português (Brasil)<strong>*</strong>');
+    const soPtPt = !leg && langs.includes('Português (Portugal)');
+    return { found: true, leg, dub, nota: soPtPt ? 'Só português de Portugal na Steam.' : '' };
+  } catch { return { found: false }; }
+}
+
 function json(res, code, obj, cacheSeg) {
   const body = JSON.stringify(obj);
   res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8',
@@ -379,6 +394,11 @@ const server = http.createServer(async (req, res) => {
       if (!nome) return json(res, 400, { error: 'dlc obrigatoria' });
       const steamId = (u.searchParams.get('id') || '').replace(/\D/g, '');
       return json(res, 200, await apiDlc(jogo, nome, u.searchParams.get('key') || '', steamId), 3600);
+    }
+    if (u.pathname === '/api/idiomas') {
+      const id = (u.searchParams.get('id') || '').replace(/\D/g, '');
+      if (!id) return json(res, 400, { error: 'id obrigatorio' });
+      return json(res, 200, await apiIdiomas(id), 3600);
     }
     if (u.pathname === '/api/game') {
       const id = (u.searchParams.get('id') || '').replace(/\D/g, '');
