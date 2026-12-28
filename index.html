@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop data-desktop-centralizado data-imagens-desktop data-fps-idiomas>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop data-desktop-centralizado data-imagens-desktop data-fps-idiomas data-perfil-desktop data-imagens-maximas>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -115,7 +115,7 @@ body.travado{position:fixed;left:0;right:0;width:100%;overflow:hidden;overscroll
 .grab-zone{padding:2px 0 12px;margin:-2px 0 2px;touch-action:none;cursor:grab}
 .grab-zone .grab{margin:0 auto}
 .banner-empty{background:linear-gradient(160deg,#26262f,#121218)}
-.pavatar.empty{background:var(--surface2);color:var(--dim)}
+.pavatar.semfoto{background:var(--surface2);color:var(--dim)}
 .btn{min-height:42px;font-size:14px;padding:0 18px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;background:var(--surface2);color:var(--text)}
 .btn-amber{background:var(--amber);color:var(--on-amber)}
 .btn-block{width:100%}
@@ -228,7 +228,7 @@ textarea.input{padding:12px 14px;min-height:84px;resize:vertical}
 .banner img{width:100%;height:100%;object-fit:cover;opacity:.6}
 .banner .grad{position:absolute;inset:0;background:linear-gradient(180deg,transparent,var(--bg))}
 .prow{display:flex;gap:14px;align-items:flex-end;margin-top:-40px;position:relative;z-index:2}
-.pavatar{width:72px;height:72px;border-radius:50%;background:var(--amber);color:var(--on-amber);font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;border:4px solid var(--bg);overflow:hidden;flex:none}
+.pavatar{width:72px;height:72px;max-width:72px;aspect-ratio:1;border-radius:50%;background:var(--amber);color:var(--on-amber);font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;border:4px solid var(--bg);overflow:hidden;flex:none}
 .pavatar img{width:100%;height:100%;object-fit:cover}
 .progress{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden}
 .progress i{display:block;height:100%;background:var(--amber);border-radius:99px;transition:width .3s}
@@ -308,7 +308,7 @@ button.platbadge{cursor:pointer}button.platbadge:active{transform:scale(.96)}
   /* coluna máxima única centrada: margens iguais dos dois lados em toda
      página e superfície, nada encostado na esquerda com vazio do outro */
   .wrap{width:100%;max-width:1180px;margin-left:auto;margin-right:auto;padding:calc(40px + env(safe-area-inset-top)) 56px 56px}
-  .topnav{display:flex;align-items:center;gap:32px;height:80px;padding:0 56px;border-bottom:1px solid var(--line);font-size:14px;font-weight:500;width:100%;max-width:1180px;margin-left:auto;margin-right:auto}
+  .topnav{display:flex;align-items:center;gap:32px;height:80px;padding:0 max(56px,calc((100vw - 1180px)/2 + 56px));border-bottom:1px solid var(--line);font-size:14px;font-weight:500;width:100%;position:sticky;top:0;z-index:45;background:rgba(11,11,15,.96);backdrop-filter:blur(12px)}
   .topnav .brand{font-size:20px;margin-right:24px}
   .topnav a.link{min-height:44px;display:flex;align-items:center;color:var(--dim);border-bottom:2px solid transparent;transition:color .2s,border-color .25s}
   .topnav a.link:hover{color:var(--text)}
@@ -330,7 +330,12 @@ button.platbadge{cursor:pointer}button.platbadge:active{transform:scale(.96)}
   .wrap .grid3,.wrap .grid4{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 18px}
   .wrap .grid3 .cell,.wrap .grid4 .cell{flex:0 0 calc((100% - 90px)/6);min-width:0}
   .searchbar{max-width:none;width:100%}
-  .banner{height:200px;margin:0 -56px}
+  .banner{height:220px;margin:0;border-radius:20px}
+  .prow{margin-top:-48px;padding:0 8px;align-items:flex-end}
+  .pavatar{width:96px;height:96px;max-width:96px;font-size:36px}
+  .prow b{font-size:24px!important;letter-spacing:-.02em}
+  .stats4 .c{padding:18px 8px}
+  .stats4 .n{font-size:24px}
   .sheet{max-width:640px;margin-left:auto;margin-right:auto}
   .toast{bottom:28px}
   .palco .band{height:360px}
@@ -344,7 +349,7 @@ button.platbadge{cursor:pointer}button.platbadge:active{transform:scale(.96)}
   .empty,.card,.franqcard,.retrocard,.topic{width:100%}
   .credit{text-align:center}
 }
-@media(min-width:900px) and (max-width:1120px){.topnav{gap:18px;padding:0 32px}.topnav .brand{margin-right:0}.wrap{padding-left:32px;padding-right:32px}.banner{margin:0 -32px}.palco .in{padding-left:32px;padding-right:32px}.palco .close{right:32px}}
+@media(min-width:900px) and (max-width:1120px){.topnav{gap:18px;padding:0 32px}.topnav .brand{margin-right:0}.wrap{padding-left:32px;padding-right:32px}.palco .in{padding-left:32px;padding-right:32px}.palco .close{right:32px}}
 </style>
 </head>
 <body>
@@ -592,9 +597,9 @@ function capaLeve(url,largura,qualidade){
   // No desktop o srcset pede 360px q78: capa de ~165px CSS nítida em retina,
   // sem pesar o celular, que continua na miniatura leve em cache.
   if(!url||/^data:/.test(url))return url;
-  const w=Math.min(largura||200,720);
+  const w=Math.min(largura||200,1200);
   const limpa=String(url).replace(/^https?:\/\//,'').split('?')[0];
-  return 'https://wsrv.nl/?url=ssl:'+limpa+'&w='+w+'&h='+Math.round(w*4/3)+'&fit=cover&output=webp&q='+(qualidade||55);
+  return 'https://wsrv.nl/?url=ssl:'+limpa+'&w='+w+'&h='+Math.round(w*4/3)+'&fit=cover&we&output=webp&q='+(qualidade||55);
 }
 function arteLarga(url,largura){
   // Arte horizontal (heroi/banda): recorte LARGO, nunca o vertical da capa (ampliava e borrava: "TROL NANT").
@@ -603,13 +608,13 @@ function arteLarga(url,largura){
   if(/(steamstatic\.com|upload\.wikimedia\.org)/.test(url)&&!/^data:/.test(url)){
     const w=largura||720;
     const limpa=url.replace(/^https?:\/\//,'').split('?')[0];
-    return 'https://wsrv.nl/?url=ssl:'+limpa+'&w='+w+'&h='+Math.round(w*0.36)+'&fit=cover&a=attention&output=webp&q=82';
+    return 'https://wsrv.nl/?url=ssl:'+limpa+'&w='+w+'&h='+Math.round(w*0.36)+'&fit=cover&a=attention&we&output=webp&q=92';
   }
   return url;
 }
 function arteSrcset(url){
   if(!/(steamstatic\.com|upload\.wikimedia\.org)/.test(url)||/^data:/.test(url))return '';
-  return ' srcset="'+esc(arteLarga(url,720))+' 720w, '+esc(arteLarga(url,1280))+' 1280w, '+esc(arteLarga(url,1920))+' 1920w" sizes="(min-width:900px) 1180px, 100vw"';
+  return ' srcset="'+esc(arteLarga(url,720))+' 720w, '+esc(arteLarga(url,1280))+' 1280w, '+esc(arteLarga(url,1920))+' 1920w, '+esc(arteLarga(url,2560))+' 2560w" sizes="(min-width:900px) 1920px, 100vw"';
 }
 function fundoVertical(g){
   const fundo=g.backdrop_url||'',capa=g.cover_url||'';
@@ -626,9 +631,9 @@ async function melhorarArteHeroi(){
   if(!id)return;
   const aplicar=url=>{
     if(!url||!img.isConnected)return;
-    img.srcset=arteLarga(url,720)+' 720w, '+arteLarga(url,1280)+' 1280w, '+arteLarga(url,1920)+' 1920w';
-    img.sizes='(min-width:900px) 1180px, 100vw';
-    img.src=arteLarga(url,1280);
+    img.srcset=arteLarga(url,720)+' 720w, '+arteLarga(url,1280)+' 1280w, '+arteLarga(url,1920)+' 1920w, '+arteLarga(url,2560)+' 2560w';
+    img.sizes='(min-width:900px) 1920px, 100vw';
+    img.src=arteLarga(url,1920);
     const ent=entradaDe(chave);if(ent)ent.backdrop_url=url;
   };
   if(arteHeroiCache[id]){aplicar(arteHeroiCache[id]);return;}
@@ -649,7 +654,7 @@ function heroiHtml(heroi){
   if(fundoVertical(heroi)&&heroi.cover_url){
     return '<button class="hero vertical press rise" '+abrir+'>'+
       '<img class="bgblur" src="'+esc(capaLeve(heroi.cover_url,240))+'" alt="" fetchpriority="high" loading="eager" decoding="async" onerror="this.remove()">'+
-      '<img class="capalado" src="'+esc(capaLeve(heroi.cover_url,240))+'" srcset="'+esc(capaLeve(heroi.cover_url,240))+' 240w, '+esc(capaLeve(heroi.cover_url,480,78))+' 480w" sizes="(min-width:900px) 160px, 104px" alt="" fetchpriority="high" loading="eager" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(heroi.cover_url)+'\'}else this.remove()">'+info+'</button>';
+      '<img class="capalado" src="'+esc(capaLeve(heroi.cover_url,240))+'" srcset="'+esc(capaLeve(heroi.cover_url,240))+' 240w, '+esc(capaLeve(heroi.cover_url,480,92))+' 480w, '+esc(capaLeve(heroi.cover_url,900,92))+' 900w" sizes="(min-width:900px) 720px, 104px" alt="" fetchpriority="high" loading="eager" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(heroi.cover_url)+'\'}else this.remove()">'+info+'</button>';
   }
   const arte=heroi.backdrop_url||heroi.cover_url;
   return '<button class="hero press rise" '+abrir+'>'+
@@ -658,7 +663,7 @@ function heroiHtml(heroi){
 function bandaHtml(dados){
   const arte=dados.backdrop_url||dados.cover_url;
   const vertical=fundoVertical(dados);
-  return '<div class="band'+(vertical?' vertical':'')+'">'+(arte?'<img src="'+esc(vertical?capaLeve(arte,320):arteLarga(arte))+'"'+(vertical?' srcset="'+esc(capaLeve(arte,320))+' 320w, '+esc(capaLeve(arte,720,78))+' 720w" sizes="100vw"':arteSrcset(arte))+' alt="" fetchpriority="high" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(arte)+'\'}else this.remove()">':'')+
+  return '<div class="band'+(vertical?' vertical':'')+'">'+(arte?'<img src="'+esc(vertical?capaLeve(arte,320):arteLarga(arte))+'"'+(vertical?' srcset="'+esc(capaLeve(arte,320))+' 320w, '+esc(capaLeve(arte,720,92))+' 720w, '+esc(capaLeve(arte,1200,92))+' 1200w" sizes="(min-width:900px) 1200px, 100vw"':arteSrcset(arte))+' alt="" fetchpriority="high" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(arte)+'\'}else this.remove()">':'')+
     '<span class="grad"></span><div class="grab" aria-hidden="true" style="position:absolute;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:40px;height:4px;border-radius:99px;background:rgba(255,255,255,.45);z-index:3"></div><button class="close press" onclick="fecharPalco()" aria-label="Voltar">✕</button></div>';
 }
 function capaFalhou(img){
@@ -672,7 +677,7 @@ function capaHtml(g,extra,opts){
   if(!g.cover_url)return '<span class="cover">'+fb+(extra||'')+'</span>';
   const reserva=g.backdrop_url&&g.backdrop_url!==g.cover_url?esc(g.backdrop_url):'';
   const leve=capaLeve(g.cover_url,opts.largura||200);
-  const srcset=/^data:/.test(g.cover_url)?'':' srcset="'+esc(leve)+' 200w, '+esc(capaLeve(g.cover_url,360,78))+' 360w" sizes="(min-width:900px) 175px, 33vw"';
+  const srcset=/^data:/.test(g.cover_url)?'':' srcset="'+esc(leve)+' 200w, '+esc(capaLeve(g.cover_url,360,92))+' 360w, '+esc(capaLeve(g.cover_url,600,92))+' 600w, '+esc(capaLeve(g.cover_url,900,92))+' 900w, '+esc(capaLeve(g.cover_url,1200,92))+' 1200w" sizes="(min-width:900px) 900px, 33vw"';
   const prio=opts.prioridade?' fetchpriority="high" loading="eager"':' loading="lazy"';
   // Sem título atrás da capa: o fallback só aparece se a imagem falhar de verdade.
   return '<span class="cover"><img width="240" height="320" src="'+esc(leve)+'"'+srcset+' alt="" data-titulo="'+esc(g.title)+'"'+prio+' decoding="async"'+
@@ -920,7 +925,7 @@ function viewPerfil(){
   const banner=S.profile.banner_url||'';
   let h='<div class="wrap" style="padding-top:0">';
   h+='<div class="banner'+(banner?'':' banner-empty')+'">'+(banner?'<img src="'+esc(banner)+'" alt="" onerror="this.remove()">':'')+'<span class="grad"></span></div>';
-  h+='<div class="prow"><span class="pavatar'+(S.profile.avatar_url?'':' empty')+'">'+(S.profile.avatar_url?'<img src="'+esc(S.profile.avatar_url)+'" alt="">':esc(nome.charAt(0).toUpperCase()))+'</span>'+
+  h+='<div class="prow"><span class="pavatar'+(S.profile.avatar_url?'':' semfoto')+'">'+(S.profile.avatar_url?'<img src="'+esc(S.profile.avatar_url)+'" alt="">':esc(nome.charAt(0).toUpperCase()))+'</span>'+
     '<span style="flex:1;min-width:0"><b style="font-size:18px">'+esc(nome)+'</b>'+
     '<div class="muted small">'+esc(S.profile.username?'@'+S.profile.username+' · beaten':'beaten')+'</div></span>'+
     '<button class="chip press" onclick="abrirEditarPerfil()">Editar</button></div>';
@@ -1940,7 +1945,7 @@ function renderPalco(){
   div.innerHTML=
     bandaHtml(dados)+
     '<div class="in"><div class="toprow">'+
-      '<span class="pcover">'+(dados.cover_url?'<img src="'+esc(capaLeve(dados.cover_url,280))+'" srcset="'+esc(capaLeve(dados.cover_url,280))+' 280w, '+esc(capaLeve(dados.cover_url,480,80))+' 480w" sizes="(min-width:900px) 160px, 118px" alt="" fetchpriority="high" decoding="async" onload="this.classList.add(\'ok\')" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(dados.cover_url)+'\'}else this.remove()">':'<span class="fallback">'+esc(dados.title)+'</span>')+'</span>'+
+      '<span class="pcover">'+(dados.cover_url?'<img src="'+esc(capaLeve(dados.cover_url,280))+'" srcset="'+esc(capaLeve(dados.cover_url,280))+' 280w, '+esc(capaLeve(dados.cover_url,600,92))+' 600w, '+esc(capaLeve(dados.cover_url,900,92))+' 900w, '+esc(capaLeve(dados.cover_url,1200,92))+' 1200w" sizes="(min-width:900px) 900px, 118px" alt="" fetchpriority="high" decoding="async" onload="this.classList.add(\'ok\')" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(dados.cover_url)+'\'}else this.remove()">':'<span class="fallback">'+esc(dados.title)+'</span>')+'</span>'+
       '<span style="flex:1;min-width:0;padding-bottom:4px"><h1>'+esc(dados.title)+'</h1>'+
       '<div class="muted small" style="margin-top:6px">'+esc([dados.release_year,(dados.genres||[]).join(', ')].filter(Boolean).join(' · '))+'</div>'+
       ((dados.platforms||[]).length||dados.developer?'<div class="muted small">'+esc([dados.developer,(dados.platforms||[]).join(' · ')].filter(Boolean).join(' · '))+'</div>':'')+
@@ -2108,7 +2113,7 @@ function folhaDlcHtml(nome,d){
        '<div class="skel" style="height:64px;margin-top:10px" aria-hidden="true"></div>';
     return h+segDlcHtml(nome);
   }
-  if(d.imagem)h+='<img class="dlc-img" src="'+esc(capaLeve(d.imagem,360))+'" srcset="'+esc(capaLeve(d.imagem,360))+' 360w, '+esc(capaLeve(d.imagem,720,80))+' 720w" sizes="(min-width:900px) 600px, 100vw" alt="" loading="lazy" onerror="this.remove()" style="margin-top:14px">';
+  if(d.imagem)h+='<img class="dlc-img" src="'+esc(arteLarga(d.imagem,720))+'"'+arteSrcset(d.imagem)+' alt="" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=\''+esc(d.imagem)+'\'}else this.remove()" style="margin-top:14px">';
   const meta=[];
   if(d.ano)meta.push(String(d.ano));
   if(d.gratis)meta.push('Grátis');
