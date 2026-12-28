@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop data-desktop-centralizado data-imagens-desktop data-fps-idiomas data-perfil-desktop data-imagens-maximas>
+<html lang="pt-BR" data-beaten-real data-capas-otimizadas data-sem-lixo-capa data-beaten-v2 data-proxima-jogatina data-cinco-estrelas data-sem-piscar data-botoes-palco data-arrastar-fecha data-corpo-travado data-dados-automaticos data-botoes-cena data-busca-rapida data-dlc-sinopse data-sem-deslize-lateral data-plataformas-perfil data-pc-gamer-config data-franquias data-plataformas-jogo data-fundo-diferente data-selecao-segmentada data-metacritic data-sinopse-pt data-palco-topo data-imagens-instantaneas data-heroi-com-arte data-heroi-horizontal data-folha-zerado data-vibe-real data-capas-leves data-desktop-cena data-fechar-desktop data-desktop-centralizado data-imagens-desktop data-fps-idiomas data-perfil-desktop data-imagens-maximas data-perfil-baixo-desktop>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -217,10 +217,13 @@ textarea.input{padding:12px 14px;min-height:84px;resize:vertical}
 .stats4 .l{font-size:11px;color:var(--dim);margin-top:2px}
 .dist{display:flex;align-items:flex-end;gap:6px;height:96px;padding-top:18px}
 .dist .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
-.dist .bar{width:100%;max-width:26px;background:var(--amber);border-radius:5px 5px 2px 2px;min-height:3px}
+.dist .bar{width:100%;max-width:26px;height:calc(var(--h,0)*56px);background:var(--amber);border-radius:5px 5px 2px 2px;min-height:4px}
 .dist .cnt{font-size:11px;color:var(--dim)}
 .dist .num{font-size:11px;color:var(--dim)}
 .retrocard{border:1px solid var(--line);border-radius:16px;padding:16px;width:100%;text-align:left;background:var(--surface)}
+.retroic{width:40px;height:40px;border-radius:12px;background:rgba(245,184,61,.14);color:var(--amber);display:inline-flex;align-items:center;justify-content:center;flex:none}.retroic svg{width:21px;height:21px}
+.novalista{display:flex;gap:8px;margin-top:10px}.novalista .input{flex:1;min-width:0}
+.sairconta{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}.sairconta button{font-size:13px;font-weight:600;color:var(--dim);padding:8px 4px}.sairconta button:hover{color:var(--red)}
 .favslot{position:relative}
 .favslot .pencil{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;z-index:2}
 .favempty{aspect-ratio:3/4;border:1.5px dashed #34343f;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--dim);width:100%}
@@ -336,6 +339,14 @@ button.platbadge{cursor:pointer}button.platbadge:active{transform:scale(.96)}
   .prow b{font-size:24px!important;letter-spacing:-.02em}
   .stats4 .c{padding:18px 8px}
   .stats4 .n{font-size:24px}
+  .sec-title{font-size:16px;margin:40px 0 14px}
+  .dist{height:176px;gap:14px;padding:8px 12px 0}
+  .dist .bar{max-width:64px;width:72%;height:calc(var(--h,0)*118px);border-radius:7px 7px 3px 3px}
+  .dist .cnt{font-size:13px;font-weight:600;color:var(--soft)}
+  .dist .num{font-size:13px}
+  .retrocard{padding:20px 22px}
+  .novalista .input{min-height:46px}
+  .novalista .btn{min-height:46px;padding:0 26px}
   .sheet{max-width:640px;margin-left:auto;margin-right:auto}
   .toast{bottom:28px}
   .palco .band{height:360px}
@@ -954,7 +965,7 @@ function viewPerfil(){
     const dist=Array.from({length:10},(_,i)=>notas.filter(e=>Math.round(Number(e.rating))===i+1).length);
     const max=Math.max.apply(null,dist.concat([1]));
     h+='<h2 class="sec-title">Distribuição de notas</h2><div class="card"><div class="dist">'+
-      dist.map((c,i)=>'<div class="col"><span class="cnt">'+(c||'')+'</span><span class="bar" style="height:'+Math.max(3,c/max*56)+'px"></span><span class="num">'+(i+1)+'</span></div>').join('')+
+      dist.map((c,i)=>'<div class="col"><span class="cnt">'+(c||'')+'</span><span class="bar" style="--h:'+(c/max).toFixed(3)+'"></span><span class="num">'+(i+1)+'</span></div>').join('')+
       '</div></div>';
   }
   const anoAtual=new Date().getFullYear();
@@ -962,7 +973,7 @@ function viewPerfil(){
   const marcante=zerados.slice().sort((a,b)=>(b.rating||0)-(a.rating||0))[0];
   h+='<h2 class="sec-title">Sua retrospectiva</h2>'+
     '<button class="retrocard press" onclick="S.retroAberta=!S.retroAberta;render()">'+
-    '<span style="display:flex;gap:12px;align-items:center"><span style="color:var(--amber);font-size:22px">🏆</span>'+
+    '<span style="display:flex;gap:12px;align-items:center"><span class="retroic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg></span>'+
     '<span style="flex:1"><b>Seu ano em jogos</b><div class="muted small">'+(S.retroAberta?'Toque pra fechar':'Toque pra abrir')+'</div></span><span class="muted">›</span></span>'+
     (S.retroAberta?'<span style="display:block;margin-top:14px" class="small">'+
       (zerados.length?('Você zerou <b>'+zeradosAno.length+'</b> jogo(s) em '+anoAtual+', somou <b>'+(horas?fmtHoras(Math.round(horas)):'—')+'</b> de jogatina'+(marcante?' e o mais marcante foi <b>'+esc(marcante.title)+'</b>'+(marcante.rating!=null?' (nota '+fmtNota(marcante.rating)+')':''):'')+'.')
@@ -981,10 +992,10 @@ function viewPerfil(){
         (i.cover_url?'<img src="'+esc(capaLeve(i.cover_url,160))+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span></button>').join('')+'</div>':'')+
       '</div>';
   }
-  h+='<div style="display:flex;gap:8px;margin-top:6px"><input id="nova-lista" class="input" style="flex:1" placeholder="Nome da nova lista">'+
+  h+='<div class="novalista"><input id="nova-lista" class="input" placeholder="Nome da nova lista">'+
     '<button class="btn btn-amber press" onclick="criarLista()">Criar</button></div>';
   if(S.dismissed.length)h+='<p class="muted small" style="margin-top:22px">'+S.dismissed.length+' jogo(s) marcados como sem interesse. <button style="color:var(--amber);font-weight:600" onclick="restaurarDescartados()">Restaurar todos</button></p>';
-  if(S.user)h+='<div style="margin-top:28px"><button class="btn press" onclick="sair()">Sair da conta</button></div>';
+  if(S.user)h+='<div class="sairconta"><button class="press" onclick="sair()">Sair da conta</button></div>';
   return h+credito()+'</div>';
 }
 async function criarLista(){
