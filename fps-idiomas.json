@@ -5492,6 +5492,42 @@
     "leg": true,
     "nota": "Series S só 30"
    }
+  },
+  "manual:marvel-s-spider-man": {
+   "ps5": {
+    "fps": "60",
+    "leg": true,
+    "dub": true,
+    "nota": "Modo desempenho a 60 fps; modo fidelidade a 30 fps com ray tracing."
+   },
+   "ps4": {
+    "fps": "30",
+    "leg": true,
+    "dub": true
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": true
+   }
+  },
+  "manual:marvel-s-spider-man-miles-morales": {
+   "ps5": {
+    "fps": "60",
+    "leg": true,
+    "dub": true,
+    "nota": "Modo desempenho a 60 fps; modo fidelidade a 30 fps com ray tracing."
+   },
+   "ps4": {
+    "fps": "30",
+    "leg": true,
+    "dub": true
+   },
+   "pc": {
+    "fps": null,
+    "leg": true,
+    "dub": true
+   }
   }
  }
 }
